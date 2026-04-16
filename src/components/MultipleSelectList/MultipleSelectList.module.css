@@ -31,27 +31,12 @@
     background-color: var(--bg-button);
 }
 
-
-/* .checkboxInput:checked::after {
-    content: '';
-    position: absolute;
-    left: 4px;
-    bottom: 2px;
-    width: 4px;
-    height: 8px;
-    border: 2px solid white;
-    border-radius: 2px;
-    border-width: 0 2px 2px 0;
-    transform: rotate(45deg);
-} */
-
-/* Галочка из двух скругленных блоков */
 .checkboxInput:checked::before,
 .checkboxInput:checked::after {
     content: '';
     position: absolute;
     background-color: white;
-    border-radius: 1px;  /* скругление каждого блока */
+    border-radius: 1px; 
 }
 
 /* check long-part */

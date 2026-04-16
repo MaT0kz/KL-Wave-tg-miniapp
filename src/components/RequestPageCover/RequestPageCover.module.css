@@ -29,4 +29,9 @@
 .requestPreview button {
     width: 100%;
     margin-top: 20px;
+    background-color: var(--bg-secondary);
+}
+
+.requestPreview button p {
+    color: var(--fc-primary);
 }
