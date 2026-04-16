@@ -29,6 +29,9 @@
     font-size: 20px;
     color: var(--fc-btn-primary);
     text-wrap: nowrap;
+    text-align: center;
+    width: 100%;
+    margin: 0; 
 }
 
 .secondStyle {

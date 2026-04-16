@@ -1,0 +1,40 @@
+.layout {
+    --header-height: 72px;
+    --footer-height: 76px;
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    min-height: 100dvh;
+    margin: 0 auto;
+    overflow: visible;
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    width: 100%;
+    max-width: 430px;
+    min-height: var(--header-height);
+    background: #000000;
+}
+
+.content {
+    min-height: 100dvh;
+    padding-top: var(--header-height);
+    padding-bottom: var(--footer-height);
+}
+
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    width: 100%;
+    max-width: 430px;
+    min-height: var(--footer-height);
+    background: #000000;
+}

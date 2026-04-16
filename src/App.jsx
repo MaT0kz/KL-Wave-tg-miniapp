@@ -1,7 +1,11 @@
+import { Layout } from '@components/Layout/Layout';
+
 function App() {
   return (
     <>
-      <div> Тут будет проект</div>
+      <div>
+        <Layout />
+      </div>
     </>
   );
 }
