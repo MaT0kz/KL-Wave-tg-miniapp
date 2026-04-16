@@ -42,4 +42,5 @@
     font-size: 20px;
     color: var(--fc-primary);
     text-wrap: nowrap;
+    font-weight: var(--fw-medium);
 }
