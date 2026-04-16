@@ -9,7 +9,7 @@ export const Layout = () => {
     <div className={styles.layout}>
       <header className={styles.header}></header>
       <main className={styles.content}>
-        <ChatbotsPage />
+        <AutomationPage />
       </main>
       <footer className={styles.footer}></footer>
     </div>
