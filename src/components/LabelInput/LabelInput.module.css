@@ -5,9 +5,14 @@
     gap: 8px;
 }
 
+.wrapper svg {
+    display: block;
+}
+
 .label {
     display: flex;
     gap: 5px;
+    align-items: center;
 }
 
 .iconWrapper {
@@ -23,7 +28,7 @@
 
 .titleWrapper svg {
     position: relative;
-    top: 20%;
+    top: 5px;
 }
 
 .input {
@@ -32,6 +37,7 @@
     box-sizing: border-box;
     padding: var(--input-padding);
     border-radius: 8px;
+    background-color: var(--bg-textarea);
 }
 
 .input:focus-visible {
