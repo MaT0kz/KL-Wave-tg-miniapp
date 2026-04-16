@@ -84,3 +84,8 @@ h2 {
 h3 {
     font-size: var(--h3-size);
 }
+
+.container {
+    max-width: 343px;
+    margin: 0 auto;
+}
