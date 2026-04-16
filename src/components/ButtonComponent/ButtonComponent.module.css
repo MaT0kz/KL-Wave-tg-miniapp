@@ -1,0 +1,47 @@
+.wrapper {
+    max-width: 343px;
+    width: min-content;
+    padding: var(--btn-padding);
+    background-color: var(--bg-button);
+    border: 1px solid var(--bg-button);
+    border-radius: 8px;
+    color: var(--fc-btn-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    gap: 10px;
+}
+
+.wrapper:focus-visible {
+    outline: none;
+}
+
+.wrapper svg path {
+    stroke: var(--fc-btn-primary);
+}
+
+.griddyWidth {
+    width: 100%;
+}
+
+.textContent {
+    font-size: 20px;
+    color: var(--fc-btn-primary);
+    text-wrap: nowrap;
+    text-align: center;
+    width: 100%;
+    margin: 0; 
+}
+
+.secondStyle {
+    background-color: var(--bg-secondary);
+}
+
+.secondStyle .textContent {
+    color: var(--fc-primary);
+}
+
+.secondStyle svg path {
+    stroke: var(--fc-primary);
+}
