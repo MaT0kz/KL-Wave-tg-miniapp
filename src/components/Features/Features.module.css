@@ -1,0 +1,76 @@
+.container {
+    width: 343px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.card {
+    display: flex;
+    gap: 16px;
+}
+
+.cardIconContainer {
+    width: 64px;
+    height: 64px;
+    background-color: var(--bg-banner);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: var(--section-title-shadow);
+}
+
+.icon {
+    stroke: var(--br-primary);
+}
+
+.cardIcon {
+    width: 48px;
+    height: 48px;
+    stroke: var(--br-primary);
+}
+
+.cardTitle {
+    font-size: var(--h3-size);
+    margin-bottom: 8px;
+}
+
+.cardText {
+    color: var(--fc-secondary);
+}
+
+.checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.checklist li {
+    color: var(--fc-secondary);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.checklist li:last-child {
+    margin-bottom: 0;
+}
+
+.tagsList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tag {
+    background-color: var(--bg-banner);
+    border-radius: 8px;
+    color: var(--fc-secondary);
+    padding: 4px 8px;
+}
