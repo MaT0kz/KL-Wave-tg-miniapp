@@ -2,16 +2,17 @@ import styles from './Tracker.module.css'
 import { useEffect, useRef, useState } from 'react';
 
 
-/* .checked - состояние trackerCheckbox, где галочка на трекере
-    .current - состояние trackerCheckbox, где точка внутри (когда на текущей странице)
-    .checked-line - состояние trackLine, у предыдущих пройденных путей 
+/* .checked - стиль trackerCheckbox, где галочка на трекере
+    .current - стиль trackerCheckbox, где точка внутри (когда на текущей странице)
+    .checked-line - ситль trackLine, у предыдущих пройденных путей 
 */
 
 
-export const Tracker = ({ stepsList, trackerName, stepElSize }) => {
+export const Tracker = ({ stepsList, trackerName }) => {
     const trackerRef = useRef(null);
     const [trackLineWidth, setTrackLineWidth] = useState(0);
 
+    /* рассчет длины трека */
     useEffect(() => {
         if (trackerRef.current && stepsList.length != 0) {
             const trackerWidth = trackerRef.current.offsetWidth;

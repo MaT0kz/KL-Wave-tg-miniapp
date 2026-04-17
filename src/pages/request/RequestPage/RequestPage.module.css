@@ -12,13 +12,23 @@
     gap: 24px;
 }
 
-.requestPage button {
+.moveButtons {
     width: 100%;
-    background-color: var(--bg-secondary);
+    display: flex;
+    gap: 16px;
     margin-top: auto;
     margin-bottom: 42px;
 }
 
-.requestPage button p {
-    color: var(--fc-primary);
+.sendButtons {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: auto;
+    margin-bottom: 33px;
+}
+
+.sendButtons button:first-child {
+    order: 10;
 }

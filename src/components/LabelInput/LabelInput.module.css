@@ -5,9 +5,20 @@
     gap: 8px;
 }
 
+.wrapper svg {
+    display: block;
+}
+
+.iconWrapper svg {
+    stroke: var(--fc-primary);
+    width: 16px;
+    height: 18px;
+}
+
 .label {
     display: flex;
     gap: 5px;
+    align-items: center;
 }
 
 .iconWrapper {
@@ -15,6 +26,7 @@
 
 .title {
     font-size: 20px;
+    color: var(--fc-primary);
 }
 
 .titleWrapper {
@@ -23,7 +35,7 @@
 
 .titleWrapper svg {
     position: relative;
-    top: 20%;
+    top: 5px;
 }
 
 .input {
@@ -32,6 +44,10 @@
     box-sizing: border-box;
     padding: var(--input-padding);
     border-radius: 8px;
+    background-color: var(--bg-textarea);
+    font-family: var(--font-regular);
+    font-size: var(--fs-regular);
+    font-weight: var(--fw-regular);
 }
 
 .input:focus-visible {
@@ -40,6 +56,9 @@
 
 .input::placeholder {
     color: var(--fc-secondary);
+    font-family: var(--font-regular);
+    font-size: var(--fs-regular);
+    font-weight: var(--fw-regular);
 }
 
 .inputError {

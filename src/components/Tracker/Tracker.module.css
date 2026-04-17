@@ -1,8 +1,11 @@
 .tracker {
     --step-size: 20px;
+    width: 100%;
+    box-sizing: border-box;
     display: flex;
     justify-content: center;
     padding: 20px 25px 40px 25px;
+    margin: 16px 0 48px 0;
     border-radius: var(--br-radius);
     background-color: var(--bg-secondary);
 }
@@ -23,7 +26,7 @@
 
 .trackStep label {
     position: absolute;
-    top: 100%;
+    top: 110%;
 }
 
 .trackerStepEl:first-child .trackLine {
