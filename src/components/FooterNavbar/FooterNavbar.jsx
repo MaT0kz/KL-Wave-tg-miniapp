@@ -17,7 +17,7 @@ const FooterNavbar = React.memo(
                                     key={item.id}
                                     className={styles.navListItem}
                                 >
-                                    <div
+                                    <button
                                         className={styles.clickableArea}
                                         onClick={clickHandler}
                                     >
@@ -31,7 +31,7 @@ const FooterNavbar = React.memo(
                                                 {item.title}
                                             </p>
                                         </div>
-                                    </div>
+                                    </button>
                                 </li>
                             );
                         })}

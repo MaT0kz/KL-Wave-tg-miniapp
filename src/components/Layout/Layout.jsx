@@ -1,7 +1,4 @@
 import styles from "./Layout.module.css";
-import { ChatbotsPage } from "@pages/main/ChatbotsPage/ChatbotsPage";
-import { MiniAppsPage } from "@pages/main/MiniAppsPage/MiniAppsPage";
-import { AutomationPage } from "@pages/main/AutomationPage/AutomationPage";
 import FooterNavbar from "@components/FooterNavbar/FooterNavbar";
 import { useState } from "react";
 import { NAVBAR_TITLES } from "../../constants/navbaritems";
@@ -12,8 +9,9 @@ export const Layout = () => {
 
     return (
         <div className={styles.layout}>
-            {/* <header className={styles.header}></header> */}
-            <PageSwitcher activePage={activeTab} />
+            <main className={styles.content}>
+                <PageSwitcher activePage={activeTab} />
+            </main>
             <FooterNavbar activeTab={activeTab} onClick={setActiveTab} />
         </div>
     );
