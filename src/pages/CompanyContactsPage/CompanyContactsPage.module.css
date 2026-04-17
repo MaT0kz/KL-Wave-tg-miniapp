@@ -22,6 +22,8 @@
     overflow: hidden;
     border-radius: 8px;
     border: 1px solid var(--fc-title-primary);
+    padding: 1px;
+    box-sizing: border-box;
 }
 
 .image {
@@ -29,4 +31,5 @@
     height: 100%;
     object-fit: cover;
     object-position: center;
+    display: block;
 }

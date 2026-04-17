@@ -1,6 +1,6 @@
 import { useId } from "react";
 import styles from "./LabelTextArea.module.css";
-import Star from "../../assets/Svg/Star";
+import Star from "@assets/SvgComponents/Star";
 
 /**
  * Компонент Label + textarea (LabelTextArea)

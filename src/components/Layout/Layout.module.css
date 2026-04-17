@@ -10,7 +10,5 @@
 }
 
 .content {
-    padding-left: 20px;
-    padding-right: 20px;
     padding-bottom: calc(var(--footer-navbar-height) + 36px);
 }
