@@ -1,0 +1,22 @@
+.container {
+    width: 100%;
+    padding: 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.contactsFormUser {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.containerBrief {
+    display: flex;
+    justify-content: space-between;
+}
+
+.labelBrief {
+    font-size: var(--h3-size);
+}

@@ -1,0 +1,29 @@
+.container {
+    width: 100%;
+    padding: 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.containerContats {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.containerImage {
+    width: 100%;
+    height: 91px;
+    overflow: hidden;
+    border-radius: 8px;
+    border: 1px solid var(--fc-title-primary);
+}
+
+.image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
