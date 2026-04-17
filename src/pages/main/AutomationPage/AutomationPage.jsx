@@ -54,9 +54,6 @@ export const AutomationPage = () => {
       <Hero heroTitle="Автоматизация" image={automatizationImage} />
       <Features featuresText={featuresText} checklistItems={checklistItems}  checklistItems2={checklistItems2} tagsListItems={tagsListItems} />
       <WhatYouGet cards={whatYouGetCards} />
-      <ButtonComponent isWidthGriddy={true}>
-          На главную
-      </ButtonComponent>
     </main>
   );
 }

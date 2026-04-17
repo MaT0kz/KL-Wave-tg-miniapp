@@ -56,9 +56,6 @@ export const ChatbotsPage = () => {
       <Hero heroTitle="Чат-боты" image={chatBotImage} />
       <Features featuresText={featuresText} checklistItems={checklistItems} checklistItems2={checklistItems2} tagsListItems={tagsListItems} />
       <WhatYouGet cards={whatYouGetCards} />
-      <ButtonComponent isWidthGriddy={true}>
-          На главную
-      </ButtonComponent>
     </main>
   );
 }

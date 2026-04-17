@@ -9,7 +9,7 @@ import styles from "./ButtonComponent.module.css";
  * @param {Object} props - Свойства компонента
  * @param {string} props.arrowOrientation - Ориентация стрелки, если не предоставлено, то её не будет
  * @param {boolean} [props.isWidthGriddy=false] - Занимает ли кнопка всю ширину родителя
- * @param {boolean} [props.isSecondStyle=false] - Активен ли второй стиль для кнопки
+ * @param {boolean} [props.isContentCentered=false] - Нужно ли отцетровать дочерние элементы
  * @param {function} props.onClick - Callback при нажатии
  * @param {boolean} [props.disabled=false] - Блокировка кнопки
  */
@@ -17,14 +17,18 @@ const ButtonComponent = ({
     children,
     arrowOrientation = null,
     isWidthGriddy = false,
-    isSecondStyle = false,
+    isContentCentered = false,
     onClick,
     className = "",
     disabled = false,
 }) => {
     return (
         <button
-            className={`${className} ${isWidthGriddy ? styles.griddyWidth : ""} ${isSecondStyle ? styles.secondStyle : ""} ${styles.wrapper}`}
+            className={`${className} ${styles.wrapper}`}
+            style={{
+                width: isWidthGriddy ? "100%" : "",
+                justifyContent: isContentCentered ? "center" : "",
+            }}
             onClick={onClick}
             disabled={disabled}
         >
