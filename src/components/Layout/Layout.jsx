@@ -1,17 +1,18 @@
 import styles from "./Layout.module.css";
-import { UserСontactsPage } from "@pages/UserСontactsPage/UserСontactsPage";
-import { СompanyСontactsPage } from "@pages/СompanyСontactsPage/СompanyСontactsPage";
-import { ConfirmationApplicationPage } from "@pages/ConfirmationApplicationPage/ConfirmationApplicationPage";
+import FooterNavbar from "@components/FooterNavbar/FooterNavbar";
+import { useState } from "react";
+import { NAVBAR_TITLES } from "../../constants/navbaritems";
+import PageSwitcher from "@components/PageSwitcher/PageSwitcher";
 
 export const Layout = () => {
+    const [activeTab, setActiveTab] = useState(NAVBAR_TITLES.DEFAULT);
 
-  return (
-    <div className={styles.layout}>
-      <header className={styles.header}></header>
-      <main className={styles.content}>
-        <ConfirmationApplicationPage />
-      </main>
-      <footer className={styles.footer}></footer>
-    </div>
-  );
+    return (
+        <div className={styles.layout}>
+            <main className={styles.content}>
+                <PageSwitcher activePage={activeTab} />
+            </main>
+            <FooterNavbar activeTab={activeTab} onClick={setActiveTab} />
+        </div>
+    );
 };

@@ -1,9 +1,10 @@
 .container {
     width: 100%;
-    padding: 16px 0;
+    padding-top: 10px;
     display: flex;
     flex-direction: column;
     gap: 32px;
+    align-items: center;
 }
 
 .containerContats {
@@ -11,6 +12,8 @@
     flex-direction: column;
     gap: 8px;
     margin-bottom: 14px;
+    width: 100%;
+    align-items: center;
 }
 
 .containerImage {

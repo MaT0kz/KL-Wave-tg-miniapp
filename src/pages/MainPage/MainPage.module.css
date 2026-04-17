@@ -1,0 +1,40 @@
+.flex {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.wrapper {
+}
+
+.wrapper img {
+    display: block;
+}
+
+.container {
+    width: 100%;
+    gap: 16px;
+}
+
+.logoWrapper {
+    width: 100%;
+    padding: 16px;
+    padding-top: 32px;
+    gap: 32px;
+}
+
+.logo {
+    height: 20px;
+}
+
+.imageContainer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.buttonsWrapper {
+    width: 100%;
+    align-items: center;
+    gap: 16px;
+}

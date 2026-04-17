@@ -1,0 +1,67 @@
+.wrapper {
+    --footer-border-radius: 20px;
+    --max-clicable-area-width: 106px;
+    --active-state-width: 74px;
+    position: fixed;
+    width: 100%;
+    max-width: 430px;
+    height: var(--footer-navbar-height);
+    background-color: var(--bg-secondary);
+    bottom: 0;
+    border-top-left-radius: var(--footer-border-radius);
+    border-top-right-radius: var(--footer-border-radius);
+}
+
+.wrapper svg {
+    display: block;
+}
+
+.navList {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    margin: 0;
+    padding: 0;
+    padding-top: 7.5px;
+    list-style: none;
+}
+
+.navListItem {
+}
+
+.clickableArea {
+    width: 100%;
+    max-width: var(--max-clicable-area-width);
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    justify-self: center;
+    cursor: pointer;
+    background-color: transparent;
+    border: none;
+}
+
+.contentWrapper {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px;
+    box-sizing: border-box;
+    max-width: 72px;
+    width: var(--active-state-width);
+    border-radius: 8px;
+}
+
+.active {
+    background-color: var(--bg-primary);
+}
+
+.iconWrapper {
+}
+
+.title {
+    font-size: 14px;
+    user-select: none;
+}

@@ -1,21 +1,26 @@
 import { useId } from "react";
 import styles from "./LabelInput.module.css";
-import Star from "../../assets/Svg/Star";
+import Star from "../../assets/SvgComponents/Star";
+import { ReactComponent as CopyIcon } from "@assets/images/contacts/copy-icon.svg";
 
 /**
  * Компонент Label + input (LabelInput)
  *
  * @param {Object} props - Свойства компонента
- * @param {boolean} props.title - Название поля
- * @param {boolean} props.icon - Иконка рядом с названием поля
- * @param {boolean} props.placeholder - Placeholder поля ввода
+ * @param {string} props.title - Название поля
+ * @param {ReactComponent} props.icon - Иконка рядом с названием поля
+ * @param {string} props.inputType - Тип поля ввода
+ * @param {string} props.placeholder - Placeholder поля ввода
+ * @param {boolean} [props.isCopyButton=false] - Показана ли иконка копирования
  * @param {boolean} [props.isRequered=false] - Обязательно ли поле
  * @param {boolean} [props.isError=false] - Есть ли ошибка в заполнении поля
  */
 const LabelInput = ({
     title,
     icon,
+    inputType = "text",
     placeholder,
+    isCopyButton = false,
     isRequered = false,
     isError = false,
     className = "",
@@ -30,13 +35,20 @@ const LabelInput = ({
                     {isRequered ? <Star /> : ""}
                 </div>
             </label>
-            <input
-                id={id}
-                type="text"
-                className={`${isError ? styles.inputError : ""} ${styles.input}`}
-                placeholder={placeholder}
-                required={isRequered}
-            />
+            <div className={styles.inputWrapper}>
+                <input
+                    id={id}
+                    type={inputType}
+                    className={`${isError ? styles.inputError : ""} ${styles.input}`}
+                    placeholder={placeholder}
+                    required={isRequered}
+                />
+                {isCopyButton && (
+                    <button className={styles.copyIconWrapper}>
+                        <CopyIcon className={styles.copyIcon} />
+                    </button>
+                )}
+            </div>
         </div>
     );
 };

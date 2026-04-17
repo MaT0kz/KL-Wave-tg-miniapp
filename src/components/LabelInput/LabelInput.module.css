@@ -3,6 +3,7 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
+    width: 100%;
 }
 
 .wrapper svg {
@@ -64,4 +65,26 @@
 .inputError {
     border: 1px solid var(--error);
     background-color: var(--bg-error);
+}
+
+.inputWrapper {
+    position: relative;
+}
+
+.copyIconWrapper {
+    position: absolute;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    right: 16px;
+    top: 17px;
+}
+
+.copyIcon {
+    display: block;
+    stroke: var(--fc-title-primary);
+    width: 18px;
+    height: 18px;
 }

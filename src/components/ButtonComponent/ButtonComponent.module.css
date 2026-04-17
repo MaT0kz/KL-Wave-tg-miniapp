@@ -21,17 +21,30 @@
     stroke: var(--fc-primary);
 }
 
-.wrapper:active {
+.wrapper:not(:disabled):active {
     background-color: var(--bg-button);
     color: var(--fc-btn-primary);
 }
 
-.wrapper:active .textContent {
+.wrapper:not(:disabled):active .textContent {
     color: var(--fc-btn-primary);
 }
 
-.wrapper:active svg path {
+.wrapper:not(:disabled):active svg path {
     stroke: var(--fc-btn-primary);
+}
+
+/* disabled */
+.wrapper:disabled {
+    background-color: var(--bg-btn-disabled);
+}
+
+.wrapper:disabled .textContent {
+    color: var(--fc-btn-disabled);
+}
+
+.wrapper:disabled svg path {
+    stroke: var(--fc-btn-disabled);
 }
 
 .griddyWidth {
@@ -43,4 +56,31 @@
     color: var(--fc-primary);
     text-wrap: nowrap;
     font-weight: var(--fw-medium);
+}
+
+/* second style */
+
+.secondStyle {
+    background-color: var(--bg-button);
+}
+
+.secondStyle .textContent {
+    color: var(--fc-btn-primary);
+}
+
+.secondStyle svg path {
+    stroke: var(--fc-btn-primary);
+}
+
+.secondStyle:not(:disabled):active {
+    background-color: var(--bg-secondary);
+    color: var(--fc-btn-primary);
+}
+
+.secondStyle:not(:disabled):active .textContent {
+    color: var(--fc-primary);
+}
+
+.secondStyle:not(:disabled):active svg path {
+    stroke: var(--fc-primary);
 }
