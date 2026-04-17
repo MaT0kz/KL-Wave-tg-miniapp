@@ -20,6 +20,7 @@ const CompanyContactsPage = () => {
                     placeholder="+7 (XXX) XXX-XX-XX"
                     inputType="tel"
                     isCopyButton={true}
+                    readOnly={true}
                 />
                 <LabelInput
                     title="Почта"
@@ -27,12 +28,14 @@ const CompanyContactsPage = () => {
                     placeholder="klwave@gmail.com"
                     inputType="email"
                     isCopyButton={true}
+                    readOnly={true}
                 />
                 <div className={styles.containerContats}>
                     <LabelInput
                         title="Адрес"
                         icon={<MapPinIcon />}
                         placeholder="Екатеринбург, пр-кт Ленина, 6а "
+                        readOnly={true}
                     />
                     <div className={styles.containerImage}>
                         <img

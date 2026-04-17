@@ -14,6 +14,7 @@ import { ReactComponent as CopyIcon } from "@assets/images/contacts/copy-icon.sv
  * @param {boolean} [props.isCopyButton=false] - Показана ли иконка копирования
  * @param {boolean} [props.isRequered=false] - Обязательно ли поле
  * @param {boolean} [props.isError=false] - Есть ли ошибка в заполнении поля
+ * @param {boolean} [props.readOnly=false] - Поле только для чтения
  */
 const LabelInput = ({
     title,
@@ -24,6 +25,7 @@ const LabelInput = ({
     isRequered = false,
     isError = false,
     className = "",
+    readOnly = false,
 }) => {
     const id = useId();
     return (
@@ -42,6 +44,7 @@ const LabelInput = ({
                     className={`${isError ? styles.inputError : ""} ${styles.input}`}
                     placeholder={placeholder}
                     required={isRequered}
+                    readOnly={readOnly}
                 />
                 {isCopyButton && (
                     <button className={styles.copyIconWrapper}>

@@ -5,7 +5,8 @@
       "paths": {
         "@components/*": ["components/*"],
         "@assets/*": ["assets/*"],
-        "@pages/*": ["pages/*"]
+        "@pages/*": ["pages/*"],
+        "@constants/*": ["constants/*"]
       }
     }
 }
