@@ -13,7 +13,7 @@ export const RequestEstimate = ({ estimateOptionsList, calculatedCost }) => {
                         </div>
                     ))
                 }
-                <div className={styles.optionsListEl}>
+                <div className={styles.optionsListEl} style={{alignItems: 'center'}}>
                     <p>Стоимость:</p>
                     <span className={styles.costEl}>
                         ≈{calculatedCost}

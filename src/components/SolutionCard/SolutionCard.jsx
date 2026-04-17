@@ -1,4 +1,5 @@
 import styles from './SolutionCard.module.css'
+import ButtonComponent from '@components/ButtonComponent/ButtonComponent'
 
 export const SolutionCard = ({ cardTitle, imagePath, cardIconsPaths, cardText, advantageText }) => {
     return (
@@ -25,7 +26,7 @@ export const SolutionCard = ({ cardTitle, imagePath, cardIconsPaths, cardText, a
                     </svg>
                     <span>{advantageText}</span>
                 </div>
-                <button className={styles.solutionsCard__btn}>Смотреть кейсы</button>
+                <ButtonComponent className={styles.solutionsCard__btn}>Смотреть кейсы</ButtonComponent>
             </div>
         </div>
     )

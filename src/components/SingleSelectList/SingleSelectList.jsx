@@ -22,3 +22,13 @@ export const SingleSelectList = ({ options, listName }) => {
         </div>
     )
 }
+
+/*
+const optionsList = [
+    'Срочно (до месяца)',
+    'Средне (1-3 месяца)',
+    'Не спешим (до года)',
+    'Другое',
+  ]
+<SingleSelectList options={optionsList} listName='time'></SingleSelectList>
+*/ 

@@ -13,7 +13,7 @@ export const RequestPageCover = ({ requestTitle, previewImg, messageText, additi
                     <p className={styles.accentText}>{additionalText}</p> 
                 : <></>}
             </div>
-            <ButtonComponent>{buttonText}</ButtonComponent>
+            <ButtonComponent isWidthGriddy={true}>{buttonText}</ButtonComponent>
         </div>
     )
 }

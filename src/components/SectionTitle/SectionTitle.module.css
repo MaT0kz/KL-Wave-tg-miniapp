@@ -1,4 +1,5 @@
 .wrapper {
+    width: 100%;
     max-width: 343px;
     background-color: var(--bg-banner);
     padding: 16px 15px;

@@ -1,8 +1,11 @@
+import { SolutionsList } from "@components/SolutionsList/SolutionsList";
 function App() {
 
   return (
     <>
-      <div className="container"></div>
+      <div className="container">
+        <SolutionsList></SolutionsList>
+      </div>
     </>
   );
 }

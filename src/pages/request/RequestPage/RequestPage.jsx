@@ -46,7 +46,6 @@ const ests = [
     <RequestPage
           trackerStepsList={steps}
           questionText='Оценка проекта'
-          buttonText='Далее'
           isMoveButtons={true}
           buttons={
             <>

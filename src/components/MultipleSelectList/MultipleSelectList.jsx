@@ -22,3 +22,14 @@ export const MultipleSelectList = ({ options, listName }) => {
         </div>
     )
 }
+
+/*
+const optionsList = [
+    'Личный кабинет',
+    'Авторизация',
+    'Оплата',
+    'Интеграция с CRM',
+    'Админка',
+    'Уведомления',
+    'AI-функции'
+  ] */

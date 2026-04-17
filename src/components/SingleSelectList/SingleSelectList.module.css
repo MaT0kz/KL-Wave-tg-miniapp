@@ -9,6 +9,7 @@
     align-items: center;
     gap: 14px;
     font-size: 20px;
+    font-weight: var(--fw-medium);
 }
 
 .radioInput {

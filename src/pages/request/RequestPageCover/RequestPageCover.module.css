@@ -3,6 +3,7 @@
     flex-direction: column;
     align-items: center;
     gap: 64px;
+    margin: 32px 0px;
 }
 
 .previewContent {
@@ -27,11 +28,5 @@
 }
 
 .requestPreview button {
-    width: 100%;
     margin-top: 20px;
-    background-color: var(--bg-secondary);
-}
-
-.requestPreview button p {
-    color: var(--fc-primary);
 }

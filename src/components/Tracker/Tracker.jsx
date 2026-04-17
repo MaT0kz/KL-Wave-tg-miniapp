@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 
 /* .checked - стиль trackerCheckbox, где галочка на трекере
     .current - стиль trackerCheckbox, где точка внутри (когда на текущей странице)
-    .checked-line - ситль trackLine, у предыдущих пройденных путей 
+    .checkedLine - ситль trackLine, у предыдущих пройденных путей 
 */
 
 
@@ -28,7 +28,7 @@ export const Tracker = ({ stepsList, trackerName }) => {
                 <div key={`${trackerName}-step-${index}`} className={styles.trackerStepEl}>
                     <div
                         style={{ width: `${trackLineWidth}px` }}
-                        className={styles.trackLine} /* ${styles.checked-line} */
+                        className={`${styles.trackLine}`} /* ${styles.checked-line} */
                     ></div>
                     <div className={styles.trackStep}>
                         <div
