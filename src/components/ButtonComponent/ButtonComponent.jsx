@@ -1,5 +1,5 @@
-import ArrowLeftSvg from "../../assets/Svg/ArrowLeftSvg";
-import ArrowRightSvg from "../../assets/Svg/ArrowRightSvg";
+import ArrowLeftSvg from "../../assets/SvgComponents/ArrowLeftSvg";
+import ArrowRightSvg from "../../assets/SvgComponents/ArrowRightSvg";
 import { BUTTON_ARROW_ORIENTATION } from "../../constants/buttonArrowOrientation";
 import styles from "./ButtonComponent.module.css";
 
