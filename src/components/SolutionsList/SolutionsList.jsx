@@ -1,17 +1,17 @@
 import styles from './SolutionsList.module.css'
 import { SolutionCard } from '../SolutionCard/SolutionCard'
 
-import chatBotImage from '../../../assets/images/main/chat-bot.jpg'
-import chatBotIcon1 from '../../../assets/images/main/support-icon.svg';
-import chatBotIcon2 from '../../../assets/images/main/chat-icon.svg';
+import chatBotImage from '@assets/images/main/chat-bot.jpg'
+import chatBotIcon1 from '@assets/images/main/support-icon.svg?react';
+import chatBotIcon2 from '@assets/images/main/chat-icon.svg?react';
 
-import miniappsImage from '../../../assets/images/main/mini-apps.png';
-import miniappsIcon1 from '../../../assets/images/main/phone-icon.svg';
-import miniappsIcon2 from '../../../assets/images/main/dots.svg';
+import miniappsImage from '@assets/images/main/mini-apps.png';
+import miniappsIcon1 from '@assets/images/main/phone-icon.svg?react';
+import miniappsIcon2 from '@assets/images/main/dots.svg?react';
 
-import autoImage from '../../../assets/images/main/automatization.jpg';
-import autoIcon1 from '../../../assets/images/main/settings-icon.svg';
-import autoIcon2 from '../../../assets/images/main/db-icon.svg';
+import autoImage from '@assets/images/main/automatization.jpg';
+import autoIcon1 from '@assets/images/main/settings-icon.svg?react';
+import autoIcon2 from '@assets/images/main/db-icon.svg?react';
 
 export const SolutionsList = () => {
     return (

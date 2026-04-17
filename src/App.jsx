@@ -1,11 +1,8 @@
-import { Layout } from '@components/Layout/Layout';
-
 function App() {
+
   return (
     <>
-      <div>
-        <Layout />
-      </div>
+      <div className="container"></div>
     </>
   );
 }

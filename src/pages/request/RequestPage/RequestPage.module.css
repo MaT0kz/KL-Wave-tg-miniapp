@@ -1,0 +1,34 @@
+.requestPage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.questionContent {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.moveButtons {
+    width: 100%;
+    display: flex;
+    gap: 16px;
+    margin-top: auto;
+    margin-bottom: 42px;
+}
+
+.sendButtons {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: auto;
+    margin-bottom: 33px;
+}
+
+.sendButtons button:first-child {
+    order: 10;
+}
