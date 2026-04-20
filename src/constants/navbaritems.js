@@ -1,6 +1,7 @@
 import { ReactComponent as homeIcon } from "@assets/svg/home.svg";
 import { ReactComponent as requestIcon } from "@assets/svg/request.svg";
 import { ReactComponent as contactsIcon } from "@assets/svg/contacts.svg";
+import { ROUTER } from "./router";
 
 export const NAVBAR_TITLES = {
     DEFAULT: "default",
@@ -9,7 +10,22 @@ export const NAVBAR_TITLES = {
 };
 
 export const navbarItems = [
-    { id: NAVBAR_TITLES.DEFAULT, title: "Главная", icon: homeIcon },
-    { id: NAVBAR_TITLES.REQUEST, title: "Заявка", icon: requestIcon },
-    { id: NAVBAR_TITLES.CONTACTS, title: "Контакты", icon: contactsIcon },
+    {
+        id: NAVBAR_TITLES.DEFAULT,
+        title: "Главная",
+        icon: homeIcon,
+        link: ROUTER.INDEX.path,
+    },
+    {
+        id: NAVBAR_TITLES.REQUEST,
+        title: "Заявка",
+        icon: requestIcon,
+        link: ROUTER.REQUEST.path,
+    },
+    {
+        id: NAVBAR_TITLES.CONTACTS,
+        title: "Контакты",
+        icon: contactsIcon,
+        link: ROUTER.CONTACTS.path,
+    },
 ];

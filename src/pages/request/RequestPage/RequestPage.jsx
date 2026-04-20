@@ -1,10 +1,14 @@
-import styles from './RequestPage.module.css'
-import SectionTitle from '@components/SectionTitle/SectionTitle'
-import { Tracker } from '@components/Tracker/Tracker'
+import Tracker from "@components/Tracker/Tracker";
+import styles from "./RequestPage.module.css";
+import SectionTitle from "@components/SectionTitle/SectionTitle";
 
-
-
-export const RequestPage = ({ questionText, children, trackerStepsList, buttons, isMoveButtons = true }) => {
+const RequestPage = ({
+    questionText,
+    children,
+    trackerStepsList,
+    buttons,
+    isMoveButtons = true,
+}) => {
     return (
         <div className={styles.requestPage}>
             <Tracker stepsList={trackerStepsList}></Tracker>
@@ -12,20 +16,16 @@ export const RequestPage = ({ questionText, children, trackerStepsList, buttons,
                 <SectionTitle title={questionText}></SectionTitle>
                 {children}
             </div>
-            {
-                isMoveButtons ?
-                    <div className={styles.moveButtons}>
-                        {buttons}
-                    </div>
-                    :
-                    <div className={styles.sendButtons}>
-                        {buttons}
-                    </div>
-            }
+            {isMoveButtons ? (
+                <div className={styles.moveButtons}>{buttons}</div>
+            ) : (
+                <div className={styles.sendButtons}>{buttons}</div>
+            )}
         </div>
-    )
-}
+    );
+};
 
+export default RequestPage;
 
 /* const optionsList = [
     'Сайт',

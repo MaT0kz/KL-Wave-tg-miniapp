@@ -1,10 +1,49 @@
-function App() {
+import AppLayout from "@components/AppLayout/AppLayout";
+import MainPage from "@pages/MainPage/MainPage";
+import CompanyContactsPage from "@pages/CompanyContactsPage/CompanyContactsPage";
+import { ROUTER } from "@constants/router";
+import { ChatbotsPage } from "@pages/main/ChatbotsPage/ChatbotsPage";
+import { MiniAppsPage } from "@pages/main/MiniAppsPage/MiniAppsPage";
+import { AutomationPage } from "@pages/main/AutomationPage/AutomationPage";
+import MainPageLayout from "@pages/MainPage/MainPageLayout";
+import { Route, Routes, useNavigate } from "react-router";
+import { useEffect } from "react";
+import RequestPage from "@pages/RequestPage/RequestPage";
 
-  return (
-    <>
-      <div className="container"></div>
-    </>
-  );
+function App() {
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        navigate(ROUTER.INDEX.path);
+    }, []);
+
+    return (
+        <Routes>
+            <Route element={<AppLayout />}>
+                <Route path={ROUTER.INDEX.path} element={<MainPageLayout />}>
+                    <Route index element={<MainPage />} />
+                    <Route
+                        path={ROUTER.INDEX.children.CHAT_BOTS}
+                        element={<ChatbotsPage />}
+                    />
+                    <Route
+                        path={ROUTER.INDEX.children.MINI_APPS}
+                        element={<MiniAppsPage />}
+                    />
+                    <Route
+                        path={ROUTER.INDEX.children.AUTOMATION}
+                        element={<AutomationPage />}
+                    />
+                </Route>
+
+                <Route path={ROUTER.REQUEST.path} element={<RequestPage />} />
+                <Route
+                    path={ROUTER.CONTACTS.path}
+                    element={<CompanyContactsPage />}
+                />
+            </Route>
+        </Routes>
+    );
 }
 
 export default App;

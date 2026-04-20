@@ -22,7 +22,11 @@ export default defineConfig({
             "@components": "/src/components",
             "@assets": "/src/assets",
             "@pages": "/src/pages",
-            "@constants": "/src/constants"
+            "@constants": "/src/constants",
         },
+    },
+    server: {
+        host: true,
+        allowedHosts: ["shortcake-tapered-monument.ngrok-free.dev"],
     },
 });
