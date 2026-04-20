@@ -4,14 +4,16 @@ import "./index.css";
 import App from "./App";
 import { BrowserRouter } from "react-router";
 
-import { init, backButton, closingBehavior } from "@tma.js/sdk-react";
+// UNCOMMENT IN PROD
+//
+// import { init, backButton, closingBehavior } from "@tma.js/sdk-react";
 
-init();
+// init();
 
-backButton.mount();
+// backButton.mount();
 
-closingBehavior.mount();
-closingBehavior.disableConfirmation();
+// closingBehavior.mount();
+// closingBehavior.disableConfirmation();
 
 createRoot(document.getElementById("root")).render(
     <StrictMode>

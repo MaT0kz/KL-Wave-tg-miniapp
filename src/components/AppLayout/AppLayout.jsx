@@ -1,10 +1,11 @@
 import styles from "./AppLayout.module.css";
 import FooterNavbar from "@components/FooterNavbar/FooterNavbar";
 import { Outlet } from "react-router";
-import { useTelegramBackButton } from "../../hooks/useTelegramBackButton";
+// UNCOMMENT IN PROD
+// import { useTelegramBackButton } from "../../hooks/useTelegramBackButton";
 
 const AppLayout = () => {
-    useTelegramBackButton();
+    // useTelegramBackButton();
 
     return (
         <div className="container">
