@@ -2,15 +2,15 @@
     max-width: 343px;
     width: min-content;
     padding: var(--btn-padding);
-    background-color: var(--bg-button);
+    background-color: var(--bg-secondary);
     border: 1px solid var(--bg-button);
     border-radius: 8px;
-    color: var(--fc-btn-primary);
     display: flex;
     align-items: center;
     justify-content: space-between;
     cursor: pointer;
     gap: 10px;
+    transition: all var(--anim-transition);
 }
 
 .wrapper:focus-visible {
@@ -18,6 +18,19 @@
 }
 
 .wrapper svg path {
+    stroke: var(--fc-primary);
+}
+
+.wrapper:active {
+    background-color: var(--bg-button);
+    color: var(--fc-btn-primary);
+}
+
+.wrapper:active .textContent {
+    color: var(--fc-btn-primary);
+}
+
+.wrapper:active svg path {
     stroke: var(--fc-btn-primary);
 }
 
@@ -27,21 +40,7 @@
 
 .textContent {
     font-size: 20px;
-    color: var(--fc-btn-primary);
-    text-wrap: nowrap;
-    text-align: center;
-    width: 100%;
-    margin: 0; 
-}
-
-.secondStyle {
-    background-color: var(--bg-secondary);
-}
-
-.secondStyle .textContent {
     color: var(--fc-primary);
-}
-
-.secondStyle svg path {
-    stroke: var(--fc-primary);
+    text-wrap: nowrap;
+    font-weight: var(--fw-medium);
 }

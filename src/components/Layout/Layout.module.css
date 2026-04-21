@@ -25,6 +25,8 @@
     min-height: 100dvh;
     padding-top: var(--header-height);
     padding-bottom: var(--footer-height);
+    padding-left: 43px;
+    padding-right: 43px;
 }
 
 .footer {

@@ -1,7 +1,7 @@
 import styles from "./Layout.module.css";
-import { ChatbotsPage } from "@pages/main/ChatbotsPage/ChatbotsPage";
-import { MiniAppsPage } from "@pages/main/MiniAppsPage/MiniAppsPage";
-import { AutomationPage } from "@pages/main/AutomationPage/AutomationPage";
+import { UserСontactsPage } from "@pages/UserСontactsPage/UserСontactsPage";
+import { СompanyСontactsPage } from "@pages/СompanyСontactsPage/СompanyСontactsPage";
+import { ConfirmationApplicationPage } from "@pages/ConfirmationApplicationPage/ConfirmationApplicationPage";
 
 export const Layout = () => {
 
@@ -9,7 +9,7 @@ export const Layout = () => {
     <div className={styles.layout}>
       <header className={styles.header}></header>
       <main className={styles.content}>
-        <ChatbotsPage />
+        <ConfirmationApplicationPage />
       </main>
       <footer className={styles.footer}></footer>
     </div>

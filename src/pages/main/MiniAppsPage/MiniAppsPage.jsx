@@ -56,9 +56,6 @@ export const MiniAppsPage = () => {
       <Hero heroTitle="Mini Apps" image={miniAppsImage} />
       <Features featuresText={featuresText} checklistItems={checklistItems} checklistItems2={checklistItems2} tagsListItems={tagsListItems} />
       <WhatYouGet cards={whatYouGetCards} />
-      <ButtonComponent isWidthGriddy={true}>
-          На главную
-      </ButtonComponent>
     </main>
   );
 }
