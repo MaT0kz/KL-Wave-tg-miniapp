@@ -13,8 +13,9 @@ import { ReactComponent as CopyIcon } from "@assets/images/contacts/copy-icon.sv
  * @param {string} props.placeholder - Placeholder поля ввода
  * @param {boolean} [props.isCopyButton=false] - Показана ли иконка копирования
  * @param {boolean} [props.isRequered=false] - Обязательно ли поле
- * @param {boolean} [props.isError=false] - Есть ли ошибка в заполнении поля
  * @param {boolean} [props.readOnly=false] - Поле только для чтения
+ * @param {object} props.register - Объект регистрации из react-hook-form
+ * @param {object} props.error - Объект ошибки из react-hook-form
  */
 const LabelInput = ({
     title,
@@ -23,9 +24,10 @@ const LabelInput = ({
     placeholder,
     isCopyButton = false,
     isRequered = false,
-    isError = false,
     className = "",
     readOnly = false,
+    register,
+    error
 }) => {
     const id = useId();
     return (
@@ -41,10 +43,10 @@ const LabelInput = ({
                 <input
                     id={id}
                     type={inputType}
-                    className={`${isError ? styles.inputError : ""} ${styles.input}`}
+                    className={`${error ? styles.inputError : ""} ${styles.input}`}
                     placeholder={placeholder}
-                    required={isRequered}
                     readOnly={readOnly}
+                    {...register}
                 />
                 {isCopyButton && (
                     <button className={styles.copyIconWrapper}>
