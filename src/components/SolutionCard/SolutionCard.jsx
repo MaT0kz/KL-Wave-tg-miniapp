@@ -26,7 +26,7 @@ export const SolutionCard = ({ cardTitle, imagePath, cardIconsPaths, cardText, a
                     </svg>
                     <span>{advantageText}</span>
                 </div>
-                <ButtonComponent className={styles.solutionsCard__btn}>Смотреть кейсы</ButtonComponent>
+                <ButtonComponent isWidthGriddy={true} className={styles.solutionsCard__btn}>Смотреть кейсы</ButtonComponent>
             </div>
         </div>
     )
