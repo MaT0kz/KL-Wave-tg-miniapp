@@ -20,7 +20,7 @@
     --bg-textarea: #d7e6fd;
     --bg-button: #0553db;
     --bg-btn-disabled: #dce6fa;
-    --bg-line: #C6C6C6;
+    --bg-line: #c6c6c6;
 
     --br-primary: #0553db;
     --br-price-btn: #043EA8;
@@ -110,4 +110,8 @@ h3 {
 .container {
     max-width: 343px;
     margin: 0 auto;
+}
+
+a {
+    text-decoration: none;
 }

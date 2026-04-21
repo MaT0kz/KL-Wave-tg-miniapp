@@ -1,27 +1,27 @@
-import styles from './SingleSelectList.module.css'
+import { useId } from "react";
+import styles from "./SingleSelectList.module.css";
 
-export const SingleSelectList = ({ options, listName }) => {
+export const SingleSelectList = ({ options, listName = "list" }) => {
+    const listId = useId();
+
     return (
         <div className={styles.list}>
             {options?.map((optionText, index) => (
-                <div
-                    key={`${listName}-option-${index}`}
-                    className={styles.listOption}
-                >
+                <div key={index} className={styles.listOption}>
                     <input
-                        id={`${listName}-option-${index}`}
+                        id={`${listId}-option-${index}`}
                         type="radio"
                         name={listName}
                         className={styles.radioInput}
                     />
-                    <label htmlFor={`${listName}-option-${index}`}>
+                    <label htmlFor={`${listId}-option-${index}`}>
                         {optionText}
                     </label>
                 </div>
             ))}
         </div>
-    )
-}
+    );
+};
 
 /*
 const optionsList = [
@@ -31,4 +31,4 @@ const optionsList = [
     'Другое',
   ]
 <SingleSelectList options={optionsList} listName='time'></SingleSelectList>
-*/ 
+*/

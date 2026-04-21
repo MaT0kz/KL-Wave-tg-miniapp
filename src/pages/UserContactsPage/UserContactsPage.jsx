@@ -12,39 +12,44 @@ import { ReactComponent as UserIcon } from "@assets/images/contacts/user-icon.sv
 import { ReactComponent as SuitcaseIcon } from "@assets/images/contacts/suitcase-icon.svg";
 import { ReactComponent as EditPencilLineIcon } from "@assets/images/contacts/edit-pencil-line-icon.svg";
 
-const UserContactsPage = () => {
+const UserContactsPage = ({
+    onClickBack,
+    onClickNext,
+    isNotOnRequestPage = true,
+}) => {
     const {
         register,
         handleSubmit,
         formState: { errors, isValid },
-        reset
+        reset,
     } = useForm({
         defaultValues: {
-            name: '',
-            companyName: '',
-            phone: '',
-            additionally: ''
+            name: "",
+            companyName: "",
+            phone: "",
+            additionally: "",
         },
-        mode: 'onChange'
+        mode: "onChange",
     });
 
     const handleformSubmission = (data) => {
-        console.log('Form submitted:', data);
-        reset()
-    }
+        return () => {
+            console.log("Form submitted:", data);
+            onClickNext();
+            reset();
+        };
+    };
 
     const handleBack = () => {
-        console.log('Назад');
-    }
+        console.log("Назад");
+        onClickBack();
+    };
 
     return (
         <div className={styles.container}>
-            <SectionTitle 
-                title="Заполните данные" 
-                className="title"
-            />
-            <form 
-                onSubmit={handleSubmit(handleformSubmission)} 
+            <SectionTitle title="Заполните данные" className="title" />
+            <form
+                onSubmit={handleSubmit(handleformSubmission)}
                 className={styles.contactsFormUser}
             >
                 <LabelInput
@@ -52,7 +57,9 @@ const UserContactsPage = () => {
                     title="Имя"
                     isRequered={true}
                     placeholder="Введите ваше имя"
-                    register={register('name', { required: 'Поле "Имя" не заполненно' })}
+                    register={register("name", {
+                        required: 'Поле "Имя" не заполненно',
+                    })}
                     error={errors.name}
                 />
                 <LabelInput
@@ -60,7 +67,9 @@ const UserContactsPage = () => {
                     title="Компания"
                     isRequered={true}
                     placeholder="Название компании"
-                    register={register('companyName', { required: 'Поле "Компания" не заполненно' })}
+                    register={register("companyName", {
+                        required: 'Поле "Компания" не заполненно',
+                    })}
                     error={errors.companyName}
                 />
                 <LabelInput
@@ -68,20 +77,21 @@ const UserContactsPage = () => {
                     title="Телефон"
                     isRequered={true}
                     placeholder="+7 (XXX) XXX-XX-XX"
-                    register={register('phone', { 
+                    register={register("phone", {
                         required: 'Поле "Телефон" не заполненно',
                         pattern: {
                             value: /^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/,
-                            message: 'Введите номер в формате +7 (XXX) XXX-XX-XX'
-                        }
-                        })}
+                            message:
+                                "Введите номер в формате +7 (XXX) XXX-XX-XX",
+                        },
+                    })}
                     error={errors.phone}
                 />
                 <LabelTextArea
                     icon={<EditPencilLineIcon />}
                     title="Дополнительно"
                     placeholder="Введите текст здесь..."
-                    register={register('additionally', { required: false })}
+                    register={register("additionally", { required: false })}
                 />
                 <div className={styles.containerBrief}>
                     <span className={styles.labelBrief}>
@@ -90,27 +100,30 @@ const UserContactsPage = () => {
                     <ToggleSwitch />
                 </div>
             </form>
-
-            <div className={styles.containerButton}>
-                <ButtonComponent 
-                    isWidthGriddy={true} 
-                    isContentCentered={true} 
-                    type="button" 
-                    onClick={handleBack}
-                >
-                    Назад
-                </ButtonComponent>
-                <ButtonComponent 
-                    isWidthGriddy={true} 
-                    isContentCentered={true} 
-                    isSecondStyleUsed={true} 
-                    disabled={!isValid} 
-                    type="button"
-                    onClick={handleSubmit(handleformSubmission)}
-                >
-                    Отправить
-                </ButtonComponent>
-            </div>
+            {isNotOnRequestPage ? (
+                <div className={styles.containerButton}>
+                    <ButtonComponent
+                        isWidthGriddy={true}
+                        isContentCentered={true}
+                        type="button"
+                        onClick={handleBack}
+                    >
+                        Назад
+                    </ButtonComponent>
+                    <ButtonComponent
+                        isWidthGriddy={true}
+                        isContentCentered={true}
+                        isSecondStyleUsed={true}
+                        disabled={!isValid}
+                        type="button"
+                        onClick={handleSubmit(handleformSubmission)}
+                    >
+                        Отправить
+                    </ButtonComponent>
+                </div>
+            ) : (
+                ""
+            )}
         </div>
     );
 };

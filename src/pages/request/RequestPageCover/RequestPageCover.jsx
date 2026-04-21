@@ -1,24 +1,47 @@
-import SectionTitle from "@components/SectionTitle/SectionTitle"
-import styles from './RequestPageCover.module.css'
-import ButtonComponent from "@components/ButtonComponent/ButtonComponent"
+import SectionTitle from "@components/SectionTitle/SectionTitle";
+import styles from "./RequestPageCover.module.css";
+import ButtonComponent from "@components/ButtonComponent/ButtonComponent";
 
-export const RequestPageCover = ({ requestTitle, previewImg, messageText, additionalText = '', buttonText }) => {
+const RequestPageCover = ({
+    requestTitle,
+    previewImg,
+    messageText,
+    additionalText = "",
+    buttonText,
+    onClick,
+}) => {
     return (
         <div className={styles.requestPreview}>
             <SectionTitle title={requestTitle}></SectionTitle>
             <div className={styles.previewContent}>
-                <img className={styles.previewImg} src={previewImg} alt="Обложка заявки" />
+                <img
+                    className={styles.previewImg}
+                    src={previewImg}
+                    alt="Обложка заявки"
+                />
                 <p>{messageText}</p>
-                {additionalText != '' ?
-                    <p className={styles.accentText}>{additionalText}</p> 
-                : <></>}
+                {additionalText != "" ? (
+                    <p className={styles.accentText}>{additionalText}</p>
+                ) : (
+                    <></>
+                )}
             </div>
-            <ButtonComponent isWidthGriddy={true}>{buttonText}</ButtonComponent>
+            <ButtonComponent
+                isWidthGriddy={true}
+                isContentCentered={true}
+                isSecondStyleUsed={true}
+                onClick={onClick}
+            >
+                {buttonText}
+            </ButtonComponent>
         </div>
-    )
-}
+    );
+};
 
-{/*
+export default RequestPageCover;
+
+{
+    /*
     import requestPreview from '@assets/images/main/request-preview.svg?react';
     import requestFinal from '@assets/images/main/request-final.svg?react';
 
@@ -37,4 +60,5 @@ export const RequestPageCover = ({ requestTitle, previewImg, messageText, additi
           buttonText={'На главную'}
         ></RequestPageCover>
     
-    */}
+    */
+}
