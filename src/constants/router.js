@@ -10,20 +10,16 @@ export const ROUTER = {
     },
     REQUEST: {
         path: "request",
-        children: {},
+        children: {
+            REQUEST_FORM: "request-form",
+        },
     },
     CONTACTS: {
         path: "contacts",
         children: {},
     },
     // getters
-    get CHAT_BOTS() {
-        return `${this.INDEX.path}/${this.INDEX.children.CHAT_BOTS}`;
-    },
-    get MINI_APPS() {
-        return `${this.INDEX.path}/${this.INDEX.children.MINI_APPS}`;
-    },
-    get AUTOMATION() {
-        return `${this.INDEX.path}/${this.INDEX.children.AUTOMATION}`;
+    get REQUEST_FORM() {
+        return `${this.REQUEST.path}/${this.REQUEST.children.REQUEST_FORM}`;
     },
 };

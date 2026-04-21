@@ -15,6 +15,7 @@
     display: flex;
     align-items: center;
     font-size: var(--fs-small);
+    overflow: visible;
 }
 
 .trackStep {
@@ -22,11 +23,13 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    overflow: visible;
 }
 
 .trackStep label {
     position: absolute;
     top: 110%;
+    color: var(--fc-primary);
 }
 
 .trackerStepEl:first-child .trackLine {
@@ -45,20 +48,20 @@
     width: var(--step-size);
     height: var(--step-size);
     margin: 0;
-    border-radius: 100%;  
+    border-radius: 100%;
     border: 1px solid var(--bg-line);
     background-color: transparent;
     cursor: pointer;
-    transition: all 0.2s ease; 
-} 
-
+    transition: all 0.2s ease;
+}
 
 .checked {
     border-color: var(--bg-button);
 }
 
-.checkedLine, .checked {
-    background-color: var(--bg-button);;
+.checkedLine,
+.checked {
+    background-color: var(--bg-button);
 }
 
 .current {
@@ -66,22 +69,22 @@
 }
 
 .current::after {
-    content: '';
+    content: "";
     position: absolute;
     width: 4px;
     height: 4px;
     top: calc(var(--step-size) - 12px);
-    left: calc(var(--step-size) - 12px);;
+    left: calc(var(--step-size) - 12px);
     border-radius: 100%;
     background-color: var(--bg-button);
 }
 
 .checked::before,
 .checked::after {
-    content: '';
+    content: "";
     position: absolute;
     background-color: white;
-    border-radius: 1px; 
+    border-radius: 1px;
 }
 
 /* check long-part */

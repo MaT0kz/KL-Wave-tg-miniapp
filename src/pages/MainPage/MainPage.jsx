@@ -32,7 +32,7 @@ const MainPage = () => {
                         arrowOrientation={BUTTON_ARROW_ORIENTATION.RIGHT}
                         isSecondStyleUsed={true}
                         isWidthGriddy={true}
-                        onClick={handleMainButtonClick(ROUTER.REQUEST.path)}
+                        onClick={handleMainButtonClick(ROUTER.REQUEST_FORM)}
                     >
                         Рассчитать стоимость
                     </ButtonComponent>
@@ -46,7 +46,6 @@ const MainPage = () => {
                 </div>
                 <SolutionsList />
             </div>
-            <div className={styles.container}></div>
         </div>
     );
 };

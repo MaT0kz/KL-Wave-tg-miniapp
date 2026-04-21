@@ -1,14 +1,15 @@
 import styles from "./Tracker.module.css";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 /* .checked - стиль trackerCheckbox, где галочка на трекере
     .current - стиль trackerCheckbox, где точка внутри (когда на текущей странице)
     .checkedLine - ситль trackLine, у предыдущих пройденных путей 
 */
 
-const Tracker = ({ stepsList, trackerName }) => {
+const Tracker = ({ stepsList, currentStep }) => {
     const trackerRef = useRef(null);
     const [trackLineWidth, setTrackLineWidth] = useState(0);
+    const trackerId = useId();
 
     /* рассчет длины трека */
     useEffect(() => {
@@ -25,20 +26,17 @@ const Tracker = ({ stepsList, trackerName }) => {
     return (
         <div ref={trackerRef} className={styles.tracker}>
             {stepsList.map((stepText, index) => (
-                <div
-                    key={`${trackerName}-step-${index}`}
-                    className={styles.trackerStepEl}
-                >
+                <div key={index} className={styles.trackerStepEl}>
                     <div
                         style={{ width: `${trackLineWidth}px` }}
-                        className={`${styles.trackLine}`} /* ${styles.checked-line} */
+                        className={`${styles.trackLine} ${currentStep >= index ? styles.checkedLine : ""}`} /* ${styles.checked-line} */
                     ></div>
                     <div className={styles.trackStep}>
                         <div
-                            id={`${trackerName}-step-${index}`}
-                            className={`${styles.trackerCheckbox}`} /* ${styles.checked} - ${styles.current}*/
+                            id={`${trackerId}-step-${index}`}
+                            className={`${styles.trackerCheckbox} ${currentStep > index || (index === stepsList.length - 1 && currentStep === index) ? styles.checked : ""} ${currentStep === index ? styles.current : ""}`} /* ${styles.checked} - ${styles.current}*/
                         ></div>
-                        <label htmlFor={`${trackerName}-step-${index}`}>
+                        <label htmlFor={`${trackerId}-step-${index}`}>
                             {stepText}
                         </label>
                     </div>

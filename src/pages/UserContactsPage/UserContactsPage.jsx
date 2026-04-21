@@ -10,10 +10,10 @@ import { ReactComponent as UserIcon } from "@assets/images/contacts/user-icon.sv
 import { ReactComponent as SuitcaseIcon } from "@assets/images/contacts/suitcase-icon.svg";
 import { ReactComponent as EditPencilLineIcon } from "@assets/images/contacts/edit-pencil-line-icon.svg";
 
-const UserContactsPage = () => {
+const UserContactsPage = ({ isNotOnRequestPage = true }) => {
     return (
         <div className={styles.container}>
-            <SectionTitle title="Заполните данные" className="title" />
+            <SectionTitle title="Заполните данные" className={styles.title} />
             <form className={styles.contactsFormUser}>
                 <LabelInput
                     icon={<UserIcon />}
@@ -45,14 +45,26 @@ const UserContactsPage = () => {
                     <ToggleSwitch />
                 </div>
             </form>
-            <div className={styles.containerButton}>
-                <ButtonComponent isWidthGriddy={true} isContentCentered={true}>
-                    Назад
-                </ButtonComponent>
-                <ButtonComponent isWidthGriddy={true} isContentCentered={true} isSecondStyleUsed={true} disabled={false}>
-                    Отправить
-                </ButtonComponent>
-            </div>
+            {isNotOnRequestPage ? (
+                <div className={styles.containerButton}>
+                    <ButtonComponent
+                        isWidthGriddy={true}
+                        isContentCentered={true}
+                    >
+                        Назад
+                    </ButtonComponent>
+                    <ButtonComponent
+                        isWidthGriddy={true}
+                        isContentCentered={true}
+                        isSecondStyleUsed={true}
+                        disabled={false}
+                    >
+                        Отправить
+                    </ButtonComponent>
+                </div>
+            ) : (
+                ""
+            )}
         </div>
     );
 };

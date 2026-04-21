@@ -1,27 +1,27 @@
-import styles from './MultipleSelectList.module.css'
+import { useId } from "react";
+import styles from "./MultipleSelectList.module.css";
 
-export const MultipleSelectList = ({ options, listName }) => {
+export const MultipleSelectList = ({ options, listName = "list" }) => {
+    const listId = useId();
+
     return (
         <div className={styles.list}>
             {options?.map((optionText, index) => (
-                <div
-                    key={`${listName}-option-${index}`}
-                    className={styles.listOption}
-                >
+                <div key={index} className={styles.listOption}>
                     <input
-                        id={`${listName}-option-${index}`}
+                        id={`${listId}-option-${index}`}
                         type="checkbox"
                         name={listName}
                         className={styles.checkboxInput}
                     />
-                    <label htmlFor={`${listName}-option-${index}`}>
+                    <label htmlFor={`${listId}-option-${index}`}>
                         {optionText}
                     </label>
                 </div>
             ))}
         </div>
-    )
-}
+    );
+};
 
 /*
 const optionsList = [

@@ -3,8 +3,16 @@ import ButtonComponent from "@components/ButtonComponent/ButtonComponent";
 import SectionTitle from "@components/SectionTitle/SectionTitle";
 
 import illustrationImage from "@assets/images/contacts/illustration.png";
+import { useNavigate } from "react-router";
+import { ROUTER } from "@constants/router";
 
 const ConfirmationApplicationPage = () => {
+    const navigate = useNavigate();
+
+    const handleClick = () => {
+        navigate(`/${ROUTER.INDEX.path}`, { replace: true });
+    };
+
     return (
         <div className={styles.container}>
             <SectionTitle title="Благодарим Вас!" className="title" />
@@ -19,7 +27,12 @@ const ConfirmationApplicationPage = () => {
                 </p>
             </div>
 
-            <ButtonComponent isWidthGriddy={true} isContentCentered={true}>
+            <ButtonComponent
+                isWidthGriddy={true}
+                isContentCentered={true}
+                isSecondStyleUsed={true}
+                onClick={handleClick}
+            >
                 На главную
             </ButtonComponent>
         </div>

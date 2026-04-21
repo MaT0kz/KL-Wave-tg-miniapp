@@ -9,6 +9,8 @@ import MainPageLayout from "@pages/MainPage/MainPageLayout";
 import { Route, Routes, useNavigate } from "react-router";
 import { useEffect } from "react";
 import RequestPage from "@pages/RequestPage/RequestPage";
+import RequestPageForm from "@pages/RequestPageForm/RequestPageForm";
+import RequestPageLayout from "@pages/RequestPage/RequestPageLayout";
 
 function App() {
     const navigate = useNavigate();
@@ -36,7 +38,16 @@ function App() {
                     />
                 </Route>
 
-                <Route path={ROUTER.REQUEST.path} element={<RequestPage />} />
+                <Route
+                    path={ROUTER.REQUEST.path}
+                    element={<RequestPageLayout />}
+                >
+                    <Route index element={<RequestPage />} />
+                    <Route
+                        path={ROUTER.REQUEST.children.REQUEST_FORM}
+                        element={<RequestPageForm />}
+                    />
+                </Route>
                 <Route
                     path={ROUTER.CONTACTS.path}
                     element={<CompanyContactsPage />}
