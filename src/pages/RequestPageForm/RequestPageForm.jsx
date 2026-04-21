@@ -1,64 +1,18 @@
 import ButtonComponent from "@components/ButtonComponent/ButtonComponent";
 import { MultipleSelectList } from "@components/MultipleSelectList/MultipleSelectList";
 import { SingleSelectList } from "@components/SingleSelectList/SingleSelectList";
+import {
+    ests,
+    MAX_STEPS_COUNT,
+    questions,
+    trackerSteps,
+} from "@constants/requestForm";
 import CompanyContactsPage from "@pages/CompanyContactsPage/CompanyContactsPage";
 import ConfirmationApplicationPage from "@pages/ConfirmationApplicationPage/ConfirmationApplicationPage";
 import { RequestEstimate } from "@pages/request/RequestEstimate/RequestEstimate";
 import RequestForm from "@pages/request/RequestForm/RequestForm";
 import UserContactsPage from "@pages/UserContactsPage/UserContactsPage";
 import { useReducer } from "react";
-
-const trackerSteps = ["Тип", "ЦА", "Функции", "Сроки", "Цена"];
-const ests = [
-    { name: "Тип", value: "Мини-апп в MAX" },
-    { name: "ЦА", value: "Клиенты, сотрудники, новая аудитория" },
-    { name: "Функции", value: "Авторизация, оплата, AI-функции" },
-    { name: "Сроки", value: "Срочно (до месяца)" },
-];
-
-const questions = [
-    {
-        title: "Что нужно сделать?",
-        variants: [
-            "Сайт",
-            "Веб-сервис",
-            "Мобильное приложение",
-            "Telegram Mini App",
-            "Другое",
-        ],
-    },
-    {
-        title: "Для кого?",
-        variants: [
-            "Клиенты (внешние)",
-            "Сотрудники",
-            "Новая аудитория",
-            "Все выше перечисленное",
-        ],
-    },
-    {
-        title: "Какие функции?",
-        variants: [
-            "Личный кабинет",
-            "Авторизация",
-            "Оплата",
-            "Интеграция с CRM",
-            "Админка",
-            "Уведомления",
-            "AI-функции",
-        ],
-    },
-    {
-        title: "Насколько срочно?",
-        variants: [
-            "Срочно (до месяца)",
-            "Средне (1-3 месяца)",
-            "Не спешим (до года)",
-            "Другое",
-        ],
-    },
-];
-const MAX_STEPS_COUNT = 6;
 
 const initState = {
     step: 0,
