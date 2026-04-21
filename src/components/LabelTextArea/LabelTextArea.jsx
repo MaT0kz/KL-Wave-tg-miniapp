@@ -11,14 +11,17 @@ import Star from "@assets/SvgComponents/Star";
  * @param {boolean} props.placeholder - Placeholder поля ввода
  * @param {boolean} [props.isRequered=false] - Обязательно ли поле
  * @param {boolean} [props.isError=false] - Есть ли ошибка в заполнении поля
+ * @param {object} props.register - Объект регистрации из react-hook-form
+ * @param {object} props.error - Объект ошибки из react-hook-form
  */
 const LabelTextArea = ({
     title,
     icon,
     placeholder,
     isRequered = false,
-    isError = false,
     className = "",
+    register,
+    error
 }) => {
     const id = useId();
     return (
@@ -33,9 +36,9 @@ const LabelTextArea = ({
             <textarea
                 id={id}
                 type="text"
-                className={`${isError ? styles.textareaError : ""} ${styles.textarea}`}
+                className={`${error ? styles.textareaError : ""} ${styles.textarea}`}
                 placeholder={placeholder}
-                required={isRequered}
+                {...register}
             />
         </div>
     );
