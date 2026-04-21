@@ -8,14 +8,14 @@ import { useEffect, useRef, useState } from 'react';
 */
 
 
-export const Tracker = ({ stepsList, trackerName }) => {
+export const Tracker = ({ stepsList }) => {
     const trackerRef = useRef(null);
     const [trackLineWidth, setTrackLineWidth] = useState(0);
 
-    /* рассчет длины трека */
+    /* рассчет длины линии трека */
     useEffect(() => {
         if (trackerRef.current && stepsList.length != 0) {
-            const trackerWidth = trackerRef.current.offsetWidth;
+            const trackerWidth = trackerRef.current.offsetWidth - 40;
             const stepElSize = 20
             const lineWidth = (trackerWidth - stepElSize * stepsList.length) / stepsList.length
             setTrackLineWidth(lineWidth)
@@ -25,20 +25,20 @@ export const Tracker = ({ stepsList, trackerName }) => {
     return (
         <div ref={trackerRef} className={styles.tracker}>
             {stepsList.map((stepText, index) => (
-                <div key={`${trackerName}-step-${index}`} className={styles.trackerStepEl}>
+                <div key={`step-${index}`} className={styles.trackerStepEl}>
                     <div
                         style={{ width: `${trackLineWidth}px` }}
-                        className={`${styles.trackLine}`} /* ${styles.checked-line} */
+                        className={`${styles.trackLine}`} /* ${styles.checkedLine} */
                     ></div>
                     <div className={styles.trackStep}>
                         <div
-                            id={`${trackerName}-step-${index}`}
-                            className={`${styles.trackerCheckbox }`} /* ${styles.checked} - ${styles.current}*/ 
+                            id={`step-${index}`}
+                            className={`${styles.trackerCheckbox}`} /* ${styles.checked} - ${styles.current}*/ 
                         >
                         </div>
-                        <label htmlFor={`${trackerName}-step-${index}`}>
+                        <div className={styles.lab}>
                             {stepText}
-                        </label>
+                        </div>
                     </div>
 
                 </div>

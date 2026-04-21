@@ -4,7 +4,7 @@ import { Tracker } from '@components/Tracker/Tracker'
 
 
 
-export const RequestPage = ({ questionText, children, trackerStepsList, buttons, isMoveButtons = true }) => {
+const RequestPage = ({ questionText, children, trackerStepsList, buttons, isMoveButtons = true }) => {
     return (
         <div className={styles.requestPage}>
             <Tracker stepsList={trackerStepsList}></Tracker>
@@ -26,6 +26,7 @@ export const RequestPage = ({ questionText, children, trackerStepsList, buttons,
     )
 }
 
+export default RequestPage
 
 /* const optionsList = [
     'Сайт',
@@ -49,14 +50,14 @@ const ests = [
           isMoveButtons={true}
           buttons={
             <>
-              <ButtonComponent isWidthGriddy={true} isContentCentered={true} isSecondStyle={true}>
+              <ButtonComponent isWidthGriddy={true} isContentCentered={true} >
                 Назад
               </ButtonComponent>
-              <ButtonComponent isWidthGriddy={true} isContentCentered={true}>
-                Отправить
+              <ButtonComponent isWidthGriddy={true} isContentCentered={true} isSecondStyleUsed={true}>
+                Далее
               </ButtonComponent>
             </>
           }
         >
-          <RequestEstimate estimateOptionsList={ests} calculatedCost={'300,000'}></RequestEstimate>
-    </RequestPage>*/
+          <RequestEstimate estimateOptionsList={ests} calculatedCost={' 300,000'}></RequestEstimate>
+        </RequestPage>*/

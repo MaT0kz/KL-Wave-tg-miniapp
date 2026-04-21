@@ -30,5 +30,5 @@
     border: 1px solid var(--br-price-btn);
     border-radius: 8px;
     color: var(--fc-btn-primary);
-    background-color: var(--bg-price-btn);
+    background-color: var(--br-primary);
 }
