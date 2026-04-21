@@ -1,5 +1,5 @@
 import requestPreview from "@assets/images/main/request-preview.svg?react";
-import { ROUTER } from "@constants/router";
+import { ROUTER } from "../../utils/router";
 import RequestPageCover from "@pages/request/RequestPageCover/RequestPageCover";
 import { useNavigate } from "react-router";
 

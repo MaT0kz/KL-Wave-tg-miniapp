@@ -5,7 +5,7 @@ import mainImage from "@assets/images/main/mainImage.png";
 import ButtonComponent from "@components/ButtonComponent/ButtonComponent";
 import { BUTTON_ARROW_ORIENTATION } from "../../constants/buttonArrowOrientation";
 import { SolutionsList } from "@components/SolutionsList/SolutionsList";
-import { ROUTER } from "@constants/router";
+import { ROUTER } from "../../utils/router";
 import { useNavigate } from "react-router";
 
 const MainPage = () => {

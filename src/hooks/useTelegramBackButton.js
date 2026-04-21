@@ -1,4 +1,4 @@
-import { ROUTER } from "@constants/router";
+import { ROUTER } from "../utils/router";
 import { backButton } from "@tma.js/sdk-react";
 import { useCallback, useEffect, useMemo } from "react";
 import { useLocation, useNavigate } from "react-router";

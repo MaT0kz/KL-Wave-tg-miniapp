@@ -16,7 +16,9 @@ export const ROUTER = {
     },
     CONTACTS: {
         path: "contacts",
-        children: {},
+        children: {
+            CONTACTS_FORM: "contacts-form",
+        },
     },
     // getters
     get REQUEST_FORM() {

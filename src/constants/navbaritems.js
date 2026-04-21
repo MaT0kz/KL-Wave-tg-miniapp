@@ -1,7 +1,7 @@
 import { ReactComponent as homeIcon } from "@assets/svg/home.svg";
 import { ReactComponent as requestIcon } from "@assets/svg/request.svg";
 import { ReactComponent as contactsIcon } from "@assets/svg/contacts.svg";
-import { ROUTER } from "./router";
+import { ROUTER } from "../utils/router";
 
 export const NAVBAR_TITLES = {
     DEFAULT: "default",

@@ -1,7 +1,7 @@
 import AppLayout from "@components/AppLayout/AppLayout";
 import MainPage from "@pages/MainPage/MainPage";
 import CompanyContactsPage from "@pages/CompanyContactsPage/CompanyContactsPage";
-import { ROUTER } from "@constants/router";
+import { ROUTER } from "./utils/router";
 import { ChatbotsPage } from "@pages/main/ChatbotsPage/ChatbotsPage";
 import { MiniAppsPage } from "@pages/main/MiniAppsPage/MiniAppsPage";
 import { AutomationPage } from "@pages/main/AutomationPage/AutomationPage";
@@ -11,6 +11,8 @@ import { useEffect } from "react";
 import RequestPage from "@pages/RequestPage/RequestPage";
 import RequestPageForm from "@pages/RequestPageForm/RequestPageForm";
 import RequestPageLayout from "@pages/RequestPage/RequestPageLayout";
+import ContactsPageLayout from "@pages/ContactsPage/ContactsPageLayout";
+import ContactsPageForm from "@pages/ContactsPageForm/ContactsPageForm";
 
 function App() {
     const navigate = useNavigate();
@@ -48,10 +50,17 @@ function App() {
                         element={<RequestPageForm />}
                     />
                 </Route>
+
                 <Route
                     path={ROUTER.CONTACTS.path}
-                    element={<CompanyContactsPage />}
-                />
+                    element={<ContactsPageLayout />}
+                >
+                    <Route index element={<CompanyContactsPage />} />
+                    <Route
+                        path={ROUTER.CONTACTS.children.CONTACTS_FORM}
+                        element={<ContactsPageForm />}
+                    />
+                </Route>
             </Route>
         </Routes>
     );

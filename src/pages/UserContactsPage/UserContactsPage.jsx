@@ -10,7 +10,11 @@ import { ReactComponent as UserIcon } from "@assets/images/contacts/user-icon.sv
 import { ReactComponent as SuitcaseIcon } from "@assets/images/contacts/suitcase-icon.svg";
 import { ReactComponent as EditPencilLineIcon } from "@assets/images/contacts/edit-pencil-line-icon.svg";
 
-const UserContactsPage = ({ isNotOnRequestPage = true }) => {
+const UserContactsPage = ({
+    isNotOnRequestPage = true,
+    onClickBack,
+    onClickNext,
+}) => {
     return (
         <div className={styles.container}>
             <SectionTitle title="Заполните данные" className={styles.title} />
@@ -50,6 +54,7 @@ const UserContactsPage = ({ isNotOnRequestPage = true }) => {
                     <ButtonComponent
                         isWidthGriddy={true}
                         isContentCentered={true}
+                        onClick={onClickBack}
                     >
                         Назад
                     </ButtonComponent>
@@ -58,6 +63,7 @@ const UserContactsPage = ({ isNotOnRequestPage = true }) => {
                         isContentCentered={true}
                         isSecondStyleUsed={true}
                         disabled={false}
+                        onClick={onClickNext}
                     >
                         Отправить
                     </ButtonComponent>

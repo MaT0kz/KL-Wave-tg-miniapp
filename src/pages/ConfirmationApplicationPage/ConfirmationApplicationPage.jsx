@@ -4,7 +4,7 @@ import SectionTitle from "@components/SectionTitle/SectionTitle";
 
 import illustrationImage from "@assets/images/contacts/illustration.png";
 import { useNavigate } from "react-router";
-import { ROUTER } from "@constants/router";
+import { ROUTER } from "../../utils/router";
 
 const ConfirmationApplicationPage = () => {
     const navigate = useNavigate();
