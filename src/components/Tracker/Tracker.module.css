@@ -4,16 +4,15 @@
     box-sizing: border-box;
     display: flex;
     justify-content: center;
-    padding: 20px 25px 40px 25px;
+    padding: 20px 25px 35px 25px;
     margin: 16px 0 48px 0;
-    border-radius: var(--br-radius);
+    border-radius: 8px;
     background-color: var(--bg-secondary);
 }
 
 .trackerStepEl {
     position: relative;
     display: flex;
-    align-items: center;
     font-size: var(--fs-small);
     overflow: visible;
 }
@@ -26,7 +25,7 @@
     overflow: visible;
 }
 
-.trackStep label {
+.trackStep .lab {
     position: absolute;
     top: 110%;
     color: var(--fc-primary);
@@ -40,6 +39,7 @@
     min-width: 10px;
     max-width: 100px;
     height: 1px;
+    margin-top: 10px;
     background-color: var(--bg-line);
 }
 
@@ -49,7 +49,7 @@
     height: var(--step-size);
     margin: 0;
     border-radius: 100%;
-    border: 1px solid var(--bg-line);
+    outline: 1px solid var(--bg-line);
     background-color: transparent;
     cursor: pointer;
     transition: all 0.2s ease;

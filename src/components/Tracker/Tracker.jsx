@@ -11,10 +11,10 @@ const Tracker = ({ stepsList, currentStep }) => {
     const [trackLineWidth, setTrackLineWidth] = useState(0);
     const trackerId = useId();
 
-    /* рассчет длины трека */
+    /* рассчет длины линии трека */
     useEffect(() => {
         if (trackerRef.current && stepsList.length != 0) {
-            const trackerWidth = trackerRef.current.offsetWidth;
+            const trackerWidth = trackerRef.current.offsetWidth - 40;
             const stepElSize = 20;
             const lineWidth =
                 (trackerWidth - stepElSize * stepsList.length) /
@@ -36,9 +36,9 @@ const Tracker = ({ stepsList, currentStep }) => {
                             id={`${trackerId}-step-${index}`}
                             className={`${styles.trackerCheckbox} ${currentStep > index || (index === stepsList.length - 1 && currentStep === index) ? styles.checked : ""} ${currentStep === index ? styles.current : ""}`} /* ${styles.checked} - ${styles.current}*/
                         ></div>
-                        <label htmlFor={`${trackerId}-step-${index}`}>
+                        <div htmlFor={`${trackerId}-step-${index}`}>
                             {stepText}
-                        </label>
+                        </div>
                     </div>
                 </div>
             ))}

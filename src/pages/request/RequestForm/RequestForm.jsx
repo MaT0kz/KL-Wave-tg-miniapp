@@ -63,11 +63,11 @@ const ests = [
           isMoveButtons={true}
           buttons={
             <>
-              <ButtonComponent isWidthGriddy={true} isContentCentered={true} isSecondStyle={true}>
+              <ButtonComponent isWidthGriddy={true} isContentCentered={true} >
                 Назад
               </ButtonComponent>
-              <ButtonComponent isWidthGriddy={true} isContentCentered={true}>
-                Отправить
+              <ButtonComponent isWidthGriddy={true} isContentCentered={true} isSecondStyleUsed={true}>
+                Далее
               </ButtonComponent>
             </>
           }

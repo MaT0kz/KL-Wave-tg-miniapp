@@ -42,11 +42,11 @@
 }
 
 .solutionsCard__content {
-    max-width: 190px;
+    /* max-width: 196px; */
     display: flex;
     flex-direction: column;
     gap: 10px;
-    padding: 8px;
+    padding: 8px 16px 16px 8px;
 }
 
 .solutionsCard__title {
