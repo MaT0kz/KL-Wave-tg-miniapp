@@ -1,10 +1,10 @@
 export const trackerSteps = ["Тип", "ЦА", "Функции", "Сроки", "Цена"];
 
-export const ests = [
-    { name: "Тип", value: "Мини-апп в MAX" },
-    { name: "ЦА", value: "Клиенты, сотрудники, новая аудитория" },
-    { name: "Функции", value: "Авторизация, оплата, AI-функции" },
-    { name: "Сроки", value: "Срочно (до месяца)" },
+export const requestOptionsNames = [
+    { name: "Тип" },
+    { name: "ЦА" },
+    { name: "Функции" },
+    { name: "Сроки" },
 ];
 
 export const questions = [

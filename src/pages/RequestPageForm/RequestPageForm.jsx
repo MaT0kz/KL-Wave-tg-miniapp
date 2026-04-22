@@ -2,7 +2,7 @@ import ButtonComponent from "@components/ButtonComponent/ButtonComponent";
 import { MultipleSelectList } from "@components/MultipleSelectList/MultipleSelectList";
 import { SingleSelectList } from "@components/SingleSelectList/SingleSelectList";
 import {
-    ests,
+    requestOptionsNames,
     MAX_STEPS_COUNT,
     questions,
     trackerSteps,
@@ -15,7 +15,7 @@ import { useReducer, useState } from "react";
 
 const initState = {
     step: 0,
-    data: [{}, {}, {}, {}, {}],
+    data: [{}, {}, {}, {}],
 };
 
 const QuestionSwitcher = ({ step, setAnswer, state }) => {
@@ -29,9 +29,9 @@ const QuestionSwitcher = ({ step, setAnswer, state }) => {
         case 4:
             return (
                 <RequestEstimate
-                    estimateOptionsList={ests}
+                    estimateOptionsNames={requestOptionsNames}
                     calculatedCost={"300,000"}
-                    answers={state}
+                    answers={state.data}
                 />
             );
         case 5:
@@ -71,7 +71,8 @@ const RequestPageForm = () => {
     };
 
     const handleClickNext = () => {
-        if (formState.step === MAX_STEPS_COUNT || isAnswerEmpty(answer)) return;
+        if (formState.step === MAX_STEPS_COUNT 
+            || (isAnswerEmpty(answer) && formState.step < MAX_STEPS_COUNT - 2)) return;
 
         if (formState.step < MAX_STEPS_COUNT - 1) {
             dispatch({ type: "SET_FIELD", step: formState.step, value: answer });

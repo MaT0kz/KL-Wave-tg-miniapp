@@ -1,19 +1,23 @@
 import styles from './RequestEstimate.module.css'
 
-export const RequestEstimate = ({ estimateOptionsList, calculatedCost, answers }) => {
-    console.log(answers);
+export const RequestEstimate = ({ estimateOptionsNames, calculatedCost, answers }) => {
+
     return (
         <div className={styles.list}>
             <div className={styles.optionsList}>
                 {
-                    estimateOptionsList.map((option, index) => (
+                    estimateOptionsNames.map((option, index) => (
                         <div key={index} className={styles.optionsListEl}>
                             <p>{option.name}:</p>
-                            <p className={styles.valueText}>{option.value}</p>
+                            {Array.isArray(answers[index]) ? 
+                                <p className={styles.valueText}>{answers[index].join(', ')}</p>
+                                :
+                                <p className={styles.valueText}>{answers[index]}</p>
+                            }
                         </div>
                     ))
                 }
-                <div className={styles.optionsListEl} style={{alignItems: 'center'}}>
+                <div className={styles.optionsListEl} style={{ alignItems: 'center' }}>
                     <p>Стоимость:</p>
                     <span className={styles.costEl}>
                         ≈{calculatedCost}

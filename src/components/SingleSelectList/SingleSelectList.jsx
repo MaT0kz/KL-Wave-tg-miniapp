@@ -6,6 +6,7 @@ export const SingleSelectList = ({ options, onSelect }) => {
     const listId = useId();
     const [textAreaVisible, setTextAreaVisible] = useState(false)
     const [selectedOption, setSelectedOption] = useState('')
+    const [textareaText, setTextareaText] = useState('')
 
     useEffect(() => {
         setTextAreaVisible(false)
@@ -13,10 +14,20 @@ export const SingleSelectList = ({ options, onSelect }) => {
     }, [options]);
 
     const handleSelect = (optionText) => {
-        setSelectedOption(optionText);
-        optionText === 'Другое' ? setTextAreaVisible(true) : setTextAreaVisible(false) 
+        const isOtherSelected = optionText === 'Другое'
 
-        onSelect?.(optionText);
+        setSelectedOption(optionText);
+        setTextAreaVisible(isOtherSelected);
+
+        if (!isOtherSelected) {
+            setTextareaText('')
+            onSelect?.(optionText)
+        }
+    };
+
+    const handleTextareaChange = (text) => {
+        setTextareaText(text);
+        onSelect?.(text);
     }
 
     return (
@@ -35,7 +46,14 @@ export const SingleSelectList = ({ options, onSelect }) => {
                     </label>
                 </div>
             ))}
-            {textAreaVisible && <LabelTextArea placeholder="Введите текст здесь..."></LabelTextArea>
+            {textAreaVisible
+                &&
+                <LabelTextArea
+                    placeholder="Введите текст здесь..."
+                    value={textareaText}
+                    onChange={(e) => handleTextareaChange(e.target.value)}
+                    isRequered={true}
+                ></LabelTextArea>
             }
         </div>
     );
