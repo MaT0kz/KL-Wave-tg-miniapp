@@ -6,6 +6,9 @@
     gap: 32px;
 }
 
+.title {
+}
+
 .contactsFormUser {
     display: flex;
     flex-direction: column;

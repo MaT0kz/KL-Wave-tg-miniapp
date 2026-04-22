@@ -3,6 +3,7 @@
     flex-direction: column;
     align-items: center;
     min-height: 100vh;
+    flex: 1;
 }
 
 .questionContent {
@@ -17,7 +18,6 @@
     display: flex;
     gap: 16px;
     margin-top: auto;
-    margin-bottom: 42px;
 }
 
 .sendButtons {
@@ -26,7 +26,6 @@
     flex-direction: column;
     gap: 16px;
     margin-top: auto;
-    margin-bottom: 33px;
 }
 
 .sendButtons button:first-child {

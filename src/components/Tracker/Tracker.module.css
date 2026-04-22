@@ -28,6 +28,7 @@
 .trackStep .lab {
     position: absolute;
     top: 110%;
+    color: var(--fc-primary);
 }
 
 .trackerStepEl:first-child .trackLine {
@@ -51,8 +52,8 @@
     outline: 1px solid var(--bg-line);
     background-color: transparent;
     cursor: pointer;
-    transition: all 0.2s ease;
-}
+    transition: all 0.2s ease; 
+} 
 
 
 .checked {
@@ -69,7 +70,7 @@
 }
 
 .current::after {
-    content: '';
+    content: "";
     position: absolute;
     width: 4px;
     height: 4px;
@@ -81,7 +82,7 @@
 
 .checked::before,
 .checked::after {
-    content: '';
+    content: "";
     position: absolute;
     background-color: white;
     border-radius: 1px;

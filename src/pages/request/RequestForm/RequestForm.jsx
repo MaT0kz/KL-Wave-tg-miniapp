@@ -1,32 +1,45 @@
-import styles from './RequestPage.module.css'
-import SectionTitle from '@components/SectionTitle/SectionTitle'
-import { Tracker } from '@components/Tracker/Tracker'
+import Tracker from "@components/Tracker/Tracker";
+import styles from "./RequestForm.module.css";
+import SectionTitle from "@components/SectionTitle/SectionTitle";
 
-
-
-const RequestPage = ({ questionText, children, trackerStepsList, buttons, isMoveButtons = true }) => {
+const RequestForm = ({
+    questionText,
+    children,
+    trackerStepsList,
+    trackerStep,
+    isTrackerShown = true,
+    isButtonsShown = true,
+    buttons,
+    isMoveButtons = true,
+}) => {
     return (
         <div className={styles.requestPage}>
-            <Tracker stepsList={trackerStepsList}></Tracker>
+            {isTrackerShown ? (
+                <Tracker
+                    stepsList={trackerStepsList}
+                    currentStep={trackerStep}
+                />
+            ) : (
+                ""
+            )}
             <div className={styles.questionContent}>
-                <SectionTitle title={questionText}></SectionTitle>
+                {isTrackerShown ? <SectionTitle title={questionText} /> : ""}
                 {children}
             </div>
-            {
-                isMoveButtons ?
-                    <div className={styles.moveButtons}>
-                        {buttons}
-                    </div>
-                    :
-                    <div className={styles.sendButtons}>
-                        {buttons}
-                    </div>
-            }
+            {isButtonsShown ? (
+                isMoveButtons ? (
+                    <div className={styles.moveButtons}>{buttons}</div>
+                ) : (
+                    <div className={styles.sendButtons}>{buttons}</div>
+                )
+            ) : (
+                ""
+            )}
         </div>
-    )
-}
+    );
+};
 
-export default RequestPage
+export default RequestForm;
 
 /* const optionsList = [
     'Сайт',
@@ -59,5 +72,5 @@ const ests = [
             </>
           }
         >
-          <RequestEstimate estimateOptionsList={ests} calculatedCost={' 300,000'}></RequestEstimate>
-        </RequestPage>*/
+          <RequestEstimate estimateOptionsList={ests} calculatedCost={'300,000'}></RequestEstimate>
+    </RequestPage>*/

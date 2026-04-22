@@ -8,8 +8,16 @@ import { ReactComponent as LetterIcon } from "@assets/images/contacts/letter-ico
 import { ReactComponent as MapPinIcon } from "@assets/images/contacts/map-pin-icon.svg";
 import mapImage from "@assets/images/contacts/map.png";
 import LabelInput from "@components/LabelInput/LabelInput";
+import { useNavigate } from "react-router";
+import { ROUTER } from "../../utils/router";
 
 const CompanyContactsPage = () => {
+    const navigate = useNavigate();
+
+    const handleClick = () => {
+        navigate(ROUTER.CONTACTS.children.CONTACTS_FORM);
+    };
+
     return (
         <div className={styles.container}>
             <SectionTitle title="Наши контакты" className="title" />
@@ -50,6 +58,7 @@ const CompanyContactsPage = () => {
                 isWidthGriddy={true}
                 isContentCentered={true}
                 isSecondStyleUsed={true}
+                onClick={handleClick}
             >
                 Оставить заявку
             </ButtonComponent>
