@@ -49,7 +49,7 @@
     height: var(--step-size);
     margin: 0;
     border-radius: 100%;
-    outline: 1px solid var(--bg-line);
+    border: 1px solid var(--bg-line);
     background-color: transparent;
     cursor: pointer;
     transition: all 0.2s ease; 

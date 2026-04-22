@@ -22,7 +22,7 @@
     border: 2px solid var(--bg-button);
     background-color: transparent;
     cursor: pointer;
-    transition: all 0.2s ease;
+/*     transition: all 0.2s ease; */
 }
 
 .radioInput:checked {

@@ -1,7 +1,7 @@
 import styles from './RequestEstimate.module.css'
 
-export const RequestEstimate = ({ estimateOptionsList, calculatedCost }) => {
-
+export const RequestEstimate = ({ estimateOptionsList, calculatedCost, answers }) => {
+    console.log(answers);
     return (
         <div className={styles.list}>
             <div className={styles.optionsList}>

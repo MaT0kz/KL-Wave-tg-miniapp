@@ -11,26 +11,27 @@ import ConfirmationApplicationPage from "@pages/ConfirmationApplicationPage/Conf
 import { RequestEstimate } from "@pages/request/RequestEstimate/RequestEstimate";
 import RequestForm from "@pages/request/RequestForm/RequestForm";
 import UserContactsPage from "@pages/UserContactsPage/UserContactsPage";
-import { useReducer } from "react";
+import { useReducer, useState } from "react";
 
 const initState = {
     step: 0,
     data: [{}, {}, {}, {}, {}],
 };
 
-const QuestionSwitcher = ({ step }) => {
+const QuestionSwitcher = ({ step, setAnswer, state }) => {
     switch (step) {
         case 0:
         case 1:
         case 3:
-            return <SingleSelectList options={questions[step].variants} />;
+            return <SingleSelectList options={questions[step].variants} onSelect={setAnswer}/>;
         case 2:
-            return <MultipleSelectList options={questions[step].variants} />;
+            return <MultipleSelectList options={questions[step].variants} onChange={setAnswer}/>;
         case 4:
             return (
                 <RequestEstimate
                     estimateOptionsList={ests}
                     calculatedCost={"300,000"}
+                    answers={state}
                 />
             );
         case 5:
@@ -42,11 +43,12 @@ const QuestionSwitcher = ({ step }) => {
 
 const formReducer = (state, action) => {
     switch (action.type) {
-        case "SET_FIELD":
-            return {
-                ...state,
-                data: { ...state.data, [action.field]: action.value },
-            };
+        case "SET_FIELD": 
+        {
+            const nextData = [...state.data];
+            nextData[action.step] = action.value;
+            return { ...state, data: nextData };
+        }
         case "SET_STEP":
             return { ...state, step: action.step };
         case "SET_VALID":
@@ -56,15 +58,26 @@ const formReducer = (state, action) => {
     }
 };
 
+const isAnswerEmpty = (answer) => {
+    return answer == null || answer === "" || (Array.isArray(answer) && answer.length === 0) 
+}
+
 const RequestPageForm = () => {
     const [formState, dispatch] = useReducer(formReducer, initState);
+    const [answer, setAnswer] = useState(null);
 
     const handleClickBack = () => {
         dispatch({ type: "SET_STEP", step: formState.step - 1 });
     };
 
     const handleClickNext = () => {
-        if (formState.step === MAX_STEPS_COUNT) return;
+        if (formState.step === MAX_STEPS_COUNT || isAnswerEmpty(answer)) return;
+
+        if (formState.step < MAX_STEPS_COUNT - 1) {
+            dispatch({ type: "SET_FIELD", step: formState.step, value: answer });
+        }
+        setAnswer(null);
+
         dispatch({ type: "SET_STEP", step: formState.step + 1 });
     };
 
@@ -92,6 +105,7 @@ const RequestPageForm = () => {
                         isContentCentered={true}
                         isSecondStyleUsed={true}
                         onClick={handleClickNext}
+                        disabled={isAnswerEmpty(answer) && formState.step < MAX_STEPS_COUNT - 2}
                     >
                         {formState.step !== MAX_STEPS_COUNT - 2
                             ? "Далее"
@@ -100,7 +114,7 @@ const RequestPageForm = () => {
                 </>
             }
         >
-            <QuestionSwitcher step={formState.step} />
+            <QuestionSwitcher step={formState.step} setAnswer={setAnswer} state={formState}/>
         </RequestForm>
     );
 };
