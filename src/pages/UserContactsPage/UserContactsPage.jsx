@@ -1,4 +1,5 @@
 import { useForm, Controller  } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
 
 import styles from "./UserContactsPage.module.css";
 import ButtonComponent from "@components/ButtonComponent/ButtonComponent";
@@ -7,6 +8,7 @@ import LabelInput from "@components/LabelInput/LabelInput";
 import LabelTextArea from "@components/LabelTextArea/LabelTextArea";
 import ToggleSwitch from "@components/ToggleSwitch/ToggleSwitch";
 import PhoneInput from "@components/PhoneInput/PhoneInput";
+import { ROUTER } from "@utils/router";
 
 import { ReactComponent as PhoneIcon } from "@assets/images/contacts/phone-icon.svg";
 import { ReactComponent as UserIcon } from "@assets/images/contacts/user-icon.svg";
@@ -19,6 +21,10 @@ const UserContactsPage = ({
     isNotOnRequestPage = true,
     brief
 }) => {
+
+    const isBriefAvailable = brief.some(item => item && Object.keys(item).length > 0);
+    const navigate = useNavigate();
+
     const {
         register,
         control,
@@ -51,6 +57,14 @@ const UserContactsPage = ({
 
     const handleBack = () => {
         onClickBack();
+    };
+
+    const handleToggleChange = (e, field) => {
+        if (!isBriefAvailable) {
+            navigate(`/${ROUTER.REQUEST.path}/${ROUTER.REQUEST.children.REQUEST_FORM}`);
+        } else {
+            field.onChange(e);
+        }
     };
 
     return (
@@ -114,7 +128,7 @@ const UserContactsPage = ({
                         render={({ field }) => (
                             <ToggleSwitch
                                 checked={field.value}
-                                onChange={field.onChange}
+                                onChange={(e) => handleToggleChange(e, field)}
                             />
                         )}
                     />
