@@ -2,8 +2,12 @@ import React from "react";
 import { NAVBAR_TITLES, navbarItems } from "../../constants/navbaritems";
 import styles from "./FooterNavbar.module.css";
 import { Link, NavLink } from "react-router";
+import { useForm } from "@components/FormContext/FormContext";
+
 
 const FooterNavbar = React.memo(() => {
+    const { dispatch } = useForm();
+
     return (
         <footer className={styles.wrapper}>
             <nav>
@@ -16,6 +20,7 @@ const FooterNavbar = React.memo(() => {
                                         `${styles.clickableArea} ${isActive ? styles.clickableAreaActive : ""}`
                                     }
                                     to={item.link}
+                                    onClick={() => dispatch({ type: "RESET_STEP" })}
                                 >
                                     <div className={`${styles.contentWrapper}`}>
                                         <div className={styles.iconWrapper}>

@@ -2,32 +2,12 @@ import ConfirmationApplicationPage from "@pages/ConfirmationApplicationPage/Conf
 import UserContactsPage from "@pages/UserContactsPage/UserContactsPage";
 import { useReducer } from "react";
 import { useNavigate } from "react-router";
-
-const initState = {
-    step: 0,
-    data: [{}, {}, {}, {}, {}],
-};
-
-const formReducer = (state, action) => {
-    switch (action.type) {
-        case "SET_FIELD":
-            return {
-                ...state,
-                data: { ...state.data, [action.field]: action.value },
-            };
-        case "SET_STEP":
-            return { ...state, step: action.step };
-        case "SET_VALID":
-            return { ...state, isValid: action.isValid };
-        default:
-            return state;
-    }
-};
+import { useForm } from "@components/FormContext/FormContext";
 
 const ContactsPageForm = () => {
     const navigate = useNavigate();
 
-    const [formState, dispatch] = useReducer(formReducer, initState);
+    const { formState, dispatch } = useForm();
 
     const handleClickBack = () => {
         navigate(-1);

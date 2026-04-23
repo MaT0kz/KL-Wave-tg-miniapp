@@ -13,6 +13,7 @@ import RequestPageForm from "@pages/RequestPageForm/RequestPageForm";
 import RequestPageLayout from "@pages/RequestPage/RequestPageLayout";
 import ContactsPageLayout from "@pages/ContactsPage/ContactsPageLayout";
 import ContactsPageForm from "@pages/ContactsPageForm/ContactsPageForm";
+import { FormProvider } from "@components/FormContext/FormContext";
 
 function App() {
     const navigate = useNavigate();
@@ -22,47 +23,49 @@ function App() {
     }, []);
 
     return (
-        <Routes>
-            <Route element={<AppLayout />}>
-                <Route path={ROUTER.INDEX.path} element={<MainPageLayout />}>
-                    <Route index element={<MainPage />} />
-                    <Route
-                        path={ROUTER.INDEX.children.CHAT_BOTS}
-                        element={<ChatbotsPage />}
-                    />
-                    <Route
-                        path={ROUTER.INDEX.children.MINI_APPS}
-                        element={<MiniAppsPage />}
-                    />
-                    <Route
-                        path={ROUTER.INDEX.children.AUTOMATION}
-                        element={<AutomationPage />}
-                    />
-                </Route>
+        <FormProvider>
+            <Routes>
+                <Route element={<AppLayout />}>
+                    <Route path={ROUTER.INDEX.path} element={<MainPageLayout />}>
+                        <Route index element={<MainPage />} />
+                        <Route
+                            path={ROUTER.INDEX.children.CHAT_BOTS}
+                            element={<ChatbotsPage />}
+                        />
+                        <Route
+                            path={ROUTER.INDEX.children.MINI_APPS}
+                            element={<MiniAppsPage />}
+                        />
+                        <Route
+                            path={ROUTER.INDEX.children.AUTOMATION}
+                            element={<AutomationPage />}
+                        />
+                    </Route>
 
-                <Route
-                    path={ROUTER.REQUEST.path}
-                    element={<RequestPageLayout />}
-                >
-                    <Route index element={<RequestPage />} />
                     <Route
-                        path={ROUTER.REQUEST.children.REQUEST_FORM}
-                        element={<RequestPageForm />}
-                    />
-                </Route>
+                        path={ROUTER.REQUEST.path}
+                        element={<RequestPageLayout />}
+                    >
+                        <Route index element={<RequestPage />} />
+                        <Route
+                            path={ROUTER.REQUEST.children.REQUEST_FORM}
+                            element={<RequestPageForm />}
+                        />
+                    </Route>
 
-                <Route
-                    path={ROUTER.CONTACTS.path}
-                    element={<ContactsPageLayout />}
-                >
-                    <Route index element={<CompanyContactsPage />} />
                     <Route
-                        path={ROUTER.CONTACTS.children.CONTACTS_FORM}
-                        element={<ContactsPageForm />}
-                    />
+                        path={ROUTER.CONTACTS.path}
+                        element={<ContactsPageLayout />}
+                    >
+                        <Route index element={<CompanyContactsPage />} />
+                        <Route
+                            path={ROUTER.CONTACTS.children.CONTACTS_FORM}
+                            element={<ContactsPageForm />}
+                        />
+                    </Route>
                 </Route>
-            </Route>
-        </Routes>
+            </Routes>
+        </FormProvider>
     );
 }
 
