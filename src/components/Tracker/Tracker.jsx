@@ -36,7 +36,7 @@ const Tracker = ({ stepsList, currentStep }) => {
                             id={`${trackerId}-step-${index}`}
                             className={`${styles.trackerCheckbox} ${currentStep > index || (index === stepsList.length - 1 && currentStep === index) ? styles.checked : ""} ${currentStep === index ? styles.current : ""}`} /* ${styles.checked} - ${styles.current}*/
                         ></div>
-                        <div htmlFor={`${trackerId}-step-${index}`}>
+                        <div className={styles.lab} htmlFor={`${trackerId}-step-${index}`}>
                             {stepText}
                         </div>
                     </div>

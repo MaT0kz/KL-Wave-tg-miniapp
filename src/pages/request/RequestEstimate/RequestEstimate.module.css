@@ -21,6 +21,7 @@
     width: max-content;
     max-width: 219px;
     color: var(--fc-secondary);
+    text-align: end;
 } 
 
 .costEl {
