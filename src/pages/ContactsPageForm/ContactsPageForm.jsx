@@ -43,6 +43,7 @@ const ContactsPageForm = () => {
                 <UserContactsPage
                     onClickBack={handleClickBack}
                     onClickNext={handleClickNext}
+                    brief={formState.data}
                 />
             );
         default:
