@@ -1,4 +1,4 @@
-import { useForm } from "react-hook-form";
+import { useForm, Controller  } from "react-hook-form";
 
 import styles from "./UserContactsPage.module.css";
 import ButtonComponent from "@components/ButtonComponent/ButtonComponent";
@@ -6,6 +6,7 @@ import SectionTitle from "@components/SectionTitle/SectionTitle";
 import LabelInput from "@components/LabelInput/LabelInput";
 import LabelTextArea from "@components/LabelTextArea/LabelTextArea";
 import ToggleSwitch from "@components/ToggleSwitch/ToggleSwitch";
+import PhoneInput from "@components/PhoneInput/PhoneInput";
 
 import { ReactComponent as PhoneIcon } from "@assets/images/contacts/phone-icon.svg";
 import { ReactComponent as UserIcon } from "@assets/images/contacts/user-icon.svg";
@@ -16,32 +17,39 @@ const UserContactsPage = ({
     onClickBack,
     onClickNext,
     isNotOnRequestPage = true,
+    brief
 }) => {
     const {
         register,
+        control,
         handleSubmit,
         formState: { errors, isValid },
-        reset,
+        reset
     } = useForm({
         defaultValues: {
             name: "",
             companyName: "",
             phone: "",
             additionally: "",
+            includeBrief: false
         },
         mode: "onChange",
     });
 
     const handleformSubmission = (data) => {
-        return () => {
-            console.log("Form submitted:", data);
-            onClickNext();
-            reset();
+        const { includeBrief, ...rest } = data;
+        const preparedData = {
+            ...rest,
+            ...(includeBrief && { brief })
         };
+
+        console.log(preparedData);
+
+        onClickNext();
+        reset();
     };
 
     const handleBack = () => {
-        console.log("Назад");
         onClickBack();
     };
 
@@ -72,20 +80,23 @@ const UserContactsPage = ({
                     })}
                     error={errors.companyName}
                 />
-                <LabelInput
-                    icon={<PhoneIcon />}
-                    title="Телефон"
-                    isRequered={true}
-                    placeholder="+7 (XXX) XXX-XX-XX"
-                    register={register("phone", {
-                        required: 'Поле "Телефон" не заполненно',
-                        pattern: {
-                            value: /^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/,
-                            message:
-                                "Введите номер в формате +7 (XXX) XXX-XX-XX",
-                        },
-                    })}
-                    error={errors.phone}
+                <Controller
+                    name="phone"
+                    control={control}
+                    rules={{
+                        required: 'Поле "Телефон" не заполнено'
+                    }}
+                    render={({ field }) => (
+                        <PhoneInput
+                            icon={<PhoneIcon />}
+                            title="Телефон"
+                            isRequered={true}
+                            placeholder="+7 (XXX) XXX-XX-XX"
+                            value={field.value}
+                            onChange={field.onChange}
+                            error={errors.phone}
+                        />
+                    )}
                 />
                 <LabelTextArea
                     icon={<EditPencilLineIcon />}
@@ -97,7 +108,16 @@ const UserContactsPage = ({
                     <span className={styles.labelBrief}>
                         Добавить итоги брифа?
                     </span>
-                    <ToggleSwitch />
+                    <Controller
+                        name="includeBrief"
+                        control={control}
+                        render={({ field }) => (
+                            <ToggleSwitch
+                                checked={field.value}
+                                onChange={field.onChange}
+                            />
+                        )}
+                    />
                 </div>
             </form>
             {isNotOnRequestPage ? (

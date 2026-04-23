@@ -6,7 +6,7 @@ import { ChatbotsPage } from "@pages/main/ChatbotsPage/ChatbotsPage";
 import { MiniAppsPage } from "@pages/main/MiniAppsPage/MiniAppsPage";
 import { AutomationPage } from "@pages/main/AutomationPage/AutomationPage";
 import MainPageLayout from "@pages/MainPage/MainPageLayout";
-import { Route, Routes, useNavigate } from "react-router";
+import { Route, Routes, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import RequestPage from "@pages/RequestPage/RequestPage";
 import RequestPageForm from "@pages/RequestPageForm/RequestPageForm";

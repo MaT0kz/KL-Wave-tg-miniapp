@@ -1,0 +1,90 @@
+.wrapper {
+    max-width: 343px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.wrapper svg {
+    display: block;
+}
+
+.iconWrapper svg {
+    stroke: var(--fc-primary);
+    width: 16px;
+    height: 18px;
+}
+
+.label {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.iconWrapper {
+}
+
+.title {
+    font-size: 20px;
+    color: var(--fc-primary);
+}
+
+.titleWrapper {
+    display: flex;
+}
+
+.titleWrapper svg {
+    position: relative;
+    top: 5px;
+}
+
+.input {
+    width: 100%;
+    border: 1px solid var(--br-primary);
+    box-sizing: border-box;
+    padding: var(--input-padding);
+    border-radius: 8px;
+    background-color: var(--bg-textarea);
+    font-family: var(--font-regular);
+    font-size: var(--fs-regular);
+    font-weight: var(--fw-regular);
+}
+
+.input:focus-visible {
+    outline: none;
+}
+
+.input::placeholder {
+    color: var(--fc-secondary);
+    font-family: var(--font-regular);
+    font-size: var(--fs-regular);
+    font-weight: var(--fw-regular);
+}
+
+.inputError {
+    border: 1px solid var(--error);
+    background-color: var(--bg-error);
+}
+
+.inputWrapper {
+    position: relative;
+}
+
+.copyIconWrapper {
+    position: absolute;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    right: 16px;
+    top: 17px;
+}
+
+.copyIcon {
+    display: block;
+    stroke: var(--fc-title-primary);
+    width: 18px;
+    height: 18px;
+}

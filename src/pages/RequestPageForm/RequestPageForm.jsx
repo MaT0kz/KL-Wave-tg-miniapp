@@ -18,7 +18,7 @@ const initState = {
     data: [{}, {}, {}, {}],
 };
 
-const QuestionSwitcher = ({ step, setAnswer, state }) => {
+const QuestionSwitcher = ({ step, setAnswer, state, handleContactsSubmit }) => {
     switch (step) {
         case 0:
         case 1:
@@ -35,7 +35,12 @@ const QuestionSwitcher = ({ step, setAnswer, state }) => {
                 />
             );
         case 5:
-            return <UserContactsPage isNotOnRequestPage={false} />;
+            return (
+                <UserContactsPage 
+                    brief={state.data}
+                    onClickNext={handleContactsSubmit}
+                />
+            );
         default:
             return <ConfirmationApplicationPage />;
     }
@@ -82,12 +87,16 @@ const RequestPageForm = () => {
         dispatch({ type: "SET_STEP", step: formState.step + 1 });
     };
 
+    const handleContactsSubmit = () => {
+        dispatch({ type: "SET_STEP", step: formState.step + 1 });
+    };
+
     return (
         <RequestForm
             trackerStepsList={trackerSteps}
             trackerStep={formState.step}
             questionText={questions[formState.step]?.title || "Оценка проекта"}
-            isButtonsShown={formState.step !== MAX_STEPS_COUNT}
+            isButtonsShown={![5, 6].includes(formState.step)}
             isMoveButtons={formState.step !== MAX_STEPS_COUNT - 2}
             isTrackerShown={formState.step <= MAX_STEPS_COUNT - 2}
             buttons={
@@ -115,7 +124,7 @@ const RequestPageForm = () => {
                 </>
             }
         >
-            <QuestionSwitcher step={formState.step} setAnswer={setAnswer} state={formState}/>
+            <QuestionSwitcher step={formState.step} setAnswer={setAnswer} state={formState} handleContactsSubmit={handleContactsSubmit} />
         </RequestForm>
     );
 };
