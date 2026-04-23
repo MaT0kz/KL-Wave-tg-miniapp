@@ -12,11 +12,7 @@ import { RequestEstimate } from "@pages/request/RequestEstimate/RequestEstimate"
 import RequestForm from "@pages/request/RequestForm/RequestForm";
 import UserContactsPage from "@pages/UserContactsPage/UserContactsPage";
 import { useReducer, useState } from "react";
-
-const initState = {
-    step: 0,
-    data: [{}, {}, {}, {}],
-};
+import { useForm } from "@components/FormContext/FormContext";
 
 const QuestionSwitcher = ({ step, setAnswer, state, handleContactsSubmit }) => {
     switch (step) {
@@ -46,29 +42,12 @@ const QuestionSwitcher = ({ step, setAnswer, state, handleContactsSubmit }) => {
     }
 };
 
-const formReducer = (state, action) => {
-    switch (action.type) {
-        case "SET_FIELD": 
-        {
-            const nextData = [...state.data];
-            nextData[action.step] = action.value;
-            return { ...state, data: nextData };
-        }
-        case "SET_STEP":
-            return { ...state, step: action.step };
-        case "SET_VALID":
-            return { ...state, isValid: action.isValid };
-        default:
-            return state;
-    }
-};
-
 const isAnswerEmpty = (answer) => {
     return answer == null || answer === "" || (Array.isArray(answer) && answer.length === 0) 
 }
 
 const RequestPageForm = () => {
-    const [formState, dispatch] = useReducer(formReducer, initState);
+    const { formState, dispatch } = useForm();
     const [answer, setAnswer] = useState(null);
 
     const handleClickBack = () => {
