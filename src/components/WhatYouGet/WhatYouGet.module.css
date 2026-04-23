@@ -13,7 +13,7 @@
 .iconContainer {
     width: 64px;
     height: 64px;
-    background-color: var(--success);
+    background-color: var(--bg-icon-solutions);
     border-radius: 8px;
     display: flex;
     align-items: center;
