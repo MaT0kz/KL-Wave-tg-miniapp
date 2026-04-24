@@ -27,9 +27,15 @@ const LabelInput = ({
     className = "",
     readOnly = false,
     register,
-    error
+    error,
+    valueCopy
 }) => {
+    const handleCopy = async () => {
+        await navigator.clipboard.writeText(valueCopy);
+    };
+
     const id = useId();
+    
     return (
         <div className={`${className} ${styles.wrapper}`}>
             <label htmlFor={id} className={styles.label}>
@@ -49,7 +55,10 @@ const LabelInput = ({
                     {...register}
                 />
                 {isCopyButton && (
-                    <button className={styles.copyIconWrapper}>
+                    <button 
+                        className={styles.copyIconWrapper}
+                        onClick={handleCopy}
+                    >
                         <CopyIcon className={styles.copyIcon} />
                     </button>
                 )}
