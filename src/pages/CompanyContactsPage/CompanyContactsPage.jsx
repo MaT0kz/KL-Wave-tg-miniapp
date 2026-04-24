@@ -29,6 +29,7 @@ const CompanyContactsPage = () => {
                     inputType="tel"
                     isCopyButton={true}
                     readOnly={true}
+                    valueCopy="+7 (XXX) XXX-XX-XX"
                 />
                 <LabelInput
                     title="Почта"
@@ -37,6 +38,7 @@ const CompanyContactsPage = () => {
                     inputType="email"
                     isCopyButton={true}
                     readOnly={true}
+                    valueCopy="klwave@gmail.com"
                 />
                 <div className={styles.containerContats}>
                     <LabelInput

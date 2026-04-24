@@ -87,4 +87,9 @@
     stroke: var(--fc-title-primary);
     width: 18px;
     height: 18px;
+    transition: transform 0.1s ease;
+}
+
+.copyIconWrapper:active .copyIcon {
+    transform: scale(0.8);
 }
