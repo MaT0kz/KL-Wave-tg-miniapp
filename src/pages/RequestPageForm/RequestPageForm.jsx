@@ -19,9 +19,17 @@ const QuestionSwitcher = ({ step, setAnswer, state, handleContactsSubmit }) => {
         case 0:
         case 1:
         case 3:
-            return <SingleSelectList options={questions[step].variants} onSelect={setAnswer}/>;
+            return <SingleSelectList
+                options={questions[step].variants}
+                onSelect={setAnswer}
+                placeholderText={questions[step].placeholderText}
+            />;
         case 2:
-            return <MultipleSelectList options={questions[step].variants} onChange={setAnswer}/>;
+            return <MultipleSelectList
+                options={questions[step].variants}
+                onChange={setAnswer}
+                placeholderText={questions[step].placeholderText}
+            />;
         case 4:
             return (
                 <RequestEstimate
@@ -32,7 +40,7 @@ const QuestionSwitcher = ({ step, setAnswer, state, handleContactsSubmit }) => {
             );
         case 5:
             return (
-                <UserContactsPage 
+                <UserContactsPage
                     brief={state.data}
                     onClickNext={handleContactsSubmit}
                 />
@@ -43,7 +51,7 @@ const QuestionSwitcher = ({ step, setAnswer, state, handleContactsSubmit }) => {
 };
 
 const isAnswerEmpty = (answer) => {
-    return answer == null || answer === "" || (Array.isArray(answer) && answer.length === 0) 
+    return answer == null || answer === "" || (Array.isArray(answer) && answer.length === 0)
 }
 
 const RequestPageForm = () => {
@@ -55,7 +63,7 @@ const RequestPageForm = () => {
     };
 
     const handleClickNext = () => {
-        if (formState.step === MAX_STEPS_COUNT 
+        if (formState.step === MAX_STEPS_COUNT
             || (isAnswerEmpty(answer) && formState.step < MAX_STEPS_COUNT - 2)) return;
 
         if (formState.step < MAX_STEPS_COUNT - 1) {
