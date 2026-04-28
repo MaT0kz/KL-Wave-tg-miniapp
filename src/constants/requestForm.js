@@ -50,4 +50,4 @@ export const questions = [
     },
 ];
 
-export const MAX_STEPS_COUNT = 6;
+export const MAX_STEPS_COUNT = 4;
