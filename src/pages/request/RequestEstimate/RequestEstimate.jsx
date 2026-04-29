@@ -20,7 +20,7 @@ export const RequestEstimate = ({ estimateOptionsNames, calculatedCost, answers 
                 <div className={styles.optionsListEl} style={{ alignItems: 'center' }}>
                     <p>Стоимость:</p>
                     <span className={styles.costEl}>
-                        ≈ {calculatedCost}
+                        ≈{calculatedCost}
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M9 19V5H15C15.7956 5 16.5587 5.31607 17.1213 5.87868C17.6839 6.44129 18 7.20435 18 8C18 8.79565 17.6839 9.55871 17.1213 10.1213C16.5587 10.6839 15.7956 11 15 11H7" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                             <path d="M15 15H7" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

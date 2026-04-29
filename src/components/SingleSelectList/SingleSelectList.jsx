@@ -2,7 +2,7 @@ import { useId, useState, useEffect } from "react";
 import styles from "./SingleSelectList.module.css";
 import LabelTextArea from "@components/LabelTextArea/LabelTextArea";
 
-export const SingleSelectList = ({ options, onSelect, placeholderText }) => {
+export const SingleSelectList = ({ options, onSelect }) => {
     const listId = useId();
     const [textAreaVisible, setTextAreaVisible] = useState(false)
     const [selectedOption, setSelectedOption] = useState('')
@@ -11,14 +11,13 @@ export const SingleSelectList = ({ options, onSelect, placeholderText }) => {
     useEffect(() => {
         setTextAreaVisible(false)
         setSelectedOption('')
-        setTextareaText('')
-    }, [options])
+    }, [options]);
 
     const handleSelect = (optionText) => {
-        const isOtherSelected = optionText === 'Другое' || optionText === 'Дополнительно'
+        const isOtherSelected = optionText === 'Другое'
 
-        setSelectedOption(optionText)
-        setTextAreaVisible(isOtherSelected)
+        setSelectedOption(optionText);
+        setTextAreaVisible(isOtherSelected);
 
         if (!isOtherSelected) {
             setTextareaText('')
@@ -27,8 +26,8 @@ export const SingleSelectList = ({ options, onSelect, placeholderText }) => {
     };
 
     const handleTextareaChange = (text) => {
-        setTextareaText(text.trim())
-        onSelect?.(text)
+        setTextareaText(text);
+        onSelect?.(text);
     }
 
     return (
@@ -50,10 +49,10 @@ export const SingleSelectList = ({ options, onSelect, placeholderText }) => {
             {textAreaVisible
                 &&
                 <LabelTextArea
-                    placeholder={placeholderText}
+                    placeholder="Введите текст здесь..."
                     value={textareaText}
                     onChange={(e) => handleTextareaChange(e.target.value)}
-                    isRequered={false}
+                    isRequered={true}
                 ></LabelTextArea>
             }
         </div>
