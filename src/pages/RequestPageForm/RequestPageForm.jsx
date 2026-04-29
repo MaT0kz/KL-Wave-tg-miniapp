@@ -19,9 +19,17 @@ const QuestionSwitcher = ({ step, setAnswer, state }) => {
         case 0:
         case 1:
         case 3:
-            return <SingleSelectList options={questions[step].variants} onSelect={setAnswer}/>;
+            return <SingleSelectList
+                options={questions[step].variants}
+                onSelect={setAnswer}
+                placeholderText={questions[step].placeholderText}
+            />;
         case 2:
-            return <MultipleSelectList options={questions[step].variants} onChange={setAnswer}/>;
+            return <MultipleSelectList
+                options={questions[step].variants}
+                onChange={setAnswer}
+                placeholderText={questions[step].placeholderText}
+            />;
         case 4:
             return (
                 <RequestEstimate
@@ -84,7 +92,7 @@ const RequestPageForm = () => {
                         isContentCentered={true}
                         isSecondStyleUsed={true}
                         onClick={handleClickNext}
-                        disabled={isAnswerEmpty(answer) && formState.step < MAX_STEPS_COUNT - 2}
+                        disabled={isAnswerEmpty(answer) && formState.step < MAX_STEPS_COUNT}
                     >
                         {formState.step !== MAX_STEPS_COUNT
                             ? "Далее"

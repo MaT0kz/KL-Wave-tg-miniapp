@@ -12,6 +12,7 @@ import Star from "@assets/SvgComponents/Star";
  * @param {boolean} [props.isRequered=false] - Обязательно ли поле
  * @param {boolean} [props.isError=false] - Есть ли ошибка в заполнении поля
  * @param {boolean} [props.onChange] - Функция, срабатывающая при изменении текста в textarea
+ * @param {boolean} [props.onBlur] - Функция, срабатывающая при потере фокуса на textarea
  * @param {boolean} [props.value] - Устанавливаемое значение
  * @param {object} props.register - Объект регистрации из react-hook-form
  * @param {object} props.error - Объект ошибки из react-hook-form
@@ -24,6 +25,7 @@ const LabelTextArea = ({
     className = "",
     value,
     onChange,
+    onBlur,
     register,
     error
 }) => {
@@ -44,6 +46,7 @@ const LabelTextArea = ({
                 value={value}
                 placeholder={placeholder}
                 onChange={onChange}
+                onBlur={onBlur}
                 {...register}
             />
         </div>
