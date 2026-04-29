@@ -1,13 +1,15 @@
 .list {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 8px;
+    margin-bottom: 32px;
 }
 
 .listOption {
     display: flex;
     align-items: center;
     gap: 14px;
+    padding: 8px;
     font-size: 20px;
 }
 

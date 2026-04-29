@@ -1,23 +1,48 @@
 import { useId, useState, useEffect } from "react";
 import styles from "./MultipleSelectList.module.css";
+import LabelTextArea from "@components/LabelTextArea/LabelTextArea";
 
-export const MultipleSelectList = ({ options, onChange }) => {
+export const MultipleSelectList = ({ options, onChange, placeholderText }) => {
     const listId = useId();
     const [selectedOptions, setSelectedOptions] = useState([])
+    const [textAreaVisible, setTextAreaVisible] = useState(false)
+    const [textareaText, setTextareaText] = useState('')
 
     const handleSelect = (value) => {
-        setSelectedOptions((options) => {
-            const selected = options.includes(value)
-                ? options.filter((option) => option !== value)
-                : [...options, value]
 
-            return selected;
+        const isOtherSelected = value === 'Другое' || value === 'Дополнительно'
+
+        if (isOtherSelected) {
+            if (textAreaVisible) {
+                setSelectedOptions(selectedOptions.filter((option) => option !== textareaText))
+                setTextAreaVisible(false)
+
+            } else { setTextAreaVisible(true) }
+
+            setTextareaText('')
+            return
+        }
+
+        setSelectedOptions((selectedOptions) => {
+            return selectedOptions.includes(value)
+                ? selectedOptions.filter((option) => option !== value)
+                : [...selectedOptions, value]
         })
     }
 
+    const handleTextareaChange = (text) => { 
+        setTextareaText(text.trim())
+    }
+
+    const hangleTextareaBlur = () => {
+        if (textareaText) {
+            setSelectedOptions([...selectedOptions, textareaText])
+        }
+    }
+
     useEffect(() => {
-        onChange?.(selectedOptions);
-    }, [selectedOptions, onChange]);
+        onChange?.(selectedOptions)
+    }, [selectedOptions, onChange])
 
     return (
         <div className={styles.list}>
@@ -27,7 +52,6 @@ export const MultipleSelectList = ({ options, onChange }) => {
                         id={`${listId}-option-${index}`}
                         type="checkbox"
                         className={styles.checkboxInput}
-                        checked={selectedOptions.includes(optionText)}
                         onChange={() => handleSelect(optionText)}
                     />
                     <label htmlFor={`${listId}-option-${index}`}>
@@ -35,17 +59,16 @@ export const MultipleSelectList = ({ options, onChange }) => {
                     </label>
                 </div>
             ))}
+            {textAreaVisible
+                &&
+                <LabelTextArea
+                    placeholder={placeholderText}
+                    value={textareaText}
+                    onChange={(e) => handleTextareaChange(e.target.value)}
+                    onBlur={hangleTextareaBlur}
+                    isRequered={false}
+                ></LabelTextArea>
+            }
         </div>
     );
 };
-
-/*
-const optionsList = [
-    'Личный кабинет',
-    'Авторизация',
-    'Оплата',
-    'Интеграция с CRM',
-    'Админка',
-    'Уведомления',
-    'AI-функции'
-  ] */
