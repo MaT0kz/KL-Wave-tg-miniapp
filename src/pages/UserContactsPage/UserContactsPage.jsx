@@ -116,7 +116,7 @@ const UserContactsPage = ({
                 <LabelTextArea
                     icon={<EditPencilLineIcon />}
                     title="Дополнительно"
-                    placeholder="Какой тип продукта нужен?"
+                    placeholder="Введите текст здесь..."
                     register={register("additionally", { required: false })}
                 />
                 <div className={styles.containerBrief}>
