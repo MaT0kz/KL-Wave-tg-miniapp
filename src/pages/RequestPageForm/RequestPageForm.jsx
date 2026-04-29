@@ -7,14 +7,14 @@ import {
     questions,
     trackerSteps,
 } from "@constants/requestForm";
-import ConfirmationApplicationPage from "@pages/ConfirmationApplicationPage/ConfirmationApplicationPage";
 import { RequestEstimate } from "@pages/request/RequestEstimate/RequestEstimate";
 import RequestForm from "@pages/request/RequestForm/RequestForm";
-import UserContactsPage from "@pages/UserContactsPage/UserContactsPage";
 import { useReducer, useState } from "react";
 import { useForm } from "@components/FormContext/FormContext";
+import { ROUTER } from "@utils/router";
+import { useNavigate } from "react-router-dom";
 
-const QuestionSwitcher = ({ step, setAnswer, state, handleContactsSubmit }) => {
+const QuestionSwitcher = ({ step, setAnswer, state }) => {
     switch (step) {
         case 0:
         case 1:
@@ -38,23 +38,15 @@ const QuestionSwitcher = ({ step, setAnswer, state, handleContactsSubmit }) => {
                     answers={state.data}
                 />
             );
-        case 5:
-            return (
-                <UserContactsPage
-                    brief={state.data}
-                    onClickNext={handleContactsSubmit}
-                />
-            );
-        default:
-            return <ConfirmationApplicationPage />;
     }
 };
 
 const isAnswerEmpty = (answer) => {
-    return answer == null || answer === "" || (Array.isArray(answer) && answer.length === 0)
+    return answer == null || answer === "" || (Array.isArray(answer) && answer.length === 0) 
 }
 
 const RequestPageForm = () => {
+    const navigate = useNavigate();
     const { formState, dispatch } = useForm();
     const [answer, setAnswer] = useState(null);
 
@@ -63,18 +55,17 @@ const RequestPageForm = () => {
     };
 
     const handleClickNext = () => {
-        if (formState.step === MAX_STEPS_COUNT
-            || (isAnswerEmpty(answer) && formState.step < MAX_STEPS_COUNT - 2)) return;
-
-        if (formState.step < MAX_STEPS_COUNT - 1) {
+        if (formState.step === MAX_STEPS_COUNT) {
+            dispatch({ type: "SET_FIELD", step: formState.step, value: answer });
+            navigate(`/${ROUTER.CONTACTS.path}/${ROUTER.CONTACTS.children.CONTACTS_FORM}`);
+            return;
+        }
+        
+        if (formState.step < MAX_STEPS_COUNT) {
             dispatch({ type: "SET_FIELD", step: formState.step, value: answer });
         }
+        
         setAnswer(null);
-
-        dispatch({ type: "SET_STEP", step: formState.step + 1 });
-    };
-
-    const handleContactsSubmit = () => {
         dispatch({ type: "SET_STEP", step: formState.step + 1 });
     };
 
@@ -83,9 +74,8 @@ const RequestPageForm = () => {
             trackerStepsList={trackerSteps}
             trackerStep={formState.step}
             questionText={questions[formState.step]?.title || "Оценка проекта"}
-            isButtonsShown={![5, 6].includes(formState.step)}
-            isMoveButtons={formState.step !== MAX_STEPS_COUNT - 2}
-            isTrackerShown={formState.step <= MAX_STEPS_COUNT - 2}
+            isMoveButtons={formState.step !== MAX_STEPS_COUNT}
+            isTrackerShown={formState.step <= MAX_STEPS_COUNT}
             buttons={
                 <>
                     <ButtonComponent
@@ -102,16 +92,16 @@ const RequestPageForm = () => {
                         isContentCentered={true}
                         isSecondStyleUsed={true}
                         onClick={handleClickNext}
-                        disabled={isAnswerEmpty(answer) && formState.step < MAX_STEPS_COUNT - 2}
+                        disabled={isAnswerEmpty(answer) && formState.step < MAX_STEPS_COUNT}
                     >
-                        {formState.step !== MAX_STEPS_COUNT - 2
+                        {formState.step !== MAX_STEPS_COUNT
                             ? "Далее"
                             : "Оставить заявку"}
                     </ButtonComponent>
                 </>
             }
         >
-            <QuestionSwitcher step={formState.step} setAnswer={setAnswer} state={formState} handleContactsSubmit={handleContactsSubmit} />
+            <QuestionSwitcher step={formState.step} setAnswer={setAnswer} state={formState} />
         </RequestForm>
     );
 };
