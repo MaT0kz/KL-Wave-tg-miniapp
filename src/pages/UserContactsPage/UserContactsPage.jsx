@@ -16,12 +16,9 @@ import { ReactComponent as SuitcaseIcon } from "@assets/images/contacts/suitcase
 import { ReactComponent as EditPencilLineIcon } from "@assets/images/contacts/edit-pencil-line-icon.svg";
 
 const UserContactsPage = ({
-    onClickBack,
-    onClickNext,
     isNotOnRequestPage = true,
     brief
 }) => {
-
     const isBriefAvailable = brief.some(item => item && Object.keys(item).length > 0);
     const navigate = useNavigate();
 
@@ -42,6 +39,10 @@ const UserContactsPage = ({
         mode: "onChange",
     });
 
+    const onClickNext = () => {
+        navigate(`/${ROUTER.CONFIRMATION.path}`);
+    }
+
     const handleformSubmission = (data) => {
         const { includeBrief, ...rest } = data;
         const preparedData = {
@@ -56,7 +57,7 @@ const UserContactsPage = ({
     };
 
     const handleBack = () => {
-        onClickBack();
+        navigate(-1);
     };
 
     const handleToggleChange = (e, field) => {
