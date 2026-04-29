@@ -20,9 +20,6 @@ export const ROUTER = {
             CONTACTS_FORM: "contacts-form",
         },
     },
-    CONFIRMATION: {
-        path: "confirmation",
-    },
     // getters
     get REQUEST_FORM() {
         return `${this.REQUEST.path}/${this.REQUEST.children.REQUEST_FORM}`;

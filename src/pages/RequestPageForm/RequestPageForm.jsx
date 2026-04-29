@@ -7,14 +7,14 @@ import {
     questions,
     trackerSteps,
 } from "@constants/requestForm";
+import ConfirmationApplicationPage from "@pages/ConfirmationApplicationPage/ConfirmationApplicationPage";
 import { RequestEstimate } from "@pages/request/RequestEstimate/RequestEstimate";
 import RequestForm from "@pages/request/RequestForm/RequestForm";
+import UserContactsPage from "@pages/UserContactsPage/UserContactsPage";
 import { useReducer, useState } from "react";
 import { useForm } from "@components/FormContext/FormContext";
-import { ROUTER } from "@utils/router";
-import { useNavigate } from "react-router-dom";
 
-const QuestionSwitcher = ({ step, setAnswer, state }) => {
+const QuestionSwitcher = ({ step, setAnswer, state, handleContactsSubmit }) => {
     switch (step) {
         case 0:
         case 1:
@@ -55,7 +55,6 @@ const isAnswerEmpty = (answer) => {
 }
 
 const RequestPageForm = () => {
-    const navigate = useNavigate();
     const { formState, dispatch } = useForm();
     const [answer, setAnswer] = useState(null);
 
@@ -70,8 +69,12 @@ const RequestPageForm = () => {
         if (formState.step < MAX_STEPS_COUNT - 1) {
             dispatch({ type: "SET_FIELD", step: formState.step, value: answer });
         }
-        
         setAnswer(null);
+
+        dispatch({ type: "SET_STEP", step: formState.step + 1 });
+    };
+
+    const handleContactsSubmit = () => {
         dispatch({ type: "SET_STEP", step: formState.step + 1 });
     };
 
@@ -80,8 +83,9 @@ const RequestPageForm = () => {
             trackerStepsList={trackerSteps}
             trackerStep={formState.step}
             questionText={questions[formState.step]?.title || "Оценка проекта"}
-            isMoveButtons={formState.step !== MAX_STEPS_COUNT}
-            isTrackerShown={formState.step <= MAX_STEPS_COUNT}
+            isButtonsShown={![5, 6].includes(formState.step)}
+            isMoveButtons={formState.step !== MAX_STEPS_COUNT - 2}
+            isTrackerShown={formState.step <= MAX_STEPS_COUNT - 2}
             buttons={
                 <>
                     <ButtonComponent
@@ -100,14 +104,14 @@ const RequestPageForm = () => {
                         onClick={handleClickNext}
                         disabled={isAnswerEmpty(answer) && formState.step < MAX_STEPS_COUNT - 2}
                     >
-                        {formState.step !== MAX_STEPS_COUNT
+                        {formState.step !== MAX_STEPS_COUNT - 2
                             ? "Далее"
                             : "Оставить заявку"}
                     </ButtonComponent>
                 </>
             }
         >
-            <QuestionSwitcher step={formState.step} setAnswer={setAnswer} state={formState} />
+            <QuestionSwitcher step={formState.step} setAnswer={setAnswer} state={formState} handleContactsSubmit={handleContactsSubmit} />
         </RequestForm>
     );
 };

@@ -13,8 +13,6 @@ import RequestPageForm from "@pages/RequestPageForm/RequestPageForm";
 import RequestPageLayout from "@pages/RequestPage/RequestPageLayout";
 import ContactsPageLayout from "@pages/ContactsPage/ContactsPageLayout";
 import ContactsPageForm from "@pages/ContactsPageForm/ContactsPageForm";
-import ConfirmationPageLayout from "@pages/ConfirmationApplicationPage/ConfirmationPageLayout";
-import ConfirmationApplicationPage from "@pages/ConfirmationApplicationPage/ConfirmationApplicationPage";
 import { FormProvider } from "@components/FormContext/FormContext";
 
 function App() {
@@ -64,13 +62,6 @@ function App() {
                             path={ROUTER.CONTACTS.children.CONTACTS_FORM}
                             element={<ContactsPageForm />}
                         />
-                    </Route>
-
-                    <Route
-                        path={ROUTER.CONFIRMATION.path}
-                        element={<ConfirmationPageLayout />}
-                    >
-                        <Route index element={<ConfirmationApplicationPage />} />
                     </Route>
                 </Route>
             </Routes>
