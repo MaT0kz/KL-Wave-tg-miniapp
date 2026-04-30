@@ -9,6 +9,7 @@ import LabelTextArea from "@components/LabelTextArea/LabelTextArea";
 import ToggleSwitch from "@components/ToggleSwitch/ToggleSwitch";
 import PhoneInput from "@components/PhoneInput/PhoneInput";
 import { ROUTER } from "@utils/router";
+import { useFormContext } from "@components/FormContext/FormContext";
 
 import { ReactComponent as PhoneIcon } from "@assets/images/contacts/phone-icon.svg";
 import { ReactComponent as UserIcon } from "@assets/images/contacts/user-icon.svg";
@@ -19,8 +20,9 @@ const UserContactsPage = ({
     isNotOnRequestPage = true,
     brief
 }) => {
-    const isBriefAvailable = brief.some(item => item && Object.keys(item).length > 0);
+    const isBriefAvailable = brief.every(item => item && Object.keys(item).length > 0);
     const navigate = useNavigate();
+    const { formState } = useFormContext();
 
     const {
         register,
@@ -61,7 +63,10 @@ const UserContactsPage = ({
     };
 
     const handleToggleChange = (e, field) => {
-        if (!isBriefAvailable) {
+        if (!formState.isBriefingStarted) {
+            navigate(`/${ROUTER.REQUEST.path}`);
+        } else if (!isBriefAvailable) {
+            console.log(brief)
             navigate(`/${ROUTER.REQUEST.path}/${ROUTER.REQUEST.children.REQUEST_FORM}`);
         } else {
             field.onChange(e);
