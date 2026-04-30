@@ -40,37 +40,3 @@ const RequestForm = ({
 };
 
 export default RequestForm;
-
-/* const optionsList = [
-    'Сайт',
-    'Веб-сервис',
-    'Мобильное приложение',
-    'Telegram Mini App',
-    'Другое',
-]
-
-const steps = ['Тип', 'ЦА', 'Функции', 'Сроки', 'Цена']
-const ests = [
-  { "name": "Тип", "value": "Мини-апп в MAX" },
-  { "name": "ЦА", "value": "Клиенты, сотрудники, новая аудитория" },
-  { "name": "Функции", "value": "Авторизация, оплата, AI-функции" },
-  { "name": "Сроки", "value": "Срочно (до месяца)" }
-]
-
-    <RequestPage
-          trackerStepsList={steps}
-          questionText='Оценка проекта'
-          isMoveButtons={true}
-          buttons={
-            <>
-              <ButtonComponent isWidthGriddy={true} isContentCentered={true} >
-                Назад
-              </ButtonComponent>
-              <ButtonComponent isWidthGriddy={true} isContentCentered={true} isSecondStyleUsed={true}>
-                Далее
-              </ButtonComponent>
-            </>
-          }
-        >
-          <RequestEstimate estimateOptionsList={ests} calculatedCost={'300,000'}></RequestEstimate>
-    </RequestPage>*/
