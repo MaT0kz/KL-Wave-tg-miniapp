@@ -92,6 +92,8 @@ const UserContactsPage = ({ isNotOnRequestPage = true }) => {
     };
 
     const handleToggleChange = (e, field) => {
+        if (field.value) return;
+
         if (!formState.isBriefingStarted) {
             navigate(`/${ROUTER.REQUEST.path}`);
         } else if (!isBriefAvailable) {
@@ -165,7 +167,7 @@ const UserContactsPage = ({ isNotOnRequestPage = true }) => {
                         render={({ field }) => (
                             <ToggleSwitch
                                 checked={field.value}
-                                onChange={handleToggleChange}
+                                onChange={(e) => handleToggleChange(e, field)}
                             />
                         )}
                     />
