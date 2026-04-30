@@ -1,5 +1,6 @@
-import { useForm, Controller  } from "react-hook-form";
+import { useForm, Controller } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
 
 import styles from "./UserContactsPage.module.css";
 import ButtonComponent from "@components/ButtonComponent/ButtonComponent";
@@ -10,52 +11,80 @@ import ToggleSwitch from "@components/ToggleSwitch/ToggleSwitch";
 import PhoneInput from "@components/PhoneInput/PhoneInput";
 import { ROUTER } from "@utils/router";
 import { useFormContext } from "@components/FormContext/FormContext";
+import { useTelegramPopup } from "@hooks/useTelegramPopup";
 
 import { ReactComponent as PhoneIcon } from "@assets/images/contacts/phone-icon.svg";
 import { ReactComponent as UserIcon } from "@assets/images/contacts/user-icon.svg";
 import { ReactComponent as SuitcaseIcon } from "@assets/images/contacts/suitcase-icon.svg";
 import { ReactComponent as EditPencilLineIcon } from "@assets/images/contacts/edit-pencil-line-icon.svg";
 
-const UserContactsPage = ({
-    isNotOnRequestPage = true,
-    brief
-}) => {
-    const isBriefAvailable = brief.every(item => item && Object.keys(item).length > 0);
+const UserContactsPage = ({ isNotOnRequestPage = true }) => {
     const navigate = useNavigate();
     const { formState } = useFormContext();
+    const brief = formState.data;
+    console.log(brief);
+    const isBriefAvailable = brief.every(
+        (item) => item && Object.keys(item).length > 0,
+    );
+    const { openPopup } = useTelegramPopup();
 
     const {
         register,
         control,
         handleSubmit,
+        setValue,
         formState: { errors, isValid },
-        reset
+        reset,
     } = useForm({
         defaultValues: {
             name: "",
             companyName: "",
             phone: "",
             additionally: "",
-            includeBrief: false
+            includeBrief: false,
         },
         mode: "onChange",
     });
 
-    const onClickNext = () => {
-        navigate(`/${ROUTER.CONFIRMATION.path}`);
-    }
+    useEffect(() => {
+        setValue("includeBrief", isBriefAvailable);
+    }, [isBriefAvailable, setValue]);
 
-    const handleformSubmission = (data) => {
-        const { includeBrief, ...rest } = data;
+    const submitForm = (data) => {
         const preparedData = {
-            ...rest,
-            ...(includeBrief && { brief })
+            ...data,
+            ...(isBriefAvailable && { brief }),
         };
 
         console.log(preparedData);
 
-        onClickNext();
+        navigate(`/${ROUTER.CONFIRMATION.path}`);
         reset();
+    };
+
+    const handleformSubmission = (data) => {
+        if (!isBriefAvailable) {
+            openPopup({
+                title: "Бриф не заполнен",
+                message: "Добавьте бриф, чтобы мы лучше поняли ваш проект.",
+                buttons: [
+                    {
+                        id: "go-to-brief",
+                        type: "default",
+                        text: "Перейти к брифу",
+                        onClick: () => navigate(`/${ROUTER.REQUEST_FORM}`),
+                    },
+                    {
+                        id: "cancel",
+                        type: "destructive",
+                        text: "Отмена",
+                    },
+                ],
+            });
+            return;
+        }
+
+        submitForm(data);
     };
 
     const handleBack = () => {
@@ -66,8 +95,10 @@ const UserContactsPage = ({
         if (!formState.isBriefingStarted) {
             navigate(`/${ROUTER.REQUEST.path}`);
         } else if (!isBriefAvailable) {
-            console.log(brief)
-            navigate(`/${ROUTER.REQUEST.path}/${ROUTER.REQUEST.children.REQUEST_FORM}`);
+            console.log(brief);
+            navigate(
+                `/${ROUTER.REQUEST.path}/${ROUTER.REQUEST.children.REQUEST_FORM}`,
+            );
         } else {
             field.onChange(e);
         }
@@ -104,7 +135,7 @@ const UserContactsPage = ({
                     name="phone"
                     control={control}
                     rules={{
-                        required: 'Поле "Телефон" не заполнено'
+                        required: 'Поле "Телефон" не заполнено',
                     }}
                     render={({ field }) => (
                         <PhoneInput
@@ -134,7 +165,7 @@ const UserContactsPage = ({
                         render={({ field }) => (
                             <ToggleSwitch
                                 checked={field.value}
-                                onChange={(e) => handleToggleChange(e, field)}
+                                onChange={handleToggleChange}
                             />
                         )}
                     />

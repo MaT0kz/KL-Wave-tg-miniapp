@@ -17,6 +17,7 @@ const MainPage = () => {
             navigate(`/${url}`, { replace: true });
         };
     };
+
     return (
         <div className={`${styles.wrapper} ${styles.flex}`}>
             <div className={`${styles.container} ${styles.flex}`}>
