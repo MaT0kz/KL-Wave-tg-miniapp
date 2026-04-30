@@ -10,11 +10,20 @@ import {
 import { RequestEstimate } from "@pages/request/RequestEstimate/RequestEstimate";
 import RequestForm from "@pages/request/RequestForm/RequestForm";
 import { useReducer, useState } from "react";
-import { useForm } from "@components/FormContext/FormContext";
+import { useFormContext } from "@components/FormContext/FormContext";
 import { ROUTER } from "@utils/router";
 import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+ 
+const QuestionSwitcher = ({ step, setAnswer, state, breif, calculatedCost }) => {
+    const currentStepData = breif?.[step];
 
-const QuestionSwitcher = ({ step, setAnswer, state }) => {
+    useEffect(() => {
+        if (step === 4) {
+            setAnswer(calculatedCost);
+        }
+    }, [step, calculatedCost, setAnswer]);
+
     switch (step) {
         case 0:
         case 1:
@@ -23,18 +32,20 @@ const QuestionSwitcher = ({ step, setAnswer, state }) => {
                 options={questions[step].variants}
                 onSelect={setAnswer}
                 placeholderText={questions[step].placeholderText}
+                stepData={currentStepData}
             />;
         case 2:
             return <MultipleSelectList
                 options={questions[step].variants}
                 onChange={setAnswer}
                 placeholderText={questions[step].placeholderText}
+                stepData={currentStepData}
             />;
         case 4:
             return (
                 <RequestEstimate
                     estimateOptionsNames={requestOptionsNames}
-                    calculatedCost={"300,000"}
+                    calculatedCost={calculatedCost}
                     answers={state.data}
                 />
             );
@@ -47,8 +58,10 @@ const isAnswerEmpty = (answer) => {
 
 const RequestPageForm = () => {
     const navigate = useNavigate();
-    const { formState, dispatch } = useForm();
+    const { formState, dispatch } = useFormContext();
     const [answer, setAnswer] = useState(null);
+
+    const calculatedCost = "300,000";
 
     const handleClickBack = () => {
         dispatch({ type: "SET_STEP", step: formState.step - 1 });
@@ -101,7 +114,7 @@ const RequestPageForm = () => {
                 </>
             }
         >
-            <QuestionSwitcher step={formState.step} setAnswer={setAnswer} state={formState} />
+            <QuestionSwitcher step={formState.step} setAnswer={setAnswer} state={formState} breif={formState.data} calculatedCost={calculatedCost} />
         </RequestForm>
     );
 };
