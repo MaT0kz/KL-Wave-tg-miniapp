@@ -1,5 +1,7 @@
 import AppLayout from "@components/AppLayout/AppLayout";
 import MainPage from "@pages/MainPage/MainPage";
+import NotFoundPage from "@pages/NotFoundPage/NotFoundPage";
+import notifyStyles from "@constants/notifyToastStyles";
 import CompanyContactsPage from "@pages/CompanyContactsPage/CompanyContactsPage";
 import { ROUTER } from "./utils/router";
 import { ChatbotsPage } from "@pages/main/ChatbotsPage/ChatbotsPage";
@@ -7,7 +9,7 @@ import { MiniAppsPage } from "@pages/main/MiniAppsPage/MiniAppsPage";
 import { AutomationPage } from "@pages/main/AutomationPage/AutomationPage";
 import MainPageLayout from "@pages/MainPage/MainPageLayout";
 import { Route, Routes, useNavigate } from "react-router-dom";
-import { useEffect } from "react";
+import { Toaster } from 'react-hot-toast';
 import RequestPage from "@pages/RequestPage/RequestPage";
 import RequestPageForm from "@pages/RequestPageForm/RequestPageForm";
 import RequestPageLayout from "@pages/RequestPage/RequestPageLayout";
@@ -18,11 +20,11 @@ import ConfirmationApplicationPage from "@pages/ConfirmationApplicationPage/Conf
 import { FormProvider } from "@components/FormContext/FormContext";
 
 function App() {
-    const navigate = useNavigate();
+    /* const navigate = useNavigate();
 
     useEffect(() => {
         navigate(ROUTER.INDEX.path);
-    }, []);
+    }, []); */
 
     return (
         <FormProvider>
@@ -72,8 +74,14 @@ function App() {
                     >
                         <Route index element={<ConfirmationApplicationPage />} />
                     </Route>
+                    <Route 
+                        path={ROUTER.NOTFOUND.path}
+                        element={<NotFoundPage />}
+                    >
+                    </Route>
                 </Route>
             </Routes>
+            <Toaster toastOptions={notifyStyles}/>
         </FormProvider>
     );
 }

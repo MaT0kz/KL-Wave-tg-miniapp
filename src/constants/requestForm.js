@@ -7,6 +7,8 @@ export const requestOptionsNames = [
     { name: "Сроки" },
 ];
 
+export const BACKEND_URL = ''
+
 export const questions = [
     {
         title: "Что нужно сделать?",

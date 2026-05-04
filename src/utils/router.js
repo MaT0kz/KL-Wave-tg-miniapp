@@ -1,7 +1,7 @@
 export const ROUTER = {
     // pages
     INDEX: {
-        path: "main",
+        path: "/",
         children: {
             CHAT_BOTS: "chat-bots",
             MINI_APPS: "mini-apps",
@@ -22,6 +22,9 @@ export const ROUTER = {
     },
     CONFIRMATION: {
         path: "confirmation",
+    },
+    NOTFOUND: {
+        path: "*"
     },
     // getters
     get REQUEST_FORM() {

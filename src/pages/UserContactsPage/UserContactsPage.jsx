@@ -1,4 +1,4 @@
-import { useForm, Controller  } from "react-hook-form";
+import { useForm, Controller } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 
 import styles from "./UserContactsPage.module.css";
@@ -10,6 +10,8 @@ import ToggleSwitch from "@components/ToggleSwitch/ToggleSwitch";
 import PhoneInput from "@components/PhoneInput/PhoneInput";
 import { ROUTER } from "@utils/router";
 import { useFormContext } from "@components/FormContext/FormContext";
+import { BACKEND_URL } from "@constants/requestForm";
+import toast from 'react-hot-toast';
 
 import { ReactComponent as PhoneIcon } from "@assets/images/contacts/phone-icon.svg";
 import { ReactComponent as UserIcon } from "@assets/images/contacts/user-icon.svg";
@@ -36,7 +38,7 @@ const UserContactsPage = ({
             companyName: "",
             phone: "",
             additionally: "",
-            includeBrief: false
+            includeBrief: isBriefAvailable,
         },
         mode: "onChange",
     });
@@ -45,7 +47,7 @@ const UserContactsPage = ({
         navigate(`/${ROUTER.CONFIRMATION.path}`);
     }
 
-    const handleformSubmission = (data) => {
+    const handleformSubmission = async (data) => {
         const { includeBrief, ...rest } = data;
         const preparedData = {
             ...rest,
@@ -54,8 +56,24 @@ const UserContactsPage = ({
 
         console.log(preparedData);
 
-        onClickNext();
-        reset();
+        /* симуляция отправки данных формы...*/
+        try {
+            const response = await fetch(`${BACKEND_URL}/api/send`, {
+                method: 'POST',
+                body: JSON.stringify(preparedData)
+            });
+
+            if (true) { /* заменить на response.ok*/
+                onClickNext();
+                reset();
+            } else throw new Error(`${response.status}`)
+
+        } catch (err) {
+            console.log(err);
+            toast.error('Что-то пошло не так, попробуйте отправить позже')
+        }
+
+
     };
 
     const handleBack = () => {
