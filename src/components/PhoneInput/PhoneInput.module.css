@@ -88,3 +88,9 @@
     width: 18px;
     height: 18px;
 }
+
+.errorMessage {
+    color: var(--error);
+    font-size: var(--fs-small);
+    padding-left: 4px;
+}

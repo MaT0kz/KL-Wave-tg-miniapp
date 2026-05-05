@@ -63,7 +63,7 @@ const UserContactsPage = ({
                 body: JSON.stringify(preparedData)
             });
 
-            if (true) { /* заменить на response.ok*/
+            if (response.ok) { /* заменить на response.ok*/
                 onClickNext();
                 reset();
             } else throw new Error(`${response.status}`)
@@ -122,7 +122,14 @@ const UserContactsPage = ({
                     name="phone"
                     control={control}
                     rules={{
-                        required: 'Поле "Телефон" не заполнено'
+                        required: 'Поле "Телефон" не заполнено',
+                        validate: (value) => {
+                            const digitsOnly = value.replace(/\D/g, '');
+                            if (digitsOnly.length !== 11) {
+                                return 'Введите номер телефона полностью';
+                            }
+                            return true;
+                        }
                     }}
                     render={({ field }) => (
                         <PhoneInput
