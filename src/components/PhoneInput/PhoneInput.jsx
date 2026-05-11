@@ -44,6 +44,12 @@ const PhoneInput = ({
                     </button>
                 )}
             </div>
+
+            {error && (
+                <p className={styles.errorMessage}>
+                    {error.message}
+                </p>
+            )}
         </div>
     );
 };

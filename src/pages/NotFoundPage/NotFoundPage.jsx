@@ -2,7 +2,7 @@ import styles from './NotFoundPage.module.css'
 import ButtonComponent from "@components/ButtonComponent/ButtonComponent";
 import { useNavigate } from "react-router";
 import { ROUTER } from "../../utils/router";
-import SectionTitle from '@components/SectionTitle/SectionTitle';
+import tumbleweedImage from "@assets/images/contacts/tumbleweed.png";
 
 const NotFoundPage = () => {
     const navigate = useNavigate();
@@ -13,16 +13,24 @@ const NotFoundPage = () => {
 
     return (
         <div className={styles.notFoundPage}>
-            <SectionTitle
-                title={'Страница не найдена'}
-            ></SectionTitle>
+            <div className={styles.messageContainer}>
+                <h1 className={styles.errorCode}>404</h1>
+                <p className={styles.textMessage}>
+                    Упс, страница не найдена
+                </p>
+            </div>
+            <img
+                className={styles.imageError}
+                src={tumbleweedImage}
+                alt="Изображение ошибки"
+            />
             <ButtonComponent
                 isWidthGriddy={true}
                 isContentCentered={true}
                 isSecondStyleUsed={true}
                 onClick={handleClick}
             >
-                На главную
+                Вернуться на главную
             </ButtonComponent>
 
         </div>

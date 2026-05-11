@@ -1,0 +1,55 @@
+.noInternetPage {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 57px;
+    overflow: visible;
+    position: relative;
+}
+
+.messageContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 438px;
+}
+
+.errorMessage {
+    font-size: 32px;
+    background: linear-gradient(270deg, #50C4F1 0%, #174BF9 100%);
+    color: transparent;
+    background-clip: text;
+}
+
+.textMessage {
+    font-weight: var(--fw-medium);
+    font-size: var(--h3-size);
+    text-align: center;
+    color: var(--fc-primary);
+}
+
+.imageError {
+    position: absolute;
+    top: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    max-width: 430px;
+    height: auto;
+}
+
+@media (max-width: 390px) {
+    .noInternetPage {
+        padding-top: 30px;
+    }
+
+    .messageContainer {
+        margin-bottom: 400px;
+    }
+
+    .imageError {
+        top: -60px;
+    }
+}
