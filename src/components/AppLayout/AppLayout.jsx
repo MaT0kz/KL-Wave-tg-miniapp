@@ -1,6 +1,7 @@
 import styles from "./AppLayout.module.css";
 import FooterNavbar from "@components/FooterNavbar/FooterNavbar";
 import { Outlet } from "react-router";
+import NoInternetPage from "@pages/NoInternetPage/NoInternetPage";
 // UNCOMMENT IN PROD
 // import { useTelegramBackButton } from "../../hooks/useTelegramBackButton";
 
@@ -8,13 +9,13 @@ const AppLayout = () => {
     // useTelegramBackButton();
 
     return (
-        <div className="container">
-            <div className={styles.layout}>
-                <main className={styles.content}>
+        <div className={styles.layout}>
+            <main className={styles.content}>
+                <NoInternetPage>
                     <Outlet />
-                </main>
-                <FooterNavbar />
-            </div>
+                </NoInternetPage>
+            </main>
+            <FooterNavbar />
         </div>
     );
 };
