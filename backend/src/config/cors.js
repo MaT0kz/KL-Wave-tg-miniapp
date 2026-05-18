@@ -1,5 +1,19 @@
 const cors = require("cors");
-const { corsOrigins } = require("./env");
+const { corsOrigins, nodeEnv } = require("./env");
+
+/**
+ * Разрешает origin для локальной разработки (Vite, прямой вызов API с :3000).
+ * @param {string} origin
+ * @returns {boolean}
+ */
+function isLocalDevOrigin(origin) {
+  try {
+    const { hostname } = new URL(origin);
+    return hostname === "localhost" || hostname === "127.0.0.1";
+  } catch {
+    return false;
+  }
+}
 
 function buildCors() {
   return cors({
@@ -10,6 +24,11 @@ function buildCors() {
       }
 
       if (corsOrigins.includes(origin)) {
+        callback(null, true);
+        return;
+      }
+
+      if (nodeEnv === "development" && isLocalDevOrigin(origin)) {
         callback(null, true);
         return;
       }

@@ -60,10 +60,29 @@ const UserContactsPage = ({
         try {
             const response = await fetch(`${BACKEND_URL}/api/send`, {
                 method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(preparedData)
             });
 
-            if (true) { /* заменить на response.ok*/
+            if (response.ok) {
+                let payload = null;
+
+                try {
+                    payload = await response.json();
+                } catch {
+                    payload = null;
+                }
+
+                if (payload?.yougile && !payload.yougile.crmTaskCreated) {
+                    console.warn("[api/send] YouGile:", payload.yougile);
+                    const hint =
+                        payload.yougile.crmError ||
+                        (payload.yougile.crmSkipped === "missing_crm_column_id"
+                            ? "на сервере не задан YOUGILE_CRM_COLUMN_ID"
+                            : payload.yougile.crmSkipped || "CRM не обновлён");
+                    toast.error(`Заявка принята. YouGile: ${hint}`.slice(0, 220));
+                }
+
                 onClickNext();
                 reset();
             } else throw new Error(`${response.status}`)

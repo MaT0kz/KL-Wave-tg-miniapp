@@ -4,6 +4,23 @@ import svgr from "vite-plugin-svgr";
 
 // https://vite.dev/config/
 export default defineConfig({
+    server: {
+        /** В dev запросы к API уходят на Express (порт см. backend/.env PORT). */
+        proxy: {
+            "/calculatedCost": {
+                target: "http://localhost:3000",
+                changeOrigin: true,
+            },
+            "/api": {
+                target: "http://localhost:3000",
+                changeOrigin: true,
+            },
+            "/sendContacts": {
+                target: "http://localhost:3000",
+                changeOrigin: true,
+            },
+        },
+    },
     plugins: [
         react(),
         svgr({

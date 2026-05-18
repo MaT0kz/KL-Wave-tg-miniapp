@@ -12,6 +12,11 @@ backend/node_modules
 dist
 dist-ssr
 *.local
+backend/.env
+
+# Excel lock files (Office)
+~$*
+**/~$*
 
 # Editor directories and files
 .vscode/*

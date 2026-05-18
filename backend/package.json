@@ -7,13 +7,22 @@
   "scripts": {
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
-    "check": "node --check src/server.js"
+    "check": "node --check src/server.js",
+    "db:migrate": "node scripts/migrate.js",
+    "db:create": "node scripts/create-database.js",
+    "yougile:auth": "node scripts/yougile-auth.js",
+    "yougile:companies": "node scripts/yougile-companies.js",
+    "yougile:columns": "node scripts/yougile-columns.js",
+    "yougile:test-crm": "node scripts/yougile-test-crm.js",
+    "telegram:chat-id": "node scripts/telegram-chat-id.js",
+    "coef:generate": "node scripts/generate-coefficients-xlsx.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
-    "pg": "^8.16.3"
+    "pg": "^8.16.3",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
     "nodemon": "^3.1.10"

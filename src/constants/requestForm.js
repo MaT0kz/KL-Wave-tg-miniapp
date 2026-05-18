@@ -7,7 +7,8 @@ export const requestOptionsNames = [
     { name: "Сроки" },
 ];
 
-export const BACKEND_URL = ''
+/** Пустая строка = тот же origin + proxy Vite на backend в dev. Иначе задайте VITE_API_URL (напр. https://api.example.com). */
+export const BACKEND_URL = import.meta.env.VITE_API_URL ?? "";
 
 export const questions = [
     {
