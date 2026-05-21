@@ -5,6 +5,7 @@
 }
 
 .wrapper {
+    padding-bottom: 44px;
 }
 
 .wrapper img {
@@ -13,24 +14,30 @@
 
 .container {
     width: 100%;
-    gap: 16px;
+    gap: 64px;
 }
 
 .logoWrapper {
     width: 100%;
     padding: 16px;
-    padding-top: 32px;
+    padding-bottom: 0;
     gap: 32px;
 }
 
-.logo {
-    height: 20px;
+.titleBlock {
+    gap: 8px;
+}
+
+.titleText {
+    color: var(--fc-secondary);
+    text-align: center;
 }
 
 .imageContainer {
     width: 100%;
     display: flex;
     justify-content: center;
+    padding-bottom: 32px;
 }
 
 .buttonsWrapper {

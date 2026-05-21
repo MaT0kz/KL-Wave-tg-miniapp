@@ -25,6 +25,7 @@ import ContactsPageForm from "@pages/ContactsPageForm/ContactsPageForm";
 
 import ConfirmationPageLayout from "@pages/ConfirmationApplicationPage/ConfirmationPageLayout";
 import ConfirmationApplicationPage from "@pages/ConfirmationApplicationPage/ConfirmationApplicationPage";
+import { SolutionsList } from "@components/SolutionsList/SolutionsList";
 
 export const router = createBrowserRouter([
     {
@@ -40,16 +41,28 @@ export const router = createBrowserRouter([
                         index: true,
                         element: <MainPage />,
                     },
+                ],
+            },
+
+            {
+                path: ROUTER.CASES.path,
+                element: <MainPageLayout />,
+
+                children: [
                     {
-                        path: ROUTER.INDEX.children.CHAT_BOTS,
+                        index: true,
+                        element: <SolutionsList />,
+                    },
+                    {
+                        path: ROUTER.CASES.children.ANALYSIS,
                         element: <ChatbotsPage />,
                     },
                     {
-                        path: ROUTER.INDEX.children.MINI_APPS,
+                        path: ROUTER.CASES.children.LOGISTIC,
                         element: <MiniAppsPage />,
                     },
                     {
-                        path: ROUTER.INDEX.children.AUTOMATION,
+                        path: ROUTER.CASES.children.BIOMETRICS,
                         element: <AutomationPage />,
                     },
                 ],
