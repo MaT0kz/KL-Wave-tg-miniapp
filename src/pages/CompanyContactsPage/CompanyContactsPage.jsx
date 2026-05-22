@@ -1,7 +1,5 @@
 import styles from "./CompanyContactsPage.module.css";
 import ButtonComponent from "@components/ButtonComponent/ButtonComponent";
-import SectionTitle from "@components/SectionTitle/SectionTitle";
-import ContactField from "@components/ContactField/ContactField";
 
 import { ReactComponent as PhoneIcon } from "@assets/images/contacts/phone-icon.svg";
 import { ReactComponent as LetterIcon } from "@assets/images/contacts/letter-icon.svg";
@@ -20,31 +18,34 @@ const CompanyContactsPage = () => {
 
     return (
         <div className={styles.container}>
-            <SectionTitle title="Наши контакты" className="title" />
-            <div className={styles.containerContats}>
+            <div className={styles.containerTitle}>
+                <h2>Наши контакты</h2>
+                <p>Вы можете связаться с нами любым удобным для Вас способом!</p>
+            </div>
+            <div className={styles.containerContacts}>
                 <LabelInput
                     title="Телефон"
                     icon={<PhoneIcon />}
-                    placeholder="+7 (XXX) XXX-XX-XX"
+                    placeholder="+7 901 201-08-89"
                     inputType="tel"
                     isCopyButton={true}
                     readOnly={true}
-                    valueCopy="+7 (XXX) XXX-XX-XX"
+                    valueCopy="+7 901 201-08-89"
                 />
                 <LabelInput
                     title="Почта"
                     icon={<LetterIcon />}
-                    placeholder="klwave@gmail.com"
+                    placeholder="george.lapp.java@mail.ru"
                     inputType="email"
                     isCopyButton={true}
                     readOnly={true}
-                    valueCopy="klwave@gmail.com"
+                    valueCopy="george.lapp.java@mail.ru"
                 />
-                <div className={styles.containerContats}>
+                <div className={`${styles.containerContacts} ${styles.location}`}>
                     <LabelInput
                         title="Адрес"
                         icon={<MapPinIcon />}
-                        placeholder="Екатеринбург, пр-кт Ленина, 6а "
+                        placeholder="г Екатеринбург, ул Машинистов, 3"
                         readOnly={true}
                     />
                     <div className={styles.containerImage}>
@@ -62,7 +63,7 @@ const CompanyContactsPage = () => {
                 isSecondStyleUsed={true}
                 onClick={handleClick}
             >
-                Оставить заявку
+                Оставить заявку на аудит
             </ButtonComponent>
         </div>
     );

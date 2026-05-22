@@ -5,10 +5,8 @@ import toast from 'react-hot-toast';
 
 import styles from "./UserContactsPage.module.css";
 import ButtonComponent from "@components/ButtonComponent/ButtonComponent";
-import SectionTitle from "@components/SectionTitle/SectionTitle";
 import LabelInput from "@components/LabelInput/LabelInput";
 import LabelTextArea from "@components/LabelTextArea/LabelTextArea";
-import ToggleSwitch from "@components/ToggleSwitch/ToggleSwitch";
 import PhoneInput from "@components/PhoneInput/PhoneInput";
 import { ROUTER } from "@utils/router";
 import { useFormContext } from "@components/FormContext/FormContext";
@@ -17,10 +15,7 @@ import Modal from "@components/Modal/Modal";
 import ConfirmDialog from "@components/ConfirmDialog/ConfirmDialog";
 import { usePrompt } from '@hooks/usePrompt';
 
-import { ReactComponent as PhoneIcon } from "@assets/images/contacts/phone-icon.svg";
-import { ReactComponent as UserIcon } from "@assets/images/contacts/user-icon.svg";
-import { ReactComponent as SuitcaseIcon } from "@assets/images/contacts/suitcase-icon.svg";
-import { ReactComponent as EditPencilLineIcon } from "@assets/images/contacts/edit-pencil-line-icon.svg";
+import { ReactComponent as InfoSvg } from "@assets/images/contacts/info.svg";
 
 const UserContactsPage = ({
     isNotOnRequestPage = true,
@@ -44,8 +39,8 @@ const UserContactsPage = ({
     } = useForm({
         defaultValues: {
             name: "",
-            companyName: "",
             phone: "",
+            email: "",
             additionally: "",
             includeBrief: isBriefAvailable,
         },
@@ -61,7 +56,7 @@ const UserContactsPage = ({
         watchedFields.additionally;
 
     const blocker = usePrompt(
-        isFormDirty && !isConfirmedLeave && !isSubmitting, 
+        isFormDirty && !isConfirmedLeave && !isSubmitting,
         () => setModalActive(true)
     );
 
@@ -81,7 +76,7 @@ const UserContactsPage = ({
     }
 
     const handleformSubmission = async (data) => {
-        setIsSubmitting(true); 
+        setIsSubmitting(true);
         const { includeBrief, ...rest } = data;
         const preparedData = {
             ...rest,
@@ -129,30 +124,22 @@ const UserContactsPage = ({
     return (
         <>
             <div className={styles.container}>
-                <SectionTitle title="Заполните данные" className="title" />
+                <div className={styles.containerTitle}>
+                    <h2>Создание заявки</h2>
+                    <p>Заполните заявку и мы свяжемся с Вами для обсуждения деталей</p>
+                </div>
                 <form
                     onSubmit={handleSubmit(handleformSubmission)}
                     className={styles.contactsFormUser}
                 >
+                    <h3>Заполните данные</h3>
                     <LabelInput
-                        icon={<UserIcon />}
-                        title="Имя"
-                        isRequered={true}
-                        placeholder="Введите ваше имя"
+                        className={styles.contactsInput}
+                        placeholder="Фамилия Имя Отчество"
                         register={register("name", {
-                            required: 'Поле "Имя" не заполненно',
+                            required: 'Поле "ФИО" не заполнено',
                         })}
                         error={errors.name}
-                    />
-                    <LabelInput
-                        icon={<SuitcaseIcon />}
-                        title="Компания"
-                        isRequered={true}
-                        placeholder="Название компании"
-                        register={register("companyName", {
-                            required: 'Поле "Компания" не заполненно',
-                        })}
-                        error={errors.companyName}
                     />
                     <Controller
                         name="phone"
@@ -169,23 +156,33 @@ const UserContactsPage = ({
                         }}
                         render={({ field }) => (
                             <PhoneInput
-                                icon={<PhoneIcon />}
-                                title="Телефон"
-                                isRequered={true}
-                                placeholder="+7 (XXX) XXX-XX-XX"
+                                className={styles.contactsInput}
+                                placeholder="Телефон"
                                 value={field.value}
                                 onChange={field.onChange}
                                 error={errors.phone}
                             />
                         )}
                     />
+                    <LabelInput
+                        className={styles.contactsInput}
+                        inputType="email"
+                        placeholder="Почта"
+                        register={register("email", {
+                            required: 'Поле "Почта" не заполненно',
+                            pattern: {
+                                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                                message: 'Введите корректный email',
+                            },
+                        })}
+                        error={errors.email}
+                    />
                     <LabelTextArea
-                        icon={<EditPencilLineIcon />}
-                        title="Дополнительно"
-                        placeholder="Какой тип продукта нужен?"
+                        className={styles.contactsInput}
+                        placeholder="Опишите задачу, которую нужно решить"
                         register={register("additionally", { required: false })}
                     />
-                    <div className={styles.containerBrief}>
+                    {/* <div className={styles.containerBrief}>
                         <span className={styles.labelBrief}>
                             Добавить итоги брифа?
                         </span>
@@ -199,18 +196,10 @@ const UserContactsPage = ({
                                 />
                             )}
                         />
-                    </div>
+                    </div> */}
                 </form>
                 {isNotOnRequestPage ? (
                     <div className={styles.containerButton}>
-                        <ButtonComponent
-                            isWidthGriddy={true}
-                            isContentCentered={true}
-                            type="button"
-                            onClick={handleBack}
-                        >
-                            Назад
-                        </ButtonComponent>
                         <ButtonComponent
                             isWidthGriddy={true}
                             isContentCentered={true}
@@ -219,8 +208,12 @@ const UserContactsPage = ({
                             type="button"
                             onClick={handleSubmit(handleformSubmission)}
                         >
-                            Отправить
+                            Отправить заявку
                         </ButtonComponent>
+                        <div className={styles.confirmWarning}>
+                            <InfoSvg></InfoSvg>
+                            <p>Отправляя заявку, я подтверждаю свое <a href="#" download>согласие</a> на обработку персональных данных</p>
+                        </div>
                     </div>
                 ) : (
                     ""
@@ -228,7 +221,7 @@ const UserContactsPage = ({
             </div>
 
             <Modal active={modalActive} onStay={handleStay}>
-                <ConfirmDialog 
+                <ConfirmDialog
                     title={'Выйти и остановить заполнение?'}
                     onStay={handleStay}
                     onLeave={handleLeave}

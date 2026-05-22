@@ -31,7 +31,7 @@ const LabelTextArea = ({
 }) => {
     const id = useId();
     return (
-        <div className={`${className} ${styles.wrapper}`}>
+        <div className={styles.wrapper}>
             <label htmlFor={id} className={styles.label}>
                 <div className={styles.iconWrapper}>{icon}</div>
                 <div className={styles.titleWrapper}>
@@ -42,7 +42,7 @@ const LabelTextArea = ({
             <textarea
                 id={id}
                 type="text"
-                className={`${error ? styles.textareaError : ""} ${styles.textarea}`}
+                className={`${error ? styles.textareaError : ""} ${styles.textarea} ${className}`}
                 value={value}
                 placeholder={placeholder}
                 onChange={onChange}

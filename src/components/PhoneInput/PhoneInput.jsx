@@ -18,7 +18,7 @@ const PhoneInput = ({
     const id = useId();
 
     return (
-        <div className={`${className} ${styles.wrapper}`}>
+        <div className={styles.wrapper}>
             <label htmlFor={id} className={styles.label}>
                 <div className={styles.iconWrapper}>{icon}</div>
                 <div className={styles.titleWrapper}>
@@ -35,7 +35,7 @@ const PhoneInput = ({
                     value={value}
                     unmask={false}
                     onAccept={(value) => onChange(value)}
-                    className={`${error ? styles.inputError : ""} ${styles.input}`}
+                    className={`${error ? styles.inputError : ""} ${styles.input} ${className}`}
                 />
 
                 {isCopyButton && (
