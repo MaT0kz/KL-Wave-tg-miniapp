@@ -1,5 +1,5 @@
 .wrapper {
-    max-width: 343px;
+    max-width: 374px;
     width: min-content;
     padding: var(--btn-padding);
     background-color: var(--bg-secondary);

@@ -26,6 +26,8 @@ import ContactsPageForm from "@pages/ContactsPageForm/ContactsPageForm";
 import ConfirmationPageLayout from "@pages/ConfirmationApplicationPage/ConfirmationPageLayout";
 import ConfirmationApplicationPage from "@pages/ConfirmationApplicationPage/ConfirmationApplicationPage";
 import { SolutionsList } from "@components/SolutionsList/SolutionsList";
+import CasesPageLayout from "@pages/CasesPage/CasesPageLayout";
+import CasesPage from "@pages/CasesPage/CasesPage";
 
 export const router = createBrowserRouter([
     {
@@ -46,12 +48,12 @@ export const router = createBrowserRouter([
 
             {
                 path: ROUTER.CASES.path,
-                element: <MainPageLayout />,
+                element: <CasesPageLayout />,
 
                 children: [
                     {
                         index: true,
-                        element: <SolutionsList />,
+                        element: <CasesPage />,
                     },
                     {
                         path: ROUTER.CASES.children.ANALYSIS,
