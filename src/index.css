@@ -11,6 +11,7 @@
     --fc-title-secondary: #74a0ed;
     --fc-btn-primary: #ffffff;
     --fc-btn-disabled: #8aa4d6;
+    --fc-error: #E53935;
 
     --bg-primary: #ffffff;
     --bg-secondary: #ffffff;
@@ -47,6 +48,7 @@
     --h1-size: 0;
     --h2-size: 26px;
     --h3-size: 20px;
+    --fs-big: 20px;
     --fs-regular: 16px;
     --fs-small: 14px;
 
@@ -109,7 +111,7 @@ h3 {
 }
 
 .container {
-    max-width: 343px;
+    max-width: 374px;
     margin: 0 auto;
 }
 

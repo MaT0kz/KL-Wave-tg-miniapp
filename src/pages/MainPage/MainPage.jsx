@@ -32,9 +32,9 @@ const MainPage = () => {
                         isContentCentered={true}
                         isSecondStyleUsed={true}
                         isWidthGriddy={true}
-                        onClick={handleMainButtonClick(ROUTER.REQUEST_FORM)}
+                        onClick={handleMainButtonClick(ROUTER.CASES.path)}
                     >
-                        Перейти к услугам
+                        Смотреть кейсы
                     </ButtonComponent>
                     <ButtonComponent
                         isContentCentered={true}
