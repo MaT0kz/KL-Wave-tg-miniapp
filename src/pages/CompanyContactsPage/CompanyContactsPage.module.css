@@ -3,15 +3,25 @@
     padding-top: 32px;
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: 47px;
     align-items: center;
 }
 
-.containerContats {
+.containerTitle {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 8px;
-    margin-bottom: 14px;
+}
+
+.containerTitle p {
+    text-align: center;
+}
+
+.containerContacts {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
     width: 100%;
     align-items: center;
 }
@@ -22,7 +32,6 @@
     overflow: hidden;
     border-radius: 8px;
     border: 1px solid var(--fc-title-primary);
-    padding: 1px;
     box-sizing: border-box;
 }
 
@@ -32,4 +41,8 @@
     object-fit: cover;
     object-position: center;
     display: block;
+}
+
+.location {
+    gap: 8px;
 }

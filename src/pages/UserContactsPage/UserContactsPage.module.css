@@ -3,16 +3,24 @@
     padding: 32px 0;
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: 54px;
 }
 
-.title {
+.containerTitle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.containerTitle p {
+    text-align: center;
 }
 
 .contactsFormUser {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 8px;
 }
 
 .containerBrief {
@@ -26,5 +34,31 @@
 
 .containerButton {
     display: flex;
+    flex-direction: column;
     gap: 16px;
+}
+
+.contactsInput {
+    border: 1px solid var(--br-primary);
+    background-color: var(--bg-primary);
+}
+
+.contactsInput::placeholder {
+    color: var(--fc-secondary);
+}
+
+.confirmWarning {
+    display: flex;
+    align-items: start;
+    gap: 4px;
+    font-size: var(--fs-small);
+}
+
+.confirmWarning svg {
+    display: flex;
+    flex-shrink: 0;
+}
+
+.confirmWarning a {
+    color: var(--br-primary);
 }

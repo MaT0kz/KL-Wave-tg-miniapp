@@ -1,5 +1,9 @@
+input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px var(--bg-primary) inset;
+}
+
 .wrapper {
-    max-width: 343px;
+    width: 100%;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -12,7 +16,7 @@
 
 .iconWrapper svg {
     stroke: var(--fc-primary);
-    width: 16px;
+    width: 18px;
     height: 18px;
 }
 
@@ -22,11 +26,9 @@
     align-items: center;
 }
 
-.iconWrapper {
-}
-
 .title {
-    font-size: 20px;
+    font-size: var(--fs-big);
+    font-weight: var(--fw-medium);
     color: var(--fc-primary);
 }
 
@@ -41,7 +43,8 @@
 
 .input {
     width: 100%;
-    border: 1px solid var(--br-primary);
+    /* border: 1px solid var(--br-primary); */
+    border: none;
     box-sizing: border-box;
     padding: var(--input-padding);
     border-radius: 8px;
@@ -56,13 +59,13 @@
 }
 
 .input::placeholder {
-    color: var(--fc-secondary);
+    color: var(--fc-primary);
     font-family: var(--font-regular);
     font-size: var(--fs-regular);
     font-weight: var(--fw-regular);
 }
 
-.inputError {
+.input.inputError {
     border: 1px solid var(--error);
     background-color: var(--bg-error);
 }
