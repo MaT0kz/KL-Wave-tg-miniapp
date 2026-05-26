@@ -1,6 +1,7 @@
 import ButtonComponent from '@components/ButtonComponent/ButtonComponent';
 import styles from './Card.module.css'
 import { ROUTER } from "../../utils/router";
+import { useNavigate } from 'react-router';
 
 /**
  * @param {ReactNode} icon - иконка слева (любой ReactNode; цвет наследуется от варианта)
@@ -10,6 +11,7 @@ import { ROUTER } from "../../utils/router";
  * @param {'default'|'outlined'|'danger'} variant - цветовой вариант: светло-синий, белый с синей рамкой, белый с красной рамкой
  * @param {boolean} fullWidth - занимает всю ширину родителя
  * @param {boolean} isCaseCard - является ли карточкой кейса с кнопками
+ * @param {string} routerChildrenName - имя в router дя перехода по нему при клике на кнопку
  * @param {string} className - дополнительный CSS-класс
  */
 
@@ -21,6 +23,7 @@ const Card = ({
     variant = "default",
     fullWidth = false,
     isCaseCard = false,
+    routerChildrenName = "",
     className = "",
 }) => {
 
@@ -39,6 +42,14 @@ const Card = ({
             <span className={styles.iconWrapper}>{icon}</span>
         ) : null;
 
+    const navigate = useNavigate();
+
+    const handleNavigate = () => {
+        if (routerChildrenName) { 
+            navigate(ROUTER.CASES.children[routerChildrenName]);
+        }
+    }
+
     return (
         <div className={wrapperClass}>
             {badge && <div className={styles.badgeArea}>{badge}</div>}
@@ -50,6 +61,7 @@ const Card = ({
                             <ButtonComponent
                                 className={styles.button}
                                 isSecondStyleUsed={true}
+                                onClick={handleNavigate}
                             >
                                 Подробнее
                             </ButtonComponent>

@@ -223,6 +223,7 @@ const UserContactsPage = ({
             <Modal active={modalActive} onStay={handleStay}>
                 <ConfirmDialog
                     title={'Выйти и остановить заполнение?'}
+                    description={'Учтите, что прогресс не сохранится'}
                     onStay={handleStay}
                     onLeave={handleLeave}
                 />
