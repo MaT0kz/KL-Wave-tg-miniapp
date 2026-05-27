@@ -10,8 +10,6 @@ import CompanyContactsPage from "@pages/CompanyContactsPage/CompanyContactsPage"
 
 import { ROUTER } from "./utils/router";
 
-import { AutomationPage } from "@pages/main/AutomationPage/AutomationPage";
-
 import MainPageLayout from "@pages/MainPage/MainPageLayout";
 
 import RequestPage from "@pages/RequestPage/RequestPage";
@@ -23,10 +21,12 @@ import ContactsPageForm from "@pages/ContactsPageForm/ContactsPageForm";
 
 import ConfirmationPageLayout from "@pages/ConfirmationApplicationPage/ConfirmationPageLayout";
 import ConfirmationApplicationPage from "@pages/ConfirmationApplicationPage/ConfirmationApplicationPage";
+
 import CasesPageLayout from "@pages/CasesPage/CasesPageLayout";
 import CasesPage from "@pages/CasesPage/CasesPage";
 import ZolotoyCasePage from "@pages/cases/ZolotoyCasePage/ZolotoyCasePage";
 import LogisticCasePage from "@pages/cases/LogisticCasePage/LogisticCasePage";
+import BiometricsCasePage from "@pages/cases/BiometricsCasePage/BiometricsCasePage";
 
 export const router = createBrowserRouter([
     {
@@ -64,7 +64,7 @@ export const router = createBrowserRouter([
                     },
                     {
                         path: ROUTER.CASES.children.BIOMETRICS,
-                        element: <AutomationPage />,
+                        element: <BiometricsCasePage />,
                     },
                 ],
             },

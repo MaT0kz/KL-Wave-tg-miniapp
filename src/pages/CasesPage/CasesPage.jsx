@@ -37,7 +37,7 @@ const CasesPage = () => {
                 <Card
                     className={styles.caseCard}
                     icon={<CaseIcon />}
-                    title={'logistic-app'}
+                    title={'Биометрические модули'}
                     fullWidth={true}
                     variant={'outlined'}
                     isCaseCard={true}

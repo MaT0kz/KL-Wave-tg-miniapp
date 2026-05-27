@@ -14,7 +14,8 @@ const CaseInfoPage = ({
     caseDescr,
     pathCardsTexts,
     forWhoCardInfo,
-    buttonVariant = 'demo' /* 'calc' */
+    buttonVariant = 'demo', /* 'calc' */
+    children
 }) => {
 
     return (
@@ -104,7 +105,7 @@ const CaseInfoPage = ({
                         </ButtonComponent>
                     )
             }
-
+            {children}
         </div>
     )
 }
