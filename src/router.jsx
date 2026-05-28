@@ -27,6 +27,11 @@ import CasesPage from "@pages/CasesPage/CasesPage";
 import ZolotoyCasePage from "@pages/cases/ZolotoyCasePage/ZolotoyCasePage";
 import LogisticCasePage from "@pages/cases/LogisticCasePage/LogisticCasePage";
 import BiometricsCasePage from "@pages/cases/BiometricsCasePage/BiometricsCasePage";
+import AboutUsPageLayout from "@pages/AboutUsPage/AboutUsPageLayout";
+import AboutCompanyPage from "@pages/about/AboutCompanyPage/AboutCompanyPage";
+import PrivacyPolicyPage from "@pages/about/PrivacyPolicyPage/PrivacyPolicyPage";
+import FAQPage from "@pages/about/FAQPage/FAQPage";
+import AboutUsPage from "@pages/AboutUsPage/AboutUsPage";
 
 export const router = createBrowserRouter([
     {
@@ -65,6 +70,30 @@ export const router = createBrowserRouter([
                     {
                         path: ROUTER.CASES.children.BIOMETRICS,
                         element: <BiometricsCasePage />,
+                    },
+                ],
+            },
+
+            {
+                path: ROUTER.ABOUT.path,
+                element: <AboutUsPageLayout />,
+
+                children: [
+                    {
+                        index: true,
+                        element: <AboutUsPage />,
+                    },
+                    {
+                        path: ROUTER.ABOUT.children.COMPANY,
+                        element: <AboutCompanyPage />,
+                    },
+                    {
+                        path: ROUTER.ABOUT.children.PRIVACY_POLICY,
+                        element: <PrivacyPolicyPage />,
+                    },
+                    {
+                        path: ROUTER.ABOUT.children.FAQ,
+                        element: <FAQPage />,
                     },
                 ],
             },

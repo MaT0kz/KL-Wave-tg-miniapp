@@ -39,7 +39,7 @@ const MainPage = () => {
                     <ButtonComponent
                         isContentCentered={true}
                         isWidthGriddy={true}
-                        onClick={handleMainButtonClick(ROUTER.CONTACTS.path)}
+                        onClick={handleMainButtonClick(ROUTER.ABOUT.path)}
                     >
                         Подробнее о нас
                     </ButtonComponent>
