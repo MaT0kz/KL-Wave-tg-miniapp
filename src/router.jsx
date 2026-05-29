@@ -79,10 +79,10 @@ export const router = createBrowserRouter([
                 element: <AboutUsPageLayout />,
 
                 children: [
-                    {
+                    /* {
                         index: true,
                         element: <AboutUsPage />,
-                    },
+                    }, */
                     {
                         path: ROUTER.ABOUT.children.COMPANY,
                         element: <AboutCompanyPage />,

@@ -24,8 +24,8 @@ const TeamMemberCard = ({ memberPhotoUrl, memberName, memberRoles, memberExperie
                 </div>
                 <div className={styles.skillsListBlock}>
                     {
-                        skillsList.map(skill => (
-                            <span className={styles.skill}>
+                        skillsList.map((skill, index) => (
+                            <span key={`skill-${index}`} className={styles.skill}>
                                 {skill}
                             </span>
                         ))

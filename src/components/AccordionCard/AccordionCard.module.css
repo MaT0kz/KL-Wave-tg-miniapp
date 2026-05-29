@@ -41,7 +41,7 @@
 
 .headerLeft {
     display: flex;
-    align-items: center;
+    /* align-items: center; */
     gap: 16px;
     flex: 1;
     min-width: 0;
@@ -58,6 +58,7 @@
     font-size: var(--fs-big);
     font-weight: var(--fw-bold);
     color: var(--fc-primary);
+    line-height: 1.4;
 }
 
 .chevron {
@@ -97,7 +98,7 @@
     font-family: var(--font-regular);
     font-size: var(--fs-regular);
     color: var(--fc-secondary);
-    line-height: 1.3;
+    line-height: 1.25;
 }
 
 .body p {

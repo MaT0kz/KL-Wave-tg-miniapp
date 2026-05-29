@@ -4,9 +4,11 @@ import ButtonComponent from "@components/ButtonComponent/ButtonComponent";
 import { ReactComponent as PhoneIcon } from "@assets/images/contacts/phone-icon.svg";
 import { ReactComponent as LetterIcon } from "@assets/images/contacts/letter-icon.svg";
 import { ReactComponent as MapPinIcon } from "@assets/images/contacts/map-pin-icon.svg";
+import ArrowRightSvg from "@assets/SvgComponents/ArrowRightSvg";
+
 import mapImage from "@assets/images/contacts/map.png";
 import LabelInput from "@components/LabelInput/LabelInput";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { ROUTER } from "../../utils/router";
 
 const CompanyContactsPage = () => {
@@ -19,8 +21,18 @@ const CompanyContactsPage = () => {
     return (
         <div className={styles.container}>
             <div className={styles.containerTitle}>
-                <h2>Наши контакты</h2>
-                <p>Вы можете связаться с нами любым удобным для Вас способом!</p>
+                <Link to={`/${ROUTER.ABOUT.path}/${ROUTER.ABOUT.children.COMPANY}`}>
+                    <div className={styles.arrowLink}>
+                        <h2>Информация о компании</h2>
+                        <ArrowRightSvg />
+                    </div>
+                </Link>
+                <Link to={`/${ROUTER.ABOUT.path}/${ROUTER.ABOUT.children.FAQ}`}>
+                    <div className={styles.arrowLink}>
+                        <h2>Вопросы и ответы</h2>
+                        <ArrowRightSvg />
+                    </div>
+                </Link>
             </div>
             <div className={styles.containerContacts}>
                 <LabelInput

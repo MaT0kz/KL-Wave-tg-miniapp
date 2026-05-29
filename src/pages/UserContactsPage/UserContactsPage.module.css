@@ -60,5 +60,6 @@
 }
 
 .confirmWarning a {
+    cursor: pointer;
     color: var(--br-primary);
 }

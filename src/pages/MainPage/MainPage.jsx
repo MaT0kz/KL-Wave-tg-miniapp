@@ -10,8 +10,7 @@ const MainPage = () => {
 
     const handleMainButtonClick = (url) => {
         return () => {
-            console.log(url);
-            navigate(`/${url}`, { replace: true });
+            navigate(`/${url}`); /* , { replace: true } */
         };
     };
     return (
@@ -39,7 +38,7 @@ const MainPage = () => {
                     <ButtonComponent
                         isContentCentered={true}
                         isWidthGriddy={true}
-                        onClick={handleMainButtonClick(ROUTER.ABOUT.path)}
+                        onClick={handleMainButtonClick(`${ROUTER.ABOUT.path}/${ROUTER.ABOUT.children.COMPANY}`)}
                     >
                         Подробнее о нас
                     </ButtonComponent>

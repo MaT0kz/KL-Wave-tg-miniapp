@@ -75,6 +75,10 @@ const UserContactsPage = ({
         navigate(`/${ROUTER.CONFIRMATION.path}`);
     }
 
+    const onClickAccept = () => {
+        navigate(`/${ROUTER.ABOUT.path}/${ROUTER.ABOUT.children.PRIVACY_POLICY}`);
+    }
+
     const handleformSubmission = async (data) => {
         setIsSubmitting(true);
         const { includeBrief, ...rest } = data;
@@ -92,7 +96,7 @@ const UserContactsPage = ({
                 body: JSON.stringify(preparedData)
             });
 
-            if (true) { /* заменить на response.ok*/
+            if (response.ok) {
                 onClickNext();
                 reset();
             } else throw new Error(`${response.status}`)
@@ -104,10 +108,6 @@ const UserContactsPage = ({
         }
 
 
-    };
-
-    const handleBack = () => {
-        navigate(-1);
     };
 
     const handleToggleChange = (e, field) => {
@@ -182,21 +182,6 @@ const UserContactsPage = ({
                         placeholder="Опишите задачу, которую нужно решить"
                         register={register("additionally", { required: false })}
                     />
-                    {/* <div className={styles.containerBrief}>
-                        <span className={styles.labelBrief}>
-                            Добавить итоги брифа?
-                        </span>
-                        <Controller
-                            name="includeBrief"
-                            control={control}
-                            render={({ field }) => (
-                                <ToggleSwitch
-                                    checked={field.value}
-                                    onChange={(e) => handleToggleChange(e, field)}
-                                />
-                            )}
-                        />
-                    </div> */}
                 </form>
                 {isNotOnRequestPage ? (
                     <div className={styles.containerButton}>
@@ -212,7 +197,7 @@ const UserContactsPage = ({
                         </ButtonComponent>
                         <div className={styles.confirmWarning}>
                             <InfoSvg></InfoSvg>
-                            <p>Отправляя заявку, я подтверждаю свое <a href="#" download>согласие</a> на обработку персональных данных</p>
+                            <p>Отправляя заявку, я подтверждаю свое <a onClick={onClickAccept}>согласие</a> на обработку персональных данных</p>
                         </div>
                     </div>
                 ) : (

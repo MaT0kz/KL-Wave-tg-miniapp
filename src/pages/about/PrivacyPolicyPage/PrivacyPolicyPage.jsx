@@ -1,15 +1,17 @@
 import styles from './PrivacyPolicyPage.module.css'
 import { ReactComponent as File } from '@assets/images/aboutUs/File.svg';
 import { ReactComponent as Back_Arrow } from '@assets/images/cases/Back_Arrow.svg'
+import { useNavigate } from 'react-router'
 import { Link } from 'react-router'
 
 const PrivacyPolicyPage = () => {
+    const navigate = useNavigate();
 
     return (
         <div className={styles.container}>
             <div className={styles.contentBlock}>
                 <div className={styles.mainTitle}>
-                    <Link to={'..'}>
+                    <Link onClick={() => navigate(-1)}>
                         <Back_Arrow />
                     </Link>
                     <h2>Политика обработки персональных данных</h2>

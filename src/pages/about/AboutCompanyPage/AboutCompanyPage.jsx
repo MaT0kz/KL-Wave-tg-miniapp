@@ -7,6 +7,7 @@ import AlekseyPhoto from '@assets/images/aboutUs/Aleksey.png';
 import ArturPhoto from '@assets/images/aboutUs/Artur.png';
 import TeamMemberCard from '@components/TeamMemberCard/TeamMemberCard'
 import Card from '@components/Card/Card'
+import { useNavigate } from 'react-router'
 import { Link } from 'react-router'
 
 const activityTypes = [
@@ -19,12 +20,13 @@ const activityTypes = [
 ]
 
 const AboutCompanyPage = () => {
+    const navigate = useNavigate();
 
     return (
         <div className={styles.container}>
             <div className={styles.contentBlock}>
                 <div className={styles.mainTitle}>
-                    <Link to={'..'}>
+                    <Link onClick={() => navigate(-1)}>
                         <Back_Arrow />
                     </Link>
                     <h2>О компании</h2>
@@ -34,8 +36,8 @@ const AboutCompanyPage = () => {
             <div className={styles.contentBlock}>
                 <h3>Основные виды деятельности</h3>
                 <ul className={styles.activityTypesList}>
-                    {activityTypes.map(type => (
-                        <li className={styles.activityType}>
+                    {activityTypes.map((type, index) => (
+                        <li key={index} className={styles.activityType}>
                             <span>{type.name}</span>
                             <a href={type.url}>{type.text}</a>
                         </li>
