@@ -10,10 +10,6 @@ import CompanyContactsPage from "@pages/CompanyContactsPage/CompanyContactsPage"
 
 import { ROUTER } from "./utils/router";
 
-import { ChatbotsPage } from "@pages/main/ChatbotsPage/ChatbotsPage";
-import { MiniAppsPage } from "@pages/main/MiniAppsPage/MiniAppsPage";
-import { AutomationPage } from "@pages/main/AutomationPage/AutomationPage";
-
 import MainPageLayout from "@pages/MainPage/MainPageLayout";
 
 import RequestPage from "@pages/RequestPage/RequestPage";
@@ -25,9 +21,17 @@ import ContactsPageForm from "@pages/ContactsPageForm/ContactsPageForm";
 
 import ConfirmationPageLayout from "@pages/ConfirmationApplicationPage/ConfirmationPageLayout";
 import ConfirmationApplicationPage from "@pages/ConfirmationApplicationPage/ConfirmationApplicationPage";
-import { SolutionsList } from "@components/SolutionsList/SolutionsList";
+
 import CasesPageLayout from "@pages/CasesPage/CasesPageLayout";
 import CasesPage from "@pages/CasesPage/CasesPage";
+import ZolotoyCasePage from "@pages/cases/ZolotoyCasePage/ZolotoyCasePage";
+import LogisticCasePage from "@pages/cases/LogisticCasePage/LogisticCasePage";
+import BiometricsCasePage from "@pages/cases/BiometricsCasePage/BiometricsCasePage";
+import AboutUsPageLayout from "@pages/AboutUsPage/AboutUsPageLayout";
+import AboutCompanyPage from "@pages/about/AboutCompanyPage/AboutCompanyPage";
+import PrivacyPolicyPage from "@pages/about/PrivacyPolicyPage/PrivacyPolicyPage";
+import FAQPage from "@pages/about/FAQPage/FAQPage";
+import AboutUsPage from "@pages/AboutUsPage/AboutUsPage";
 
 export const router = createBrowserRouter([
     {
@@ -57,15 +61,39 @@ export const router = createBrowserRouter([
                     },
                     {
                         path: ROUTER.CASES.children.ANALYSIS,
-                        element: <ChatbotsPage />,
+                        element: <ZolotoyCasePage />,
                     },
                     {
                         path: ROUTER.CASES.children.LOGISTIC,
-                        element: <MiniAppsPage />,
+                        element: <LogisticCasePage />,
                     },
                     {
                         path: ROUTER.CASES.children.BIOMETRICS,
-                        element: <AutomationPage />,
+                        element: <BiometricsCasePage />,
+                    },
+                ],
+            },
+
+            {
+                path: ROUTER.ABOUT.path,
+                element: <AboutUsPageLayout />,
+
+                children: [
+                    /* {
+                        index: true,
+                        element: <AboutUsPage />,
+                    }, */
+                    {
+                        path: ROUTER.ABOUT.children.COMPANY,
+                        element: <AboutCompanyPage />,
+                    },
+                    {
+                        path: ROUTER.ABOUT.children.PRIVACY_POLICY,
+                        element: <PrivacyPolicyPage />,
+                    },
+                    {
+                        path: ROUTER.ABOUT.children.FAQ,
+                        element: <FAQPage />,
                     },
                 ],
             },

@@ -8,14 +8,27 @@
 }
 
 .containerTitle {
+    width: 100%;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 8px;
+    gap: 16px;
+    color: var(--fc-title-primary);
 }
 
-.containerTitle p {
-    text-align: center;
+.containerTitle a:visited {
+    color: var(--fc-title-primary);
+}
+
+.arrowLink svg {
+    width: 24px;
+    height: 24px;
+    stroke: var(--fc-title-primary);
+}
+
+.arrowLink {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 .containerContacts {

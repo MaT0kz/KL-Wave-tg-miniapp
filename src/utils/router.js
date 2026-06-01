@@ -8,6 +8,14 @@ export const ROUTER = {
             AUTOMATION: "automation",
         },
     },
+    ABOUT: {
+        path: "about-us",
+        children: {
+            COMPANY: "company",
+            PRIVACY_POLICY: "privacy-policy",
+            FAQ: "faq",
+        }
+    },
     CASES: {
         path: "cases",
         children: {

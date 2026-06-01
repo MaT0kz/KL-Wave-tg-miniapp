@@ -1,10 +1,13 @@
 import styles from "./ConfirmDialog.module.css";
 import ButtonComponent from "@components/ButtonComponent/ButtonComponent";
 
-const ConfirmDialog = ({title, onStay, onLeave}) => {
+const ConfirmDialog = ({ title, description, onStay, onLeave }) => {
     return (
         <div className={styles.content}>
-            <h1 className={styles.title}>{title}</h1>
+            <div className={styles.contentText}>
+                <h1 className={styles.title}>{title}</h1>
+                <p className={styles.description}>{description}</p>
+            </div>
             <div className={styles.sectionButton}>
                 <ButtonComponent
                     isWidthGriddy={true}

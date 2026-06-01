@@ -12,10 +12,6 @@ const CasesPage = () => {
         navigate(`/${ROUTER.INDEX.path}`, { replace: true });
     };
 
-    const handleCaseClick = (casePath) => {
-        navigate(ROUTER.CASES.children[casePath]);
-    }
-
     return (
         <div className={`${styles.container} ${styles.flex}`}>
             <div className={`${styles.casesList} ${styles.flex}`}>
@@ -27,6 +23,7 @@ const CasesPage = () => {
                     fullWidth={true}
                     variant={'outlined'}
                     isCaseCard={true}
+                    routerChildrenName={'ANALYSIS'}
                 ></Card>
                 <Card
                     className={styles.caseCard}
@@ -35,6 +32,7 @@ const CasesPage = () => {
                     fullWidth={true}
                     variant={'outlined'}
                     isCaseCard={true}
+                    routerChildrenName={'LOGISTIC'}
                 ></Card>
                 <Card
                     className={styles.caseCard}
@@ -43,6 +41,7 @@ const CasesPage = () => {
                     fullWidth={true}
                     variant={'outlined'}
                     isCaseCard={true}
+                    routerChildrenName={'BIOMETRICS'}
                 ></Card>
             </div>
             <ButtonComponent
