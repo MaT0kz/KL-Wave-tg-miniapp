@@ -18,11 +18,10 @@ export const ROUTER = {
     },
     CASES: {
         path: "cases",
-        children: {
-            ANALYSIS: "analysis-zolotoy",
-            LOGISTIC: "logistic-app",
-            BIOMETRICS: "biometrics",
-        },
+        ANALYSIS: "analysis-zolotoy",
+        LOGISTIC: "logistic-app",
+        BIOMETRICS: "biometrics",
+        ZOLOTOY_DEMO: "analysis-zolotoy/demo",
     },
     REQUEST: {
         path: "request",

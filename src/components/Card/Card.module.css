@@ -32,6 +32,28 @@
     color: var(--fc-error);
 }
 
+.warning {
+    border-radius: 8px;
+    color: var(--fc-primary);
+    background-color: #EEEEEE;
+    border-color: var(--fc-secondary);
+}
+
+.warning svg path {
+    stroke: #F1C21B;
+}
+
+.warning .description {
+    color: var(--fc-primary);
+    line-height: 1.25;
+}
+
+.warning .title {
+    font-weight: var(--fw-regular);
+    color: var(--fc-primary);
+    line-height: 1.25;
+}
+
 .badgeArea {
     flex-shrink: 0;
     display: flex;
@@ -88,6 +110,19 @@
     display: flex;
     align-items: center;
     gap: 16px;
+}
+
+.iconWithTitle {
+    max-width: 378px;
+    flex-direction: column;
+}
+
+.iconWithTitle p {
+    font-size: var(--fs-regular);
+}
+
+.iconWithTitle .description {
+    font-size: var(--fs-small);
 }
 
 .buttons {

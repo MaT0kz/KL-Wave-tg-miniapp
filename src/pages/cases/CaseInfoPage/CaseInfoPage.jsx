@@ -5,8 +5,9 @@ import { ReactComponent as Back_Arrow } from '@assets/images/cases/Back_Arrow.sv
 import { ReactComponent as Triangle_Warning } from '@assets/images/cases/Triangle_Warning.svg'
 import { ReactComponent as Circle_Check } from '@assets/images/cases/Circle_Check.svg'
 import { ReactComponent as Trending_Up } from '@assets/images/cases/Trending_Up.svg'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import ButtonComponent from '@components/ButtonComponent/ButtonComponent'
+import { ROUTER } from '@utils/router'
 
 const CaseInfoPage = ({
     caseTitle,
@@ -15,8 +16,15 @@ const CaseInfoPage = ({
     pathCardsTexts,
     forWhoCardInfo,
     buttonVariant = 'demo', /* 'calc' */
+    demoPathName = '',
     children
 }) => {
+
+    const navigate = useNavigate()
+
+    const handleWatchDemo = (demoPathName) => {
+        navigate(`/${ROUTER.CASES.path}/${ROUTER.CASES[demoPathName]}`)
+    }
 
     return (
         <div className={styles.container}>
@@ -90,6 +98,7 @@ const CaseInfoPage = ({
                         isContentCentered={true}
                         isSecondStyleUsed={true}
                         isWidthGriddy={true}
+                        onClick={() => handleWatchDemo(demoPathName)}
                     >
                         Смотреть демо
                     </ButtonComponent>

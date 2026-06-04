@@ -49,6 +49,7 @@
     --h1-size: 0;
     --h2-size: 26px;
     --h3-size: 20px;
+    --h3-size: 16px;
     --fs-big: 20px;
     --fs-regular: 16px;
     --fs-small: 14px;
@@ -109,6 +110,10 @@ h2 {
 
 h3 {
     font-size: var(--h3-size);
+}
+
+h4 {
+    font-size: var(--h4-size);
 }
 
 .container {
