@@ -1,0 +1,68 @@
+.tracker {
+    box-sizing: border-box;
+    position: relative;
+    width: 100%;
+    display: flex;
+    gap: 8px;  
+    margin-top: 2px;
+    padding: 0 28px;
+    padding-bottom: 12px;
+    overflow-x: scroll;
+    z-index: 1000;  
+}
+
+.tracker::-webkit-scrollbar {
+    display: block;
+    height: 6px;
+}
+
+.tracker::-webkit-scrollbar-thumb {
+    max-width: 60px;
+    height: 6px;
+    background-color: #3F43503D;
+    border-radius: 4px;
+}
+
+.trackerStepBlock {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px;
+    background-color: var(--bg-primary);
+    border: 1px solid var(--fc-secondary);
+    border-radius: 8px;
+    font-family: var(--font-regular);
+    font-weight: var(--fw-regular);
+    cursor: pointer;
+}
+
+.trackerStepNumber {
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-primary);
+    outline: 1px solid var(--fc-secondary);
+    border-radius: 100%;
+    font-size: 10px;
+}
+
+.trackerStepName {
+    width: max-content;
+    font-size: 12px;
+}
+
+.active {
+    border: 1px solid var(--br-primary);
+    background-color: var(--bg-button);
+}
+
+.active .trackerStepNumber {
+    color: var(--fc-title-primary);
+    outline: 1 px solid var(--br-primary);
+}
+
+.active .trackerStepName {
+    color: var(--bg-primary);
+}

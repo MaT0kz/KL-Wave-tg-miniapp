@@ -1,10 +1,17 @@
 .content {
     width: 100%;
+    max-width: 430px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    align-items: center;
+    gap: 10px;
     padding: 16px 0;
     overflow: visible;
+}
+
+.blockContainer {
+    width: 100%;
+    max-width: 374px;
 }
 
 .header {
@@ -21,11 +28,12 @@
 .demoBtns {
     display: flex;
     gap: 16px;
+    margin-top: 16px;
 }
 
 .demoImg {
     position: relative;
-    width: 115%;
+    width: 100%;
     align-items: center;
-    left: -7.5%;
+    margin-bottom: 12px;
 }

@@ -22,7 +22,7 @@ import { useState } from 'react'
 
 const demoImagesUrls = [ '', img1, img2, img3, img4, img5, img6, img7, img8, img9 ]
 
-const DemoPageSwitcher = ({ step, lastStep, switchNext, switchBack, startAgain }) => {
+const DemoPageSwitcher = ({ step, lastStep, switchStep, startAgain }) => {
     if (step == 0)
         return (
             <DemoPreviewPage
@@ -30,20 +30,19 @@ const DemoPageSwitcher = ({ step, lastStep, switchNext, switchBack, startAgain }
                 description={'Демо показывает принцип работы системы: как команда контролирует бюджет, акты КС-2, оплаты, подрядчиков и отклонения по строительным блокам'}
                 warningText={'Демо представлено в обезличенном формате. Реальные данные заказчика не раскрываются: финансовые показатели, документы, подрядчики и внутренние сведения скрыты или заменены на примерные значения.'}
                 demoPreviewImg={zolotoyDemoImg}
-                startDemo={switchNext}
+                startDemo={() => switchStep(1)}
             ></DemoPreviewPage>
         )
     else if (step > 0 && step <= lastStep)
         return (
             <DemoPage
                 demoName={'Демо аналитической системы'}
-                switchNext={switchNext}
-                switchBack={switchBack}
+                switchStep={switchStep}
                 demoStep={step}
                 demoLastStep={lastStep}
+                demoSteps={zolotoyDemoData[0].steps}
                 pageImg={demoImagesUrls[step]}
-                chapterCardDescr={zolotoyDemoData[step].description}
-                chapterCardInfo={zolotoyDemoData[step].content}
+                chapterCardInfo={zolotoyDemoData[step]}
             ></DemoPage>
         )
 
@@ -63,12 +62,8 @@ const DemoPageSwitcher = ({ step, lastStep, switchNext, switchBack, startAgain }
 const ZolotoyDemo = () => {
     const [demoStep, setDemoStep] = useState(0)
 
-    const moveNextStep = () => {
-        setDemoStep(demoStep + 1)
-    }
-
-    const movePreviousStep = () => {
-        setDemoStep(demoStep - 1)
+    const switchDemoStep = (targetStep) => {
+        setDemoStep(targetStep)
     }
 
     const handleStartAgainClick = () => {
@@ -79,8 +74,7 @@ const ZolotoyDemo = () => {
         <DemoPageSwitcher
             step={demoStep}
             lastStep={zolotoyDemoData.length - 1}
-            switchNext={moveNextStep}
-            switchBack={movePreviousStep}
+            switchStep={switchDemoStep}    
             startAgain={handleStartAgainClick}
         ></DemoPageSwitcher>
     )
