@@ -3,7 +3,7 @@ import ButtonComponent from '@components/ButtonComponent/ButtonComponent'
 import { useRef } from "react"
 import DemoInfoCard from '@components/DemoInfoCard/DemoInfoCard'
 
-const DemoPage = ({ demoName, demoStep, demoLastStep, pageImg, swichStepFunc }) => {
+const DemoPage = ({ demoName, demoStep, demoLastStep, pageImg, switchNext, switchBack, chapterCardDescr, chapterCardInfo}) => {
 
     return (
         <div className={styles.content}>
@@ -17,17 +17,15 @@ const DemoPage = ({ demoName, demoStep, demoLastStep, pageImg, swichStepFunc }) 
             <DemoInfoCard
                 title={'Что содержит раздел?'}
                 tip={'Нажмите, чтобы увидеть полную информацию об разделе'}
-                chapterInfo={[
-                    {
-                        title: 'Основные разделы', text: 'Навигация по системе и список блоков с количеством подрядчиков и актов'
-                    }
-                ]}
+                description={chapterCardDescr}
+                chapterInfo={chapterCardInfo}
             >
             </DemoInfoCard>
             <div className={styles.demoBtns}>
                 <ButtonComponent
                     isWidthGriddy={true}
                     isContentCentered={true}
+                    onClick={switchBack}
                 >
                     Назад
                 </ButtonComponent>
@@ -35,9 +33,11 @@ const DemoPage = ({ demoName, demoStep, demoLastStep, pageImg, swichStepFunc }) 
                     isWidthGriddy={true}
                     isContentCentered={true}
                     isSecondStyleUsed={true}
-                    onClick={swichStepFunc}
+                    onClick={switchNext}
                 >
-                    Далее
+                    {
+                        demoStep == demoLastStep ? 'Завершить' : 'Далее'
+                    }
                 </ButtonComponent>
             </div>
         </div>

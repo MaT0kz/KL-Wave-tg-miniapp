@@ -1,4 +1,11 @@
+.cardBlock {
+    position: relative;
+    height: 106px;
+}
+
 .card {
+    position: absolute;
+    bottom: 0;
     width: 100%;
     box-sizing: border-box;
     display: flex;
@@ -9,6 +16,9 @@
     overflow: hidden;
     box-shadow: 0px 0px 15px 0px #00000040;
     z-index: 1000;
+}
+
+.card.open {
 }
 
 
@@ -33,13 +43,14 @@
 }
 
 .tip {
-    font-size: var(--fs-regular);
+    font-size: var(--fs-small);
     font-family: var(--font-regular);
     color: var(--fc-title-primary);
 }
 
 .headerOpen {
     padding-bottom: 0px;
+    gap: 8px;
 }
 
 .headerLeft {
@@ -53,7 +64,7 @@
     font-size: var(--fs-big);
     font-weight: var(--fw-medium);
     color: var(--fc-primary);
-    line-height: 1.4;
+    line-height: 1.25;
 }
 
 .chevron {
@@ -70,7 +81,7 @@
 .bodyWrapper {
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows 0.3s ease;
+    transition: grid-template-rows 0.4s ease;
 }
 
 .bodyWrapper.open {
@@ -83,6 +94,9 @@
 
 
 .body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     padding: 16px;
     font-family: var(--font-regular);
     font-size: var(--fs-regular);
@@ -104,8 +118,9 @@
     flex-direction: column;
     gap: 8px;
     padding: 8px 16px;
-    border: 1px solid var(--fc-title-primary);
+    outline: 1px solid var(--fc-title-primary);
     border-radius: 16px;
+    background-color: var(--bg-primary);
 }
 
 .chapterTitle {
@@ -141,4 +156,5 @@
     font-size: var(--fs-small);
     font-family: var(--font-regular);
     font-weight: var(--fw-regular);
+    line-height: 1.20;
 }
