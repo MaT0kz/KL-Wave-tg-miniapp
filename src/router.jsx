@@ -32,8 +32,8 @@ import AboutCompanyPage from "@pages/about/AboutCompanyPage/AboutCompanyPage";
 import PrivacyPolicyPage from "@pages/about/PrivacyPolicyPage/PrivacyPolicyPage";
 import FAQPage from "@pages/about/FAQPage/FAQPage";
 
-import DemoPageLayout from "@pages/demo/DemoPageLayout";
 import ZolotoyDemo from "@pages/demo/ZolotoyDemo/ZolotoyDemo";
+import LogisticDemo from "@pages/demo/LogisticDemo/LogisticDemo";
 
 export const router = createBrowserRouter([
     {
@@ -71,6 +71,10 @@ export const router = createBrowserRouter([
                     {
                         path: ROUTER.CASES.LOGISTIC,
                         element: <LogisticCasePage />,
+                    },
+                    {
+                        path: ROUTER.CASES.LOGISTIC_DEMO,
+                        element: <LogisticDemo />,
                     },
                     {
                         path: ROUTER.CASES.BIOMETRICS,

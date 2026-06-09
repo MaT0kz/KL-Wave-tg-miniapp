@@ -1,5 +1,3 @@
-import styles from './ZolotoyDemo.module.css'
-
 import DemoPreviewPage from '../DemoPreview/DemoPreviewPage'
 import DemoPage from '../DemoPage/DemoPage'
 import DemoEndPage from '../DemoEndPage/DemoEndPage'
@@ -36,13 +34,15 @@ const DemoPageSwitcher = ({ step, lastStep, switchStep, startAgain }) => {
     else if (step > 0 && step <= lastStep)
         return (
             <DemoPage
-                demoName={'Демо аналитической системы'}
+                demoName={'zolotoy'}
+                demoTitle={'Демо аналитической системы'}
                 switchStep={switchStep}
                 demoStep={step}
                 demoLastStep={lastStep}
                 demoSteps={zolotoyDemoData[0].steps}
                 pageImg={demoImagesUrls[step]}
                 chapterCardInfo={zolotoyDemoData[step]}
+                swipeDirection='right-left'
             ></DemoPage>
         )
 

@@ -22,6 +22,7 @@ export const ROUTER = {
         LOGISTIC: "logistic-app",
         BIOMETRICS: "biometrics",
         ZOLOTOY_DEMO: "analysis-zolotoy/demo",
+        LOGISTIC_DEMO: "logistic/demo",
     },
     REQUEST: {
         path: "request",
