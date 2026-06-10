@@ -31,7 +31,9 @@ import AboutUsPageLayout from "@pages/AboutUsPage/AboutUsPageLayout";
 import AboutCompanyPage from "@pages/about/AboutCompanyPage/AboutCompanyPage";
 import PrivacyPolicyPage from "@pages/about/PrivacyPolicyPage/PrivacyPolicyPage";
 import FAQPage from "@pages/about/FAQPage/FAQPage";
-import AboutUsPage from "@pages/AboutUsPage/AboutUsPage";
+
+import ZolotoyDemo from "@pages/demo/ZolotoyDemo/ZolotoyDemo";
+import LogisticDemo from "@pages/demo/LogisticDemo/LogisticDemo";
 
 export const router = createBrowserRouter([
     {
@@ -53,22 +55,29 @@ export const router = createBrowserRouter([
             {
                 path: ROUTER.CASES.path,
                 element: <CasesPageLayout />,
-
                 children: [
                     {
                         index: true,
                         element: <CasesPage />,
                     },
                     {
-                        path: ROUTER.CASES.children.ANALYSIS,
+                        path: ROUTER.CASES.ANALYSIS,
                         element: <ZolotoyCasePage />,
                     },
                     {
-                        path: ROUTER.CASES.children.LOGISTIC,
+                        path: ROUTER.CASES.ZOLOTOY_DEMO,
+                        element: <ZolotoyDemo />,
+                    },
+                    {
+                        path: ROUTER.CASES.LOGISTIC,
                         element: <LogisticCasePage />,
                     },
                     {
-                        path: ROUTER.CASES.children.BIOMETRICS,
+                        path: ROUTER.CASES.LOGISTIC_DEMO,
+                        element: <LogisticDemo />,
+                    },
+                    {
+                        path: ROUTER.CASES.BIOMETRICS,
                         element: <BiometricsCasePage />,
                     },
                 ],
@@ -79,10 +88,6 @@ export const router = createBrowserRouter([
                 element: <AboutUsPageLayout />,
 
                 children: [
-                    /* {
-                        index: true,
-                        element: <AboutUsPage />,
-                    }, */
                     {
                         path: ROUTER.ABOUT.children.COMPANY,
                         element: <AboutCompanyPage />,

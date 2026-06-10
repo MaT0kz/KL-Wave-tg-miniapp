@@ -8,6 +8,7 @@
     margin: 0 auto;
     overflow: visible;
     display: flex;
+    justify-content: center;
 }
 
 .content {

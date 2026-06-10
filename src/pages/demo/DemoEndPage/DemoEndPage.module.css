@@ -1,0 +1,24 @@
+.content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 16px 0;
+}
+
+.mainTitle {
+    display: flex;
+    gap: 16px;
+}
+
+.content img {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 52px 0px 84px 0px;
+    padding: 0 17px;
+}
+
+.titleText {
+    font-size: var(--fs-regular);
+    font-weight: var(--fw-bold);
+}

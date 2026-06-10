@@ -35,6 +35,7 @@ const LogisticCasePage = () => {
             caseImage={<Logistic />}
             forWhoCardInfo={forWhoInfo}
             pathCardsTexts={pathCardTexts}
+            demoPathName={'LOGISTIC_DEMO'}
         ></CaseInfoPage>
     )
 }

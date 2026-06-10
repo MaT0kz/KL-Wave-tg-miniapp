@@ -36,6 +36,7 @@ const ZolotoyCasePage = () => {
             caseImage={<Zolotoy />}
             forWhoCardInfo={forWhoInfo}
             pathCardsTexts={pathCardTexts}
+            demoPathName={'ZOLOTOY_DEMO'}
         ></CaseInfoPage>
     )
 }
