@@ -28,7 +28,7 @@ export const navbarItems = [
         id: NAVBAR_TITLES.CALCULATE,
         title: "Расчет",
         icon: calculateIcon,
-        link: ROUTER.REQUEST.path,
+        link: ROUTER.COST.path,
     },
     {
         id: NAVBAR_TITLES.CONTACTS,

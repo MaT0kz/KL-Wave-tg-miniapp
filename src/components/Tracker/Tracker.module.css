@@ -55,7 +55,7 @@
     transition: all 0.2s ease; 
 } 
 
-
+.checkedLine,
 .checked {
     border-color: var(--bg-button);
 }

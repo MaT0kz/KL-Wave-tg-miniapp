@@ -1,0 +1,159 @@
+.wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.card {
+    position: relative;
+    display: flex;
+    gap: 8px;
+    padding: 16px;
+    border: 1px solid var(--br-secondary);
+    border-radius: var(--br-radius-second);
+}
+
+.selected {
+    border: 1px solid var(--br-primary);
+    background-color: var(--bg-secondary);
+}
+
+.card svg {
+    width: 24px;
+    height: 24px;
+}
+
+.cardText {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.title {
+    font-size: var(--fs-big);
+    font-weight: var(--fw-medium);
+    color: var(--fc-primary);
+}
+
+.description {
+    font-size: var(--fs-small);
+    font-weight: var(--fw-regular);
+    color: var(--fc-secondary);
+}
+
+.lockedMessage {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    padding: 4px 8px;
+    font-size: var(--fs-small);
+    font-weight: var(--fw-regular);
+    color: var(--bg-primary);
+    border-radius: var(--br-radius-second);
+    background-color: #8AA4D6;
+}
+
+.banner {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    padding: 4px 8px;
+    font-size: var(--fs-small);
+    font-weight: var(--fw-regular);
+    color: var(--fc-btn-primary);
+    border-radius: 4px;
+    background-color: var(--bg-button);
+}
+
+.tip {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 8px;
+    border-radius: var(--br-radius-second);
+    background-color: var(--bg-secondary);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-regular);
+}
+
+
+/* ====================================================================  */
+
+.radioInput,
+.checkboxInput {
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    width: 100%;
+    max-width: 18px;
+    height: 18px;
+    margin: 0;
+    margin-top: 3px;
+    transition: all 0.3s ease;
+}
+
+.radioInput {
+    display: flex;
+    align-self: flex-start;
+    border: 2px solid var(--fc-secondary);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--bg-button);
+}
+
+.radioInput:checked {
+    border: 2px solid var(--br-primary);
+}
+
+.radioInput:checked::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 100%;
+    background-color: var(--bg-button);
+}
+
+.checkboxInput {
+    border-radius: 4px;  
+    border: 2px solid var(--fc-secondary);
+    background-color: transparent;
+}
+
+.checkboxInput:checked {
+    border-color: var(--bg-button);
+    background-color: var(--bg-button);
+}
+
+.checkboxInput:checked::before,
+.checkboxInput:checked::after {
+    content: '';
+    position: absolute;
+    background-color: white;
+    border-radius: 1px; 
+}
+
+/* check long-part */
+.checkboxInput:checked::before {
+    width: 2px;
+    height: 9px;
+    left: 8px;
+    top: 2px;
+    transform: rotate(40deg);
+}
+
+/* check short-part */
+.checkboxInput:checked::after {
+    width: 6px;
+    height: 2px;
+    left: 2px;
+    top: 7px;
+    transform: rotate(45deg);
+}
+

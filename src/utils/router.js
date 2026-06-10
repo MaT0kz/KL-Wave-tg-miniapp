@@ -24,6 +24,12 @@ export const ROUTER = {
         ZOLOTOY_DEMO: "analysis-zolotoy/demo",
         LOGISTIC_DEMO: "logistic/demo",
     },
+    COST: {
+        path: "cost-calc",
+        children: {
+            TASK_SELECTION: "tasks"
+        }
+    },
     REQUEST: {
         path: "request",
         children: {
