@@ -2,38 +2,76 @@ import styles from './CostTasksPage.module.css'
 import SelectableCard from "@components/SelectableCard/SelectableCard"
 import NumericTracker from "@components/NumericTracker/NumericTracker"
 import CostCalcCard from '@components/CostCalcCard/CostCalcCard'
+import ButtonComponent from '@components/ButtonComponent/ButtonComponent'
+import { useCostContext } from '../CostContext'
+import { useState } from 'react'
+import { useNavigate } from 'react-router'
+import { ROUTER } from '@utils/router'
+import costPagesContent from '@constants/costForm'
 
 const CostTasksPage = () => {
 
+    const navigate = useNavigate();
+    const { dispatch, costState } = useCostContext();
+    const [selectedTaskIndex, setSelectedTaskIndex] = useState(null);
+
+    const handleSelectTask = (index) => {
+        setSelectedTaskIndex(index);
+        dispatch({
+            type: "START_CALCULATION",
+            taskIndex: index
+        });
+    };
+
+    const handleNext = () => {
+        if (selectedTaskIndex !== null) {
+            navigate(`/${ROUTER.COST.path}/${ROUTER.COST.children.TASK_FORM}`);
+        }
+    };
+
+    const handleBack = () => {
+        navigate(`/${ROUTER.COST.path}`);
+    };
+
+    const currentTotalCost = selectedTaskIndex !== null 
+        ? costState.tasksStates[selectedTaskIndex]?.totalCost || 0
+        : 0;
+
     return (
         <div className={styles.content}>
-            <NumericTracker
-                stepsCount={7}
-                currentStep={2}
-            ></NumericTracker>
+            <NumericTracker stepsCount={2} currentStep={1} />
+            
             <h3 className={styles.title}>Какая у вас задача?</h3>
-            <div>
-                <SelectableCard
-                    selectType={'multiple'}
-                    title={'Заявки, заказы и записи'}
-                    description={'Клиенты заполняют форму, а вы получаете заявки'}
-                ></SelectableCard>
+            
+            <div className={styles.selectableCards}>
+                {costPagesContent.tasks.map((task, index) => (
+                    <SelectableCard
+                        key={index}
+                        selectType={'single'}
+                        title={task.task.title}
+                        description={task.task.description}
+                        tipText={task.task.tip}
+                        isSelected={selectedTaskIndex === index}
+                        onSelect={() => handleSelectTask(index)} 
+                    />
+                ))}
             </div>
+            
             <CostCalcCard
-                title={'Предварительная стоимость'} 
-                currentCost={'705 000'}
-                baseCost={'Начальная стоимость - 500 000 ₽'}
-                includedOptions={['Базовый сценарий', 'Форма заявки', 'Базовый дизайн']}
-                selectedOptions={['Онлайн-оплата']}
-            >
-            </CostCalcCard>
-            <div>
+                title={'Предварительная стоимость'}
+                currentCost={currentTotalCost}
+                baseCost={selectedTaskIndex !== null
+                    ? `${costPagesContent.tasks[selectedTaskIndex].baseCost.toLocaleString()}`
+                    : 'Выберите вариант из списка, чтобы начать детальный расчет'
+                }
+            />
+            
+            <div className={styles.moveBtns}>
                 <ButtonComponent
                     isWidthGriddy={true}
                     isContentCentered={true}
                     isSecondStyle={true}
-                    onClick={handleClickBack}
-                    /* disabled={formState.step === 0} */
+                    onClick={handleBack}
                 >
                     Назад
                 </ButtonComponent>
@@ -41,8 +79,8 @@ const CostTasksPage = () => {
                     isWidthGriddy={true}
                     isContentCentered={true}
                     isSecondStyleUsed={true}
-                    onClick={handleClickNext}
-                    /* disabled={isAnswerEmpty(answer) && formState.step < MAX_STEPS_COUNT} */
+                    onClick={handleNext}
+                    disabled={selectedTaskIndex === null}
                 >
                     Далее
                 </ButtonComponent>

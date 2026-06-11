@@ -3,6 +3,7 @@ import ButtonComponent from "@components/ButtonComponent/ButtonComponent";
 import costPreviewImg from "@assets/images/main/request-preview.svg?react";
 import { ROUTER } from "@utils/router";
 import { useNavigate } from 'react-router';
+import { useCostContext } from "../CostContext";
 
 const CostPreviewPage = () => {
 

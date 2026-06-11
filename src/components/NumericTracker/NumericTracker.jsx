@@ -12,7 +12,6 @@ const NumericTracker = ({ stepsCount, currentStep }) => {
         if (trackerRef.current && stepsCount != 0) {
 
             const trackerWidth = trackerRef.current.clientWidth;
-            console.log(trackerWidth);
             const stepElSize = 32;
             const lineWidth = (trackerWidth - stepElSize * stepsCount) / (stepsCount - 1);
             setTrackLineWidth(lineWidth);
@@ -27,12 +26,12 @@ const NumericTracker = ({ stepsCount, currentStep }) => {
                     <div key={index} className={styles.trackerStepEl}>
                         <div
                             style={{ width: `${trackLineWidth}px` }}
-                            className={`${styles.trackLine} ${currentStep >= index ? styles.checkedLine : ""}`}
+                            className={`${styles.trackLine} ${currentStep > index ? styles.checkedLine : ""}`}
                         ></div>
                         <div className={styles.trackStep}>
                             <div
                                 id={`${trackerId}-step-${index}`}
-                                className={`${styles.trackerStep} ${currentStep > index || (index === stepsCount - 1 && currentStep === index) ? styles.checked : ""} ${currentStep === index ? styles.current : ""}`}
+                                className={`${styles.trackerStep} ${currentStep > index ? styles.checked : ""} ${currentStep === index ? styles.current : ""}`}
                             >
                                 {index + 1}
                             </div>

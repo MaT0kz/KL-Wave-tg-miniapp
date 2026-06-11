@@ -1,9 +1,80 @@
+import styles from './CostPage.module.css'
+import NumericTracker from "@components/NumericTracker/NumericTracker"
+import CostCalcCard from "@components/CostCalcCard/CostCalcCard"
+import ButtonComponent from "@components/ButtonComponent/ButtonComponent"
+import SelectableCard from "@components/SelectableCard/SelectableCard"
 
-const CostPage = ({ }) => {
+const CostPage = ({
+    stepsCount,
+    currentStep,
+    question,
+    cardsContent,
+    handleSelectOption,
+    handleClickBack,
+    handleClickNext,
 
+    baseCost,
+    currentCost,
+    includedOptions,
+    selectedOptions,
+}) => {
 
     return (
-        <div></div>
+        <div className={styles.content}>
+            <NumericTracker
+                stepsCount={stepsCount}
+                currentStep={currentStep + 1}
+            ></NumericTracker>
+            <h3 className={styles.title}>{question}</h3>
+            <div className={styles.selectableCards}>
+                {cardsContent?.map((card, index) => {
+                    const isSelected = selectedOptions.includes(card.selectedText);
+
+                    return (
+                        <SelectableCard
+                            key={index}
+                            selectType={card.selectType}
+                            title={card.title}
+                            description={card.description}
+                            isLocked={card.status === 'locked'}
+                            tipText={card.tipText}
+                            bannerText={card.cost}
+                            value={card.selectedText}
+                            isSelected={isSelected}
+                            onSelect={({ value, selectType }) => {
+                                handleSelectOption?.(value, selectType, card.cost);
+                            }}
+                        />
+                    );
+                })}
+            </div>
+            <CostCalcCard
+                currentCost={currentCost}
+                baseCost={baseCost}
+                includedOptions={includedOptions} /* ['Базовый сценарий', 'Форма заявки', 'Базовый дизайн'] */
+                selectedOptions={selectedOptions} /* ['Онлайн-оплата'] */
+            >
+            </CostCalcCard>
+            <div className={styles.moveBtns}>
+                <ButtonComponent
+                    isWidthGriddy={true}
+                    isContentCentered={true}
+                    isSecondStyle={true}
+                    onClick={handleClickBack}
+                >
+                    Назад
+                </ButtonComponent>
+                <ButtonComponent
+                    isWidthGriddy={true}
+                    isContentCentered={true}
+                    isSecondStyleUsed={true}
+                    onClick={handleClickNext}
+                    disabled={selectedOptions.length === 0}
+                >
+                    Далее
+                </ButtonComponent>
+            </div>
+        </div>
     )
 }
 

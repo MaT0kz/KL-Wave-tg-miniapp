@@ -1,0 +1,159 @@
+import { createContext, useReducer, useContext } from "react";
+import costPagesContent from "@constants/costForm";
+
+// Начальное состояние для выбранной задачи
+const getInitialTaskState = (taskIndex) => {
+    const task = costPagesContent.tasks[taskIndex];
+    if (!task) return { selectedOptions: [], totalCost: 0 };
+
+    const selectedOptions = task.steps.map(() => []);
+
+    return {
+        selectedOptions,
+        totalCost: task.baseCost || 0,
+        currentStep: 0,
+        stepsCount: task.steps.length,
+        isCompleted: false,
+    };
+};
+
+const initState = {
+    isCostCalculationStarted: false,
+    selectedTask: null,
+    tasksStates: {
+        0: getInitialTaskState(0),
+        1: getInitialTaskState(1),
+        2: getInitialTaskState(2),
+    },
+};
+
+const costReducer = (state, action) => {
+    switch (action.type) {
+        case "START_CALCULATION":
+            return {
+                ...state,
+                isCostCalculationStarted: true,
+                selectedTask: action.taskIndex,
+            };
+
+        case "SET_SELECTED_TASK":
+            return {
+                ...state,
+                selectedTask: action.taskIndex,
+            };
+
+        case "SELECT_OPTION": {
+            const { taskIndex, stepIndex, optionIndex, selectType, optionCost } = action;
+            const taskState = state.tasksStates[taskIndex];
+            let currentStepOptions = [...taskState.selectedOptions[stepIndex]];
+
+            if (selectType === "single") {
+                currentStepOptions = [optionIndex];
+
+            } else if (selectType === "multiple") {
+
+                if (currentStepOptions.includes(optionIndex)) {
+                    currentStepOptions = currentStepOptions.filter(i => i !== optionIndex);
+                } else {
+                    currentStepOptions.push(optionIndex);
+                }
+            }
+
+            const task = costPagesContent.tasks[taskIndex];
+            let totalCost = task.baseCost || 0;
+
+            const newSelectedOptions = [...taskState.selectedOptions];
+            newSelectedOptions[stepIndex] = currentStepOptions;
+
+            newSelectedOptions.forEach((stepOptions, stepIdx) => {
+                stepOptions.forEach((selectedText) => {
+                    const option = task.steps[stepIdx]?.content.find(
+                        opt => opt.selectedText === selectedText
+                    )
+
+                    if (option && option.cost) {
+                        totalCost += option.cost;
+                    }
+                });
+            });
+
+            return {
+                ...state,
+                tasksStates: {
+                    ...state.tasksStates,
+                    [taskIndex]: {
+                        ...taskState,
+                        selectedOptions: newSelectedOptions,
+                        totalCost: totalCost,
+                    },
+                },
+            };
+        }
+
+        case "SET_STEP": {
+            const { taskIndex, step } = action;
+            const taskState = state.tasksStates[taskIndex];
+
+            return {
+                ...state,
+                tasksStates: {
+                    ...state.tasksStates,
+                    [taskIndex]: {
+                        ...taskState,
+                        currentStep: step,
+                    },
+                },
+            };
+        }
+
+        case "COMPLETE_TASK": {
+            const { taskIndex } = action;
+            const taskState = state.tasksStates[taskIndex];
+
+            return {
+                ...state,
+                tasksStates: {
+                    ...state.tasksStates,
+                    [taskIndex]: {
+                        ...taskState,
+                        isCompleted: true,
+                    },
+                },
+            };
+        }
+
+        case "RESET_CALCULATION":
+            return {
+                ...state,
+                selectedTask: null,
+                tasksStates: {
+                    0: getInitialTaskState(0),
+                    1: getInitialTaskState(1),
+                    2: getInitialTaskState(2),
+                },
+            };
+
+        default:
+            return state;
+    }
+};
+
+const CostContext = createContext();
+
+export const CostProvider = ({ children }) => {
+    const [costState, dispatch] = useReducer(costReducer, initState);
+
+    return (
+        <CostContext.Provider value={{ costState, dispatch }}>
+            {children}
+        </CostContext.Provider>
+    );
+};
+
+export const useCostContext = () => {
+    const context = useContext(CostContext);
+    if (!context) {
+        throw new Error("useCostContext must be used within CostProvider");
+    }
+    return context;
+};

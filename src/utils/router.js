@@ -27,7 +27,8 @@ export const ROUTER = {
     COST: {
         path: "cost-calc",
         children: {
-            TASK_SELECTION: "tasks"
+            TASK_SELECTION: "tasks",
+            TASK_FORM: "form"
         }
     },
     REQUEST: {

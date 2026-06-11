@@ -32,8 +32,6 @@
 .trackLine {
     display: flex;
     flex: 1;
-    min-width: 10px;
-    max-width: 100px;
     height: 1px;
     background-color: var(--fc-title-secondary);
 }

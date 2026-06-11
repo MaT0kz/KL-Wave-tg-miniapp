@@ -1,13 +1,38 @@
+import CostPage from "../CostPage/CostPage"
+import { useCostContext } from '../CostContext'
+import costPagesContent from '@constants/costForm'
+import { useNavigate } from 'react-router'
+import { ROUTER } from '@utils/router'
 
+const CostFormSwitcher = ({
+    step,
+    lastStep,
+    questionTitle,
+    baseCost,
+    totalCost,
+    currentStepContent,
+    selectedOptions,
+    handleSelectOption,
+    handleClickBack,
+    handleClickNext,
+    
+}) => {
 
-const CostFormSwitcher = ({ step, lastStep, switchStep }) => {
-    if (step == 0)
+    if (step >= 0 && step < lastStep)
         return (
-            <div>CostTasksPage</div>
-        )
-    else if (step > 0 && step <= lastStep)
-        return (
-            <div>CostPage</div>
+            <CostPage
+                stepsCount={lastStep}
+                currentStep={step}
+                question={questionTitle}
+                cardsContent={currentStepContent}
+                baseCost={baseCost}
+                currentCost={totalCost}
+                /* includedOptions={} */
+                selectedOptions={selectedOptions}
+                handleClickBack={handleClickBack}
+                handleClickNext={handleClickNext}
+                handleSelectOption={handleSelectOption}
+            ></CostPage>
         )
 
     else
@@ -19,18 +44,69 @@ const CostFormSwitcher = ({ step, lastStep, switchStep }) => {
 
 const CostPageForm = () => {
 
-    const [ costStep, setCostStep] = useState(0)
+    const navigate = useNavigate()
 
-    const switchCostStep = (targetStep) => {
-        setCostStep(targetStep)
-    }
+    const { costState, dispatch } = useCostContext();
+    const taskIndex = costState.selectedTask;
+
+    const taskState = costState.tasksStates[taskIndex];
+    const task = costPagesContent.tasks[taskIndex];
+
+    const baseCost = task.baseCost
+    const totalCost = taskState.totalCost
+    const question = task.steps[taskState.currentStep].question
+    const currentData = task.steps[taskState.currentStep].content;
+    const selectedOptions = taskState.selectedOptions.flat() || [];
+
+    const handleNextStep = () => {
+        const nextStep = taskState.currentStep + 1;
+
+        if (nextStep < task.steps.length) {
+            dispatch({ type: "SET_STEP", taskIndex, step: nextStep });
+
+        } else {
+            dispatch({ type: "COMPLETE_TASK", taskIndex });
+        }
+    };
+
+    const handlePrevStep = () => {
+        const prevStep = taskState.currentStep - 1;
+        console.log(prevStep);
+        if (prevStep >= 0) {
+            dispatch({ type: "SET_STEP", taskIndex, step: prevStep });
+        } else {
+            navigate(`/${ROUTER.COST.path}/${ROUTER.COST.children.TASK_SELECTION}`)
+        }
+    };
+
+    const handleSelectOption = (optionIndex, selectType, optionCost) => {
+        dispatch({
+            type: "SELECT_OPTION",
+            taskIndex,
+            stepIndex: taskState.currentStep,
+            optionIndex,
+            selectType,
+            optionCost,
+        });
+    };
+
+    console.log(taskState);
 
     return (
         <CostFormSwitcher
-            costStep={costStep}
-            switchStep={switchCostStep}
+            step={taskState.currentStep}
+            lastStep={taskState.stepsCount}
+            questionTitle={question}
+            baseCost={baseCost}
+            totalCost={totalCost}
+            currentStepContent={currentData}
+            selectedOptions={selectedOptions}
+
+            handleSelectOption={handleSelectOption}
+            handleClickBack={handlePrevStep}
+            handleClickNext={handleNextStep}
         ></CostFormSwitcher>
-    )
-}
+    );
+};
 
 export default CostPageForm

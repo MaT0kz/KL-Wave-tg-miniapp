@@ -3,7 +3,6 @@ import { useState } from "react";
 import { ReactComponent as Check } from '@assets/svg/check.svg'
 
 const CostCalcCard = ({
-    title,
     currentCost,
     baseCost,
     includedOptions,
@@ -45,7 +44,7 @@ const CostCalcCard = ({
                 >
                     <div className={styles.headerContent}>
                         <div className={styles.headerLeft}>
-                            <p className={styles.title}>{title}</p>
+                            <p className={styles.title}>Предварительная стоимость</p>
                         </div>
                         <span
                             className={[
@@ -62,7 +61,7 @@ const CostCalcCard = ({
                     </div>
                     <div className={styles.costBlock}>
                         <span className={styles.currentCost}>≈ {currentCost} ₽</span>
-                        <span className={styles.baseCost}>{baseCost}</span>
+                        <span className={styles.baseCost}>Начальная стоимость - {baseCost} ₽</span>
                     </div>
                 </button>
 
