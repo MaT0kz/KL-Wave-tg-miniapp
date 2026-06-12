@@ -33,16 +33,14 @@ const CostTasksPage = () => {
         navigate(`/${ROUTER.COST.path}`);
     };
 
-    const currentTotalCost = selectedTaskIndex !== null 
+    const currentTotalCost = selectedTaskIndex !== null
         ? costState.tasksStates[selectedTaskIndex]?.totalCost || 0
         : 0;
 
     return (
         <div className={styles.content}>
             <NumericTracker stepsCount={2} currentStep={1} />
-            
             <h3 className={styles.title}>Какая у вас задача?</h3>
-            
             <div className={styles.selectableCards}>
                 {costPagesContent.tasks.map((task, index) => (
                     <SelectableCard
@@ -52,20 +50,23 @@ const CostTasksPage = () => {
                         description={task.task.description}
                         tipText={task.task.tip}
                         isSelected={selectedTaskIndex === index}
-                        onSelect={() => handleSelectTask(index)} 
+                        onSelect={() => handleSelectTask(index)}
                     />
                 ))}
             </div>
-            
+
             <CostCalcCard
                 title={'Предварительная стоимость'}
                 currentCost={currentTotalCost}
+                baseOptions={selectedTaskIndex !== null
+                    ? costState.tasksStates[selectedTaskIndex].baseOptions
+                    : []}
                 baseCost={selectedTaskIndex !== null
                     ? `${costPagesContent.tasks[selectedTaskIndex].baseCost.toLocaleString()}`
                     : 'Выберите вариант из списка, чтобы начать детальный расчет'
                 }
             />
-            
+
             <div className={styles.moveBtns}>
                 <ButtonComponent
                     isWidthGriddy={true}

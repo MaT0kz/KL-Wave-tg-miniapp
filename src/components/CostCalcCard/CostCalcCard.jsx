@@ -5,7 +5,7 @@ import { ReactComponent as Check } from '@assets/svg/check.svg'
 const CostCalcCard = ({
     currentCost,
     baseCost,
-    includedOptions,
+    baseOptions,
     selectedOptions,
     defaultOpen = false,
     isOpen: controlledOpen,
@@ -73,11 +73,11 @@ const CostCalcCard = ({
                     <div className={styles.bodyInner}>
                         <div className={styles.body}>
                             {
-                                includedOptions ?
+                                baseOptions ?
                                     (
                                         <div className={styles.includedOptions}>
                                             <span>Что включено?</span>
-                                            {includedOptions.map((optionText, index) => (
+                                            {baseOptions.map((optionText, index) => (
                                                 <div key={index} className={styles.includedOption}>
                                                     <Check />
                                                     <p>{optionText}</p>

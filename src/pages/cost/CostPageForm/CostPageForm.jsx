@@ -11,6 +11,7 @@ const CostFormSwitcher = ({
     baseCost,
     totalCost,
     currentStepContent,
+    baseOptions,
     selectedOptions,
     handleSelectOption,
     handleClickBack,
@@ -27,7 +28,7 @@ const CostFormSwitcher = ({
                 cardsContent={currentStepContent}
                 baseCost={baseCost}
                 currentCost={totalCost}
-                /* includedOptions={} */
+                baseOptions={baseOptions}
                 selectedOptions={selectedOptions}
                 handleClickBack={handleClickBack}
                 handleClickNext={handleClickNext}
@@ -56,6 +57,8 @@ const CostPageForm = () => {
     const totalCost = taskState.totalCost
     const question = task.steps[taskState.currentStep].question
     const currentData = task.steps[taskState.currentStep].content;
+
+    const baseOptions = taskState.baseOptions
     const selectedOptions = taskState.selectedOptions.flat() || [];
 
     const handleNextStep = () => {
@@ -90,7 +93,7 @@ const CostPageForm = () => {
         });
     };
 
-    console.log(taskState);
+    /* console.log(taskState); */
 
     return (
         <CostFormSwitcher
@@ -101,6 +104,7 @@ const CostPageForm = () => {
             totalCost={totalCost}
             currentStepContent={currentData}
             selectedOptions={selectedOptions}
+            baseOptions={baseOptions}
 
             handleSelectOption={handleSelectOption}
             handleClickBack={handlePrevStep}

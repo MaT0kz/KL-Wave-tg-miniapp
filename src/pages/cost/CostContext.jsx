@@ -6,9 +6,11 @@ const getInitialTaskState = (taskIndex) => {
     const task = costPagesContent.tasks[taskIndex];
     if (!task) return { selectedOptions: [], totalCost: 0 };
 
+    const baseOptions = task.task.baseOptions
     const selectedOptions = task.steps.map(() => []);
 
     return {
+        baseOptions,
         selectedOptions,
         totalCost: task.baseCost || 0,
         currentStep: 0,
@@ -43,19 +45,19 @@ const costReducer = (state, action) => {
             };
 
         case "SELECT_OPTION": {
-            const { taskIndex, stepIndex, optionIndex, selectType, optionCost } = action;
+            const { taskIndex, stepIndex, optionIndex: option, selectType, optionCost } = action;
             const taskState = state.tasksStates[taskIndex];
             let currentStepOptions = [...taskState.selectedOptions[stepIndex]];
 
             if (selectType === "single") {
-                currentStepOptions = [optionIndex];
+                currentStepOptions = [option];
 
             } else if (selectType === "multiple") {
 
-                if (currentStepOptions.includes(optionIndex)) {
-                    currentStepOptions = currentStepOptions.filter(i => i !== optionIndex);
+                if (currentStepOptions.includes(option)) {
+                    currentStepOptions = currentStepOptions.filter(i => i !== option);
                 } else {
-                    currentStepOptions.push(optionIndex);
+                    currentStepOptions.push(option);
                 }
             }
 

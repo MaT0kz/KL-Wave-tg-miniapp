@@ -5,10 +5,13 @@ import { ReactComponent as InfoIcon } from '@assets/svg/info.svg'
 const SelectableCard = ({
   title,
   description,
+  imageUrl,
+  isBased,
   isLocked,
   selectType = 'none', // 'single', 'multiple'
   tipText,
   bannerText,
+  coefficient,
   className,
   isSelected,
   onSelect,
@@ -18,6 +21,7 @@ const SelectableCard = ({
   const cardClass = [
     styles.card,
     (isLocked || isSelected) ? styles.selected : '',
+    isBased ? styles.centered : '',
     className,
   ]
     .filter(Boolean)
@@ -56,20 +60,37 @@ const SelectableCard = ({
           />
         ) : null}
 
+        {imageUrl ? (
+          <img src={imageUrl} />
+        ) : <></>}
+
         <div className={styles.cardText}>
           <span className={styles.title}>{title}</span>
-          <p className={`${styles.description} ${bannerText && isSelected || isLocked ? styles.margin : ''}`}>{description}</p>
+          <p className={`${styles.description} ${bannerText && isSelected && description != ''
+            || isLocked
+            || isSelected && coefficient ?
+            styles.margin
+            : ''}`}
+          >{description}</p>
         </div>
 
         {isLocked ? (
           <div className={styles.lockedMessage}>
             <p>Уже включено</p>
           </div>
+        ) : isSelected && coefficient ? (
+          <div className={styles.banner}>
+            <p>Коэффициент × {coefficient}</p>
+          </div>
         ) : bannerText && isSelected ? (
           <div className={styles.banner}>
             <p>+ {bannerText} ₽</p>
           </div>
-        ) : null}
+        ) : isBased && isSelected ? (
+          <div className={styles.lockedMessage}>
+            <p>Без доплаты</p>
+          </div>
+        ) : <></>}
       </div>
 
       {tipText && isSelected && (

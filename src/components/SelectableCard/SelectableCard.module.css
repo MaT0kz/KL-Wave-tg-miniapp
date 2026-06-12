@@ -6,6 +6,7 @@
 }
 
 .card {
+    cursor: pointer;
     position: relative;
     display: flex;
     gap: 8px;
@@ -79,6 +80,29 @@
 
 .margin {
     margin-bottom: 20px;
+}
+
+.centered {
+    align-items: center;
+}
+
+.centered .cardText {
+    gap: 0;
+}
+
+.centered input {
+    align-self: center;
+}
+
+.centered .lockedMessage,
+.centered .banner {
+    bottom: 30%;
+    right: 16px;
+}
+
+.card img {
+    max-width: 80px;
+    max-height: 80px;
 }
 
 

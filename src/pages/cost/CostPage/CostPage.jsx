@@ -15,7 +15,7 @@ const CostPage = ({
 
     baseCost,
     currentCost,
-    includedOptions,
+    baseOptions,
     selectedOptions,
 }) => {
 
@@ -35,9 +35,12 @@ const CostPage = ({
                             key={index}
                             selectType={card.selectType}
                             title={card.title}
-                            description={card.description}
+                            imageUrl={card.imageUrl ? card.imageUrl : ''}
+                            description={card.description ? card.description : ''}
+                            isBased={card.isBased ? true : false}
                             isLocked={card.status === 'locked'}
                             tipText={card.tipText}
+                            coefficient={card.coefficient ? card.coefficient : null}
                             bannerText={card.cost}
                             value={card.selectedText}
                             isSelected={isSelected}
@@ -51,8 +54,8 @@ const CostPage = ({
             <CostCalcCard
                 currentCost={currentCost}
                 baseCost={baseCost}
-                includedOptions={includedOptions} /* ['Базовый сценарий', 'Форма заявки', 'Базовый дизайн'] */
-                selectedOptions={selectedOptions} /* ['Онлайн-оплата'] */
+                baseOptions={baseOptions} 
+                selectedOptions={selectedOptions}
             >
             </CostCalcCard>
             <div className={styles.moveBtns}>
