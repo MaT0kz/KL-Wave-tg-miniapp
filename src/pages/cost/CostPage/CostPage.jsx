@@ -74,7 +74,7 @@ const CostPage = ({
                     onClick={handleClickNext}
                     disabled={selectedOptions.length === 0}
                 >
-                    Далее
+                    { currentStep == stepsCount - 1 ? 'К заявке' : 'Далее'}
                 </ButtonComponent>
             </div>
         </div>

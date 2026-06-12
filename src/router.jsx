@@ -39,6 +39,7 @@ import CostPageLayout from "@pages/cost/CostPageLayout";
 import CostPreviewPage from "@pages/cost/CostPreviewPage/CostPreviewPage";
 import CostTasksPage from "@pages/cost/CostTasksPage/CostTasksPage";
 import CostPageForm from "@pages/cost/CostPageForm/CostPageForm";
+import CostContactForm from "@pages/cost/CostContactForm/CostContactForm";
 
 export const router = createBrowserRouter([
     {
@@ -104,6 +105,10 @@ export const router = createBrowserRouter([
                         path: ROUTER.COST.children.TASK_FORM,
                         element: <CostPageForm />,
                     },
+                    {
+                        path: ROUTER.COST.children.CONTACTS_FORM,
+                        element: <CostContactForm />,
+                    }
                 ]
             },
 

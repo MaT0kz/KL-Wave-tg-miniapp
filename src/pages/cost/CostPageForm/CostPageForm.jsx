@@ -3,6 +3,8 @@ import { useCostContext } from '../CostContext'
 import costPagesContent from '@constants/costForm'
 import { useNavigate } from 'react-router'
 import { ROUTER } from '@utils/router'
+import CostContactForm from "../CostContactForm/CostContactForm"
+import CostConfirmPage from "../CostConfirmPage/CostConfirmPage"
 
 const CostFormSwitcher = ({
     step,
@@ -38,7 +40,8 @@ const CostFormSwitcher = ({
 
     else
         return (
-            <div>some EndPage</div>
+            <CostConfirmPage></CostConfirmPage>
+            /* <CostContactForm></CostContactForm> */
         )
 }
 
@@ -69,6 +72,7 @@ const CostPageForm = () => {
 
         } else {
             dispatch({ type: "COMPLETE_TASK", taskIndex });
+            navigate(`/${ROUTER.COST.path}/${ROUTER.COST.children.CONTACTS_FORM}`)
         }
     };
 
