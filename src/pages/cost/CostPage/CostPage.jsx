@@ -23,39 +23,41 @@ const CostPage = ({
                 stepsCount={stepsCount}
                 currentStep={currentStep}
             ></NumericTracker>
-            <h3 className={styles.title}>{question}</h3>
-            <div className={styles.selectableCards}>
-                {cardsContent?.map((card, index) => {
-                    const isSelected = selectedOptions.includes(card.selectedText);
+            <div className={styles.stepBody}>
+                <h3 className={styles.title}>{question}</h3>
+                <div className={styles.selectableCards}>
+                    {cardsContent?.map((card, index) => {
+                        const isSelected = selectedOptions.includes(card.selectedText);
 
-                    return (
-                        <SelectableCard
-                            key={index}
-                            selectType={card.selectType}
-                            title={card.title}
-                            imageUrl={card.imageUrl ? card.imageUrl : ''}
-                            description={card.description ? card.description : ''}
-                            isBased={card.isBased ? true : false}
-                            isLocked={card.status === 'locked'}
-                            tipText={card.tipText}
-                            coefficient={card.coefficient ? card.coefficient : null}
-                            bannerText={card.cost}
-                            value={card.selectedText}
-                            isSelected={isSelected}
-                            onSelect={({ value, selectType }) => {
-                                handleSelectOption?.(value, selectType, card.cost);
-                            }}
-                        />
-                    );
-                })}
+                        return (
+                            <SelectableCard
+                                key={index}
+                                selectType={card.selectType}
+                                title={card.title}
+                                imageUrl={card.imageUrl ? card.imageUrl : ''}
+                                description={card.description ? card.description : ''}
+                                isBased={card.isBased ? true : false}
+                                isLocked={card.status === 'locked'}
+                                tipText={card.tipText}
+                                coefficient={card.coefficient ? card.coefficient : null}
+                                bannerText={card.cost}
+                                value={card.selectedText}
+                                isSelected={isSelected}
+                                onSelect={({ value, selectType }) => {
+                                    handleSelectOption?.(value, selectType, card.cost);
+                                }}
+                            />
+                        );
+                    })}
+                </div>
+                <CostCalcCard
+                    currentCost={currentCost}
+                    baseCost={baseCost}
+                    baseOptions={baseOptions}
+                    selectedOptions={selectedOptions}
+                >
+                </CostCalcCard>
             </div>
-            <CostCalcCard
-                currentCost={currentCost}
-                baseCost={baseCost}
-                baseOptions={baseOptions} 
-                selectedOptions={selectedOptions}
-            >
-            </CostCalcCard>
             {buttons}
         </div>
     )

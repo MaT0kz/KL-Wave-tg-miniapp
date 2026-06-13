@@ -26,6 +26,7 @@ const CostConfirmPage = ({
             coefficient: option?.coefficient ?? null
         };
     });
+    
 
     console.log(selectedOptions, selectedItems);
 

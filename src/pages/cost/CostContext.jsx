@@ -160,7 +160,10 @@ const calculateTotalCost = (task, selectedOptions) => {
                 (opt) => opt.selectedText === selectedText
             );
 
-            if (option?.cost) {
+            if (option.coefficient) {
+                totalCost = Math.round(totalCost * option.coefficient);
+                
+            } else if (option.cost) {
                 totalCost += option.cost;
             }
         });

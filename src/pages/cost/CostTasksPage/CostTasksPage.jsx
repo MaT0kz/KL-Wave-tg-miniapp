@@ -40,33 +40,33 @@ const CostTasksPage = () => {
     return (
         <div className={styles.content}>
             <NumericTracker stepsCount={2} currentStep={1} />
-            <h3 className={styles.title}>Какая у вас задача?</h3>
-            <div className={styles.selectableCards}>
-                {costPagesContent.tasks.map((task, index) => (
-                    <SelectableCard
-                        key={index}
-                        selectType={'single'}
-                        title={task.task.title}
-                        description={task.task.description}
-                        tipText={task.task.tip}
-                        isSelected={selectedTaskIndex === index}
-                        onSelect={() => handleSelectTask(index)}
-                    />
-                ))}
+            <div className={styles.stepBody}>
+                <h3 className={styles.title}>Какая у вас задача?</h3>
+                <div className={styles.selectableCards}>
+                    {costPagesContent.tasks.map((task, index) => (
+                        <SelectableCard
+                            key={index}
+                            selectType={'single'}
+                            title={task.task.title}
+                            description={task.task.description}
+                            tipText={task.task.tip}
+                            isSelected={selectedTaskIndex === index}
+                            onSelect={() => handleSelectTask(index)}
+                        />
+                    ))}
+                </div>
+                <CostCalcCard
+                    title={'Предварительная стоимость'}
+                    currentCost={currentTotalCost}
+                    baseOptions={selectedTaskIndex !== null
+                        ? costState.tasksStates[selectedTaskIndex].baseOptions
+                        : []}
+                    baseCost={selectedTaskIndex !== null
+                        ? `${costPagesContent.tasks[selectedTaskIndex].baseCost.toLocaleString()}`
+                        : 'Выберите вариант из списка, чтобы начать детальный расчет'
+                    }
+                />
             </div>
-
-            <CostCalcCard
-                title={'Предварительная стоимость'}
-                currentCost={currentTotalCost}
-                baseOptions={selectedTaskIndex !== null
-                    ? costState.tasksStates[selectedTaskIndex].baseOptions
-                    : []}
-                baseCost={selectedTaskIndex !== null
-                    ? `${costPagesContent.tasks[selectedTaskIndex].baseCost.toLocaleString()}`
-                    : 'Выберите вариант из списка, чтобы начать детальный расчет'
-                }
-            />
-
             <div className={styles.moveBtns}>
                 <ButtonComponent
                     isWidthGriddy={true}
