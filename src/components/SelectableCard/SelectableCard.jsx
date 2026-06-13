@@ -96,7 +96,7 @@ const SelectableCard = ({
       {tipText && isSelected && (
         <div className={styles.tip}>
           <InfoIcon />
-          <p>Подходящий формат: {tipText}</p>
+          <p>Подходящий формат: <span>{tipText}</span></p>
         </div>
       )}
     </div>

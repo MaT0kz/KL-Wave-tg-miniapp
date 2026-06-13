@@ -45,15 +45,13 @@ const costReducer = (state, action) => {
             };
 
         case "SELECT_OPTION": {
-            const { taskIndex, stepIndex, optionIndex: option, selectType, optionCost } = action;
+            const { taskIndex, stepIndex, optionIndex: option, selectType } = action;
             const taskState = state.tasksStates[taskIndex];
             let currentStepOptions = [...taskState.selectedOptions[stepIndex]];
 
             if (selectType === "single") {
                 currentStepOptions = [option];
-
             } else if (selectType === "multiple") {
-
                 if (currentStepOptions.includes(option)) {
                     currentStepOptions = currentStepOptions.filter(i => i !== option);
                 } else {
@@ -62,22 +60,10 @@ const costReducer = (state, action) => {
             }
 
             const task = costPagesContent.tasks[taskIndex];
-            let totalCost = task.baseCost || 0;
-
             const newSelectedOptions = [...taskState.selectedOptions];
             newSelectedOptions[stepIndex] = currentStepOptions;
 
-            newSelectedOptions.forEach((stepOptions, stepIdx) => {
-                stepOptions.forEach((selectedText) => {
-                    const option = task.steps[stepIdx]?.content.find(
-                        opt => opt.selectedText === selectedText
-                    )
-
-                    if (option && option.cost) {
-                        totalCost += option.cost;
-                    }
-                });
-            });
+            const totalCost = calculateTotalCost(task, newSelectedOptions);
 
             return {
                 ...state,
@@ -86,7 +72,32 @@ const costReducer = (state, action) => {
                     [taskIndex]: {
                         ...taskState,
                         selectedOptions: newSelectedOptions,
-                        totalCost: totalCost,
+                        totalCost,
+                    },
+                },
+            };
+        }
+
+        case "REMOVE_OPTION": {
+            const { taskIndex, stepIndex, optionText } = action;
+            const taskState = state.tasksStates[taskIndex];
+            const task = costPagesContent.tasks[taskIndex];
+
+            const newSelectedOptions = taskState.selectedOptions.map((stepOptions, idx) => {
+                if (idx !== stepIndex) return stepOptions;
+                return stepOptions.filter((text) => text !== optionText);
+            });
+
+            const totalCost = calculateTotalCost(task, newSelectedOptions);
+
+            return {
+                ...state,
+                tasksStates: {
+                    ...state.tasksStates,
+                    [taskIndex]: {
+                        ...taskState,
+                        selectedOptions: newSelectedOptions,
+                        totalCost,
                     },
                 },
             };
@@ -138,6 +149,24 @@ const costReducer = (state, action) => {
         default:
             return state;
     }
+};
+
+const calculateTotalCost = (task, selectedOptions) => {
+    let totalCost = task.baseCost || 0;
+
+    selectedOptions.forEach((stepOptions, stepIdx) => {
+        stepOptions.forEach((selectedText) => {
+            const option = task.steps[stepIdx]?.content.find(
+                (opt) => opt.selectedText === selectedText
+            );
+
+            if (option?.cost) {
+                totalCost += option.cost;
+            }
+        });
+    });
+
+    return totalCost;
 };
 
 const CostContext = createContext();

@@ -1,7 +1,6 @@
 import styles from './CostPage.module.css'
 import NumericTracker from "@components/NumericTracker/NumericTracker"
 import CostCalcCard from "@components/CostCalcCard/CostCalcCard"
-import ButtonComponent from "@components/ButtonComponent/ButtonComponent"
 import SelectableCard from "@components/SelectableCard/SelectableCard"
 
 const CostPage = ({
@@ -10,8 +9,7 @@ const CostPage = ({
     question,
     cardsContent,
     handleSelectOption,
-    handleClickBack,
-    handleClickNext,
+    buttons,
 
     baseCost,
     currentCost,
@@ -23,7 +21,7 @@ const CostPage = ({
         <div className={styles.content}>
             <NumericTracker
                 stepsCount={stepsCount}
-                currentStep={currentStep + 1}
+                currentStep={currentStep}
             ></NumericTracker>
             <h3 className={styles.title}>{question}</h3>
             <div className={styles.selectableCards}>
@@ -58,25 +56,7 @@ const CostPage = ({
                 selectedOptions={selectedOptions}
             >
             </CostCalcCard>
-            <div className={styles.moveBtns}>
-                <ButtonComponent
-                    isWidthGriddy={true}
-                    isContentCentered={true}
-                    isSecondStyle={true}
-                    onClick={handleClickBack}
-                >
-                    Назад
-                </ButtonComponent>
-                <ButtonComponent
-                    isWidthGriddy={true}
-                    isContentCentered={true}
-                    isSecondStyleUsed={true}
-                    onClick={handleClickNext}
-                    disabled={selectedOptions.length === 0}
-                >
-                    { currentStep == stepsCount - 1 ? 'К заявке' : 'Далее'}
-                </ButtonComponent>
-            </div>
+            {buttons}
         </div>
     )
 }

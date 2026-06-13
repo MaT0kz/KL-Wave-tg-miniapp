@@ -1,11 +1,33 @@
 import styles from './CostConfirmPage.module.css'
 import { ReactComponent as TrashIcon } from '@assets/svg/trash.svg'
+import { ReactComponent as LockIcon } from '@assets/svg/lock.svg'
+import NumericTracker from '@components/NumericTracker/NumericTracker'
 
-const CostConfirmPage = ({ stepsCount, totalCost, selectedOptions }) => {
+const CostConfirmPage = ({
+    taskInfo,
+    buttons,
+    stepsCount,
+    baseCost,
+    handleDeleteOption,
+    totalCost,
+    selectedOptions
+}) => {
 
-    const handleDeleteOption = () => {
+    const allOptions = taskInfo.steps.flatMap((step) => step.content);
 
-    }
+    const selectedItems = selectedOptions.map((selectedText) => {
+        const option = allOptions.find(
+            (opt) => opt.selectedText === selectedText
+        );
+
+        return {
+            name: selectedText,
+            cost: option?.cost ?? 0,
+            coefficient: option?.coefficient ?? null
+        };
+    });
+
+    console.log(selectedOptions, selectedItems);
 
     return (
         <div className={styles.content}>
@@ -20,16 +42,26 @@ const CostConfirmPage = ({ stepsCount, totalCost, selectedOptions }) => {
                 </div>
                 <h3 className={styles.title}>Что вошло в расчет?</h3>
                 <div className={styles.allSelectedOptions}>
+                    <>
+                        <div className={styles.selectedOption}>
+                            <p>{taskInfo.task.name}</p>
+                            <div className={styles.optionInfo}>
+                                <span>≈ {taskInfo.baseCost}</span>
+                                <LockIcon />
+                            </div>
+                        </div> 
+                        <div className={styles.separator}></div>
+                    </>
                     {
-                        selectedOptions?.map((option, index) => (
-                            <div>
+                        selectedItems?.map((option, index) => (
+                            <>
                                 <div className={styles.selectedOption}>
                                     <p>{option.name}</p>
                                     <div className={styles.optionInfo}>
                                         <span>{option.coefficient ? `Коэффициент × ${option.coefficient}` : `+ ${option.cost} ₽`}</span>
                                         <button
                                             className={styles.optionDelete}
-                                            onClick={handleDeleteOption}
+                                            onClick={() => handleDeleteOption(option.name)}
                                         ><TrashIcon /></button>
                                     </div>
                                 </div>
@@ -38,30 +70,13 @@ const CostConfirmPage = ({ stepsCount, totalCost, selectedOptions }) => {
                                         ? <div className={styles.separator}></div>
                                         : <></>
                                 }
-                            </div>
+                            </>
 
                         ))
                     }
                 </div>
             </div>
-            <div className={styles.moveBtns}>
-                <ButtonComponent
-                    isWidthGriddy={true}
-                    isContentCentered={true}
-                    isSecondStyle={true}
-                    onClick={handleClickBack}
-                >
-                    Назад
-                </ButtonComponent>
-                <ButtonComponent
-                    isWidthGriddy={true}
-                    isContentCentered={true}
-                    isSecondStyleUsed={true}
-                    onClick={handleClickNext}
-                >
-                    К заявке
-                </ButtonComponent>
-            </div>
+            {buttons}
         </div>
     )
 }

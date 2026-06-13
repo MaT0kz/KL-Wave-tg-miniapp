@@ -1,3 +1,5 @@
+import styles from './CostPageForm.module.css'
+import ButtonComponent from '@components/ButtonComponent/ButtonComponent'
 import CostPage from "../CostPage/CostPage"
 import { useCostContext } from '../CostContext'
 import costPagesContent from '@constants/costForm'
@@ -7,6 +9,7 @@ import CostContactForm from "../CostContactForm/CostContactForm"
 import CostConfirmPage from "../CostConfirmPage/CostConfirmPage"
 
 const CostFormSwitcher = ({
+    task,
     step,
     lastStep,
     questionTitle,
@@ -16,9 +19,8 @@ const CostFormSwitcher = ({
     baseOptions,
     selectedOptions,
     handleSelectOption,
-    handleClickBack,
-    handleClickNext,
-    
+    handleDeleteOption,
+    buttons
 }) => {
 
     if (step >= 0 && step < lastStep)
@@ -32,17 +34,28 @@ const CostFormSwitcher = ({
                 currentCost={totalCost}
                 baseOptions={baseOptions}
                 selectedOptions={selectedOptions}
-                handleClickBack={handleClickBack}
-                handleClickNext={handleClickNext}
+                buttons={buttons}
                 handleSelectOption={handleSelectOption}
             ></CostPage>
         )
 
-    else
+    else if (step == lastStep)
         return (
-            <CostConfirmPage></CostConfirmPage>
-            /* <CostContactForm></CostContactForm> */
+            <CostConfirmPage
+                taskInfo={task}
+                buttons={buttons}
+                stepsCount={lastStep}
+                baseCost={baseCost}
+                totalCost={totalCost}
+                selectedOptions={selectedOptions}
+                handleDeleteOption={handleDeleteOption}
+            ></CostConfirmPage>
+
         )
+
+    else {
+        return <CostContactForm></CostContactForm>
+    }
 }
 
 
@@ -58,16 +71,25 @@ const CostPageForm = () => {
 
     const baseCost = task.baseCost
     const totalCost = taskState.totalCost
-    const question = task.steps[taskState.currentStep].question
-    const currentData = task.steps[taskState.currentStep].content;
 
-    const baseOptions = taskState.baseOptions
+    let question = ''
+    let currentData = []
+    let baseOptions = []
+    let currentSelectedOptions = []
+
+    if (task.steps[taskState.currentStep]) {
+        question = task.steps[taskState.currentStep].question;
+        currentData = task.steps[taskState.currentStep].content;
+        baseOptions = taskState.baseOptions;
+        currentSelectedOptions = taskState.selectedOptions[taskState.currentStep];
+    }
+
     const selectedOptions = taskState.selectedOptions.flat() || [];
 
     const handleNextStep = () => {
         const nextStep = taskState.currentStep + 1;
 
-        if (nextStep < task.steps.length) {
+        if (nextStep <= task.steps.length) {
             dispatch({ type: "SET_STEP", taskIndex, step: nextStep });
 
         } else {
@@ -97,22 +119,59 @@ const CostPageForm = () => {
         });
     };
 
+    const handleDeleteOption = (optionName) => {    
+        const stepIndex = taskState.selectedOptions.findIndex(
+            stepOptions => stepOptions.includes(optionName)
+        );
+
+        if (stepIndex === -1) return;
+
+        dispatch({
+            type: "REMOVE_OPTION",
+            taskIndex,
+            stepIndex: stepIndex,
+            optionText: optionName,
+        });
+    };
+
     /* console.log(taskState); */
 
     return (
         <CostFormSwitcher
-            step={taskState.currentStep}
-            lastStep={taskState.stepsCount}
-            questionTitle={question}
+            task={task}
+            step={taskState.currentStep + 2}
+            lastStep={taskState.stepsCount + 2}
             baseCost={baseCost}
             totalCost={totalCost}
+
+            questionTitle={question}
             currentStepContent={currentData}
             selectedOptions={selectedOptions}
             baseOptions={baseOptions}
 
             handleSelectOption={handleSelectOption}
-            handleClickBack={handlePrevStep}
-            handleClickNext={handleNextStep}
+            handleDeleteOption={handleDeleteOption}
+            buttons={
+                <div className={styles.moveBtns}>
+                    <ButtonComponent
+                        isWidthGriddy={true}
+                        isContentCentered={true}
+                        isSecondStyle={true}
+                        onClick={handlePrevStep}
+                    >
+                        Назад
+                    </ButtonComponent>
+                    <ButtonComponent
+                        isWidthGriddy={true}
+                        isContentCentered={true}
+                        isSecondStyleUsed={true}
+                        onClick={handleNextStep}
+                        disabled={currentSelectedOptions.length === 0 && taskState.currentStep != taskState.stepsCount}
+                    >
+                        {taskState.currentStep == taskState.stepsCount ? 'К заявке' : 'Далее'}
+                    </ButtonComponent>
+                </div>
+            }
         ></CostFormSwitcher>
     );
 };

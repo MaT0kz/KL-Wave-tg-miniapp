@@ -78,6 +78,12 @@
     font-weight: var(--fw-regular);
 }
 
+.tip span {
+    font-size: var(--fs-small);
+    font-weight: var(--fw-regular);
+    color: var(--fc-title-primary);
+}
+
 .margin {
     margin-bottom: 20px;
 }
