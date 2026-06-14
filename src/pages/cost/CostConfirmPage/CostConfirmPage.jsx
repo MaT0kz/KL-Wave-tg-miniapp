@@ -23,22 +23,15 @@ const CostConfirmPage = ({
     const taskState = costState.tasksStates[taskIndex];
 
     const [modalActive, setModalActive] = useState(false);
-    const [isConfirmedLeave, setIsConfirmedLeave] = useState(false);
     const [optionToDelete, setOptionToDelete] = useState(null);
-
-    const blocker = usePrompt(
-        !isConfirmedLeave, () => setModalActive(true)
-    );
 
     const handleStay = () => {
         setModalActive(false);
         setOptionToDelete(null);
-        blocker.reset?.();
     };
 
     const handleLeave = () => {
         setModalActive(false);
-        setIsConfirmedLeave(true);
 
         if (optionToDelete) {
             handleDeleteOption(optionToDelete);
@@ -159,7 +152,9 @@ const CostConfirmPage = ({
                                 :
                                 <div className={styles.lockedWithImage}>
                                     <div className={styles.selectedOption}>
-                                        <p>{taskState.quantity} устройств</p>
+                                        <p>{`${taskState.quantity} ${['устройство', 'устройства', 'устройств'][
+                                            taskState.quantity % 10 === 1 && taskState.quantity % 100 !== 11 ? 0 :
+                                                taskState.quantity % 10 >= 2 && taskState.quantity % 10 <= 4 && (taskState.quantity % 100 < 10 || taskState.quantity % 100 > 20) ? 1 : 2]}`}</p>
                                         <div className={styles.optionInfo}>
                                             <span>множитель × {taskState.quantity}</span>
                                         </div>
