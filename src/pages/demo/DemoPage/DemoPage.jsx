@@ -3,6 +3,10 @@ import ButtonComponent from '@components/ButtonComponent/ButtonComponent'
 import DemoInfoCard from '@components/DemoInfoCard/DemoInfoCard'
 import DemoStepsTracker from '../DemoStepsTracker/DemoStepsTracker'
 import DemoSwiper from '../DemoSwiper/DemoSwiper'
+import Modal from "@components/Modal/Modal";
+import ConfirmDialog from "@components/ConfirmDialog/ConfirmDialog";
+import { usePrompt } from '@hooks/usePrompt';
+import { useState } from 'react'
 
 const DemoPage = ({
     demoName,
@@ -14,6 +18,25 @@ const DemoPage = ({
     swipeDirection = 'right-left',
     switchStep,
     chapterCardInfo }) => {
+
+    const [modalActive, setModalActive] = useState(false);
+    const [isConfirmedLeave, setIsConfirmedLeave] = useState(false);
+
+    const blocker = usePrompt(
+        !isConfirmedLeave, () => setModalActive(true)
+    );
+
+    const handleStay = () => {
+        setModalActive(false);
+        blocker.reset?.();
+    };
+
+    const handleLeave = () => {
+        setModalActive(false);
+        setIsConfirmedLeave(true);
+        blocker.proceed();
+    };
+
 
     return (
         <div className={styles.content}>
@@ -74,6 +97,14 @@ const DemoPage = ({
                     </ButtonComponent>
                 </div>
             </div>
+            <Modal active={modalActive} onStay={handleStay}>
+                <ConfirmDialog
+                    title={'Завершить демо?'}
+                    description={'Вы недосмотрели демо до конца'}
+                    onStay={handleStay}
+                    onLeave={handleLeave}
+                />
+            </Modal>
         </div>
     )
 }

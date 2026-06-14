@@ -35,6 +35,12 @@ import FAQPage from "@pages/about/FAQPage/FAQPage";
 import ZolotoyDemo from "@pages/demo/ZolotoyDemo/ZolotoyDemo";
 import LogisticDemo from "@pages/demo/LogisticDemo/LogisticDemo";
 
+import CostPageLayout from "@pages/cost/CostPageLayout";
+import CostPreviewPage from "@pages/cost/CostPreviewPage/CostPreviewPage";
+import CostTasksPage from "@pages/cost/CostTasksPage/CostTasksPage";
+import CostPageForm from "@pages/cost/CostPageForm/CostPageForm";
+import CostContactForm from "@pages/cost/CostContactForm/CostContactForm";
+
 export const router = createBrowserRouter([
     {
         element: <AppLayout />,
@@ -81,6 +87,29 @@ export const router = createBrowserRouter([
                         element: <BiometricsCasePage />,
                     },
                 ],
+            },
+
+            {
+                path: ROUTER.COST.path,
+                element: <CostPageLayout />,
+                children: [
+                    {
+                        index: true,
+                        element: <CostPreviewPage />,
+                    },
+                    {
+                        path: ROUTER.COST.children.TASK_SELECTION,
+                        element: <CostTasksPage />,
+                    },
+                    {
+                        path: ROUTER.COST.children.TASK_FORM,
+                        element: <CostPageForm />,
+                    },
+                    {
+                        path: ROUTER.COST.children.CONTACTS_FORM,
+                        element: <CostContactForm />,
+                    }
+                ]
             },
 
             {

@@ -1,0 +1,117 @@
+.content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px 0;
+}
+
+.totalCost {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 8px 0;
+}
+
+.totalCost span {
+    color: var(--fc-title-primary);
+    font-size: var(--h2-size);
+    font-weight: var(--fw-bold);
+}
+
+.requestInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.title {
+    font-size: var(--fs-big);
+    font-weight: var(--fw-bold);
+    color: var(--fc-secondary);
+}
+
+.moveBtns {
+    display: flex;
+    gap: 16px;
+}
+
+.optionsContainer {
+    overflow-y: scroll;
+    box-sizing: border-box;
+    max-height: 470px;
+    width: 100%;
+    border-radius: var(--br-radius);
+    background-color: transparent;
+}
+
+.allSelectedOptions {
+    box-sizing: border-box;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    border: 1px solid var(--fc-secondary);
+    border-radius: var(--br-radius);
+    background-color: transparent;
+}
+
+.selectedOption {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.selectedOption p {
+    font-size: var(--fs-regular);
+    color: var(--fc-title-secondary);
+    line-height: 1;
+}
+
+.optionInfo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.optionInfo span {
+    width: max-content;
+    padding: 4px 8px;
+    font-size: var(--fs-small);
+    font-weight: var(--fw-regular);
+    color: var(--fc-btn-primary);
+    border-radius: 8px;
+    background-color: var(--bg-button);
+}
+
+.optionDelete {
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+    padding: 0;
+}
+
+.optionDelete svg {
+    width: 24px;
+    height: 24px;
+}
+
+.separator {
+    width: 100%;
+    height: 2px;
+    margin: 16px 0;
+    background-color: var(--bg-secondary);
+}
+
+.lockedWithImage {
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.lockedWithImage img {
+    width: 100%;
+    max-width: 80px;
+    max-height: 80px;
+}

@@ -140,6 +140,7 @@
 }
 
 .buttons a {
+    cursor: pointer;
     align-self: center;
     font-weight: var(--fw-bold);
     color: var(--br-primary);

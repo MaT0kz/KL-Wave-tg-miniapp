@@ -1,0 +1,86 @@
+.tracker {
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+}
+
+.trackerStepEl {
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: visible;
+}
+
+.trackStep {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: visible;
+}
+
+.trackStep .lab {
+    position: absolute;
+    top: 110%;
+    color: var(--fc-primary);
+}
+
+.trackerStepEl:first-child .trackLine {
+    display: none;
+}
+
+.trackLine {
+    display: flex;
+    flex: 1;
+    height: 1px;
+    background-color: var(--fc-title-secondary);
+}
+
+.trackStep {
+    display: flex;
+    align-items: center;    
+}
+
+.trackerStep {
+    box-sizing: border-box;
+    min-width: 32px;
+    border-radius: 100%;
+    font-size: var(--fs-regular);
+    color: var(--fc-title-primary);
+    outline: 1px solid var(--bg-button);
+    background-color: inherit;
+    padding: 4px 11px;
+    line-height: 1.5;
+}
+
+
+.checked {
+    color: var(--bg-primary);
+    background-color: var(--bg-button);
+}
+
+.checkedLine {
+    background-color: var(--bg-button);
+}
+
+.current {
+    outline: 1px solid var(--bg-button);
+}
+
+/* check long-part */
+.checked::before {
+    width: 1px;
+    height: 6px;
+    left: 11px;
+    top: 7px;
+    transform: rotate(45deg);
+}
+
+/* check short-part */
+.checked::after {
+    width: 3px;
+    height: 1px;
+    left: 7px;
+    top: 11px;
+    transform: rotate(45deg);
+}

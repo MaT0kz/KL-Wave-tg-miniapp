@@ -1,7 +1,7 @@
 import styles from "./ConfirmDialog.module.css";
 import ButtonComponent from "@components/ButtonComponent/ButtonComponent";
 
-const ConfirmDialog = ({ title, description, onStay, onLeave }) => {
+const ConfirmDialog = ({ title, description, onStay, onLeave, stayText, leaveText}) => {
     return (
         <div className={styles.content}>
             <div className={styles.contentText}>
@@ -15,7 +15,7 @@ const ConfirmDialog = ({ title, description, onStay, onLeave }) => {
                     type="button"
                     onClick={onStay}
                 >
-                    Остаться
+                    { stayText ? stayText : 'Остаться'}
                 </ButtonComponent>
                 <ButtonComponent
                     isWidthGriddy={true}
@@ -24,7 +24,7 @@ const ConfirmDialog = ({ title, description, onStay, onLeave }) => {
                     type="button"
                     onClick={onLeave}
                 >
-                    Выйти
+                    { leaveText ? leaveText : 'Выйти'}
                 </ButtonComponent>
             </div>
         </div>

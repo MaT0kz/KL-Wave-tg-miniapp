@@ -26,6 +26,10 @@ const CaseInfoPage = ({
         navigate(`/${ROUTER.CASES.path}/${ROUTER.CASES[demoPathName]}`)
     }
 
+    const handleCalcCost = () => {
+        navigate(`/${ROUTER.COST.path}`)
+    }
+
     return (
         <div className={styles.container}>
             <div className={styles.title}>
@@ -102,17 +106,18 @@ const CaseInfoPage = ({
                     >
                         Смотреть демо
                     </ButtonComponent>
-                ) :
+                ) : buttonVariant == 'calc' ?
                     (
                         <ButtonComponent
                             className={styles.fixedBtn}
                             isContentCentered={true}
                             isSecondStyleUsed={true}
                             isWidthGriddy={true}
+                            onClick={() => handleCalcCost()}
                         >
                             Узнать стоимость
                         </ButtonComponent>
-                    )
+                    ) : <></>
             }
             {children}
         </div>

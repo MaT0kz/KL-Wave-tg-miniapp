@@ -1,0 +1,49 @@
+.counterBody {
+    max-width: 100%;
+    min-width: 190px;
+    width: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-radius: var(--br-radius);
+    background-color: #E8F0FD;
+    
+}
+
+.counterBody button {
+    cursor: pointer;
+    box-sizing: border-box;
+    width: 56px;
+    padding: 1px 14px;
+    border: none;
+    border-radius: var(--br-radius);
+    color: var(--fc-secondary);
+    background-color: var(--bg-secondary);
+    font-size: 48px;
+    line-height: 1;
+}
+
+.counterBody button:first-child {
+    padding: 1px 20px;
+    padding-bottom: 7px;
+}
+
+.counterBody button:last-child {
+    padding: 4px 14px;
+}
+
+.counterBody p {
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--fc-primary);
+}
+
+.active {
+    background-color: #C6D8FA;
+}
+
+.active button {
+    color: var(--bg-primary);
+    background-color: var(--fc-btn-disabled);
+}
