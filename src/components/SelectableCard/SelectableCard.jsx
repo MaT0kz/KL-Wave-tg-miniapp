@@ -1,6 +1,8 @@
 import styles from './SelectableCard.module.css'
 import { ReactComponent as LockIcon } from '@assets/svg/lock.svg'
 import { ReactComponent as InfoIcon } from '@assets/svg/info.svg'
+import Counter from '@components/Counter/Counter'
+import { useCostContext } from '@pages/cost/CostContext'
 
 const SelectableCard = ({
   title,
@@ -8,8 +10,10 @@ const SelectableCard = ({
   imageUrl,
   isBased,
   isLocked,
+  isCounter,
   selectType = 'none', // 'single', 'multiple'
   tipText,
+  tipValue,
   bannerText,
   coefficient,
   className,
@@ -17,6 +21,28 @@ const SelectableCard = ({
   onSelect,
   value
 }) => {
+
+
+  const { costState, dispatch } = useCostContext();
+  const taskIndex = costState.selectedTask;
+
+  const taskState = costState.tasksStates[taskIndex];
+
+  const handleIncrease = () => {
+    dispatch({
+      type: "CHANGE_QUANTITY",
+      taskIndex,
+      delta: +1,
+    });
+  };
+
+  const handleDecrease = () => {
+    dispatch({
+      type: "CHANGE_QUANTITY",
+      taskIndex,
+      delta: -1,
+    });
+  };
 
   const cardClass = [
     styles.card,
@@ -66,6 +92,16 @@ const SelectableCard = ({
 
         <div className={styles.cardText}>
           <span className={styles.title}>{title}</span>
+          {
+            isCounter ?
+              (<Counter
+                isActive={isSelected}
+                value={taskState.quantity}
+                onMinusClick={handleDecrease}
+                onPlusClick={handleIncrease}
+              ></Counter>)
+              : <></>
+          }
           <p className={`${styles.description} ${bannerText && isSelected && description != ''
             || isLocked
             || isSelected && coefficient ?
@@ -84,7 +120,7 @@ const SelectableCard = ({
           </div>
         ) : bannerText && isSelected ? (
           <div className={styles.banner}>
-            <p>+ {bannerText} ₽</p>
+            <p>{bannerText}</p>
           </div>
         ) : isBased && isSelected ? (
           <div className={styles.lockedMessage}>
@@ -96,7 +132,7 @@ const SelectableCard = ({
       {tipText && isSelected && (
         <div className={styles.tip}>
           <InfoIcon />
-          <p>Подходящий формат: <span>{tipText}</span></p>
+          <p>{tipText} <span>{tipValue}</span></p>
         </div>
       )}
     </div>

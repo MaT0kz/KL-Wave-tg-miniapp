@@ -20,16 +20,29 @@
 
 .selectableCards {
     box-sizing: border-box;
-    padding: 16px 0;
+    width: 104%;
+    padding: 16px 0 48px 0;
+    padding-right: 10px;
     max-height: 370px;
     overflow-y: scroll;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 16px;
 }
 
 .moveBtns {
     display: flex;
     gap: 16px;
     margin-top: 8px;
-} 
+}
+
+.selectableCards::-webkit-scrollbar {
+    display: block;
+    width: 5px;
+}
+
+.selectableCards::-webkit-scrollbar-thumb {
+    max-width: 5px;
+    background-color: #3F43503D;
+    border-radius: 4px;
+}

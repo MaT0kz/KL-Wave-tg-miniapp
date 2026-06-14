@@ -4,10 +4,12 @@ import CostCalcCard from "@components/CostCalcCard/CostCalcCard"
 import SelectableCard from "@components/SelectableCard/SelectableCard"
 
 const CostPage = ({
+    quantity,
     stepsCount,
     currentStep,
     question,
     cardsContent,
+    handleChangeQuantity,
     handleSelectOption,
     buttons,
 
@@ -38,9 +40,11 @@ const CostPage = ({
                                 description={card.description ? card.description : ''}
                                 isBased={card.isBased ? true : false}
                                 isLocked={card.status === 'locked'}
+                                isCounter={card.mode ? card.mode == 'counter' ? true : false : false}
                                 tipText={card.tipText}
+                                tipValue={card.tipValue}
                                 coefficient={card.coefficient ? card.coefficient : null}
-                                bannerText={card.cost}
+                                bannerText={card.bannerCostText}
                                 value={card.selectedText}
                                 isSelected={isSelected}
                                 onSelect={({ value, selectType }) => {
@@ -52,7 +56,7 @@ const CostPage = ({
                 </div>
                 <CostCalcCard
                     currentCost={currentCost}
-                    baseCost={baseCost}
+                    cardText={quantity > 1 ? `Это стоимость за ${quantity} модуля(-ей)` : `Начальная стоимость - ${baseCost} ₽`} 
                     baseOptions={baseOptions}
                     selectedOptions={selectedOptions}
                 >

@@ -1,6 +1,7 @@
 .cardBlock {
     position: relative;
-    height: 124px;
+    height: 120px;
+    background-color: transparent;
 }
 
 .card {

@@ -13,15 +13,23 @@ import { ROUTER } from "@utils/router";
 import Modal from "@components/Modal/Modal";
 import ConfirmDialog from "@components/ConfirmDialog/ConfirmDialog";
 import { usePrompt } from '@hooks/usePrompt';
+import { useCostContext } from '../CostContext';
 
 
-const CostContactForm = ({ requestData }) => {
+const CostContactForm = ({ }) => {
 
     const navigate = useNavigate();
-
+    const { costState, dispatch } = useCostContext();
     const [modalActive, setModalActive] = useState(false);
     const [isConfirmedLeave, setIsConfirmedLeave] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
+
+    const taskIndex = costState.selectedTask;
+    const taskState = costState.tasksStates[taskIndex];
+
+    const handleResetState = () => {
+        dispatch({ type: "RESET_CALCULATION" });
+    }
 
     const {
         register,
@@ -61,6 +69,7 @@ const CostContactForm = ({ requestData }) => {
         setModalActive(false);
         setIsConfirmedLeave(true);
         blocker.proceed();
+        handleResetState()
     };
 
     const onClickAccept = () => {
@@ -68,14 +77,9 @@ const CostContactForm = ({ requestData }) => {
     }
 
     const handleformSubmission = async (data) => {
-        const { includeBrief, ...rest } = data;
-        const preparedData = {
-            ...rest,
-            ...(requestData)
-        };
-
+        console.log({ task: taskState, client: data });
         navigate(`/${ROUTER.INDEX.path}`);
-        console.log(preparedData);
+        handleResetState()
     };
 
     const onClickBack = (e) => {
@@ -103,7 +107,7 @@ const CostContactForm = ({ requestData }) => {
                     </div>
                 </div>
                 <form
-                    onSubmit={() => { handleSubmit(handleformSubmission)}}
+                    onSubmit={handleSubmit(handleformSubmission)}
                     className={styles.contactsFormUser}
                 >
                     <h3>Заполните данные</h3>

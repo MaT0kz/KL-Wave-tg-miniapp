@@ -66,6 +66,7 @@
 }
 
 .optionInfo span {
+    width: max-content;
     padding: 4px 8px;
     font-size: var(--fs-small);
     font-weight: var(--fw-regular);
@@ -91,4 +92,17 @@
     height: 2px;
     margin: 16px 0;
     background-color: var(--bg-secondary);
+}
+
+.lockedWithImage {
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.lockedWithImage img {
+    width: 100%;
+    max-width: 80px;
+    max-height: 80px;
 }

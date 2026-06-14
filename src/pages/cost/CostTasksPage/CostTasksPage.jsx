@@ -49,22 +49,22 @@ const CostTasksPage = () => {
                             selectType={'single'}
                             title={task.task.title}
                             description={task.task.description}
-                            tipText={task.task.tip}
+                            tipText={task.task.tipText}
+                            tipValue={task.task.tipValue}
                             isSelected={selectedTaskIndex === index}
                             onSelect={() => handleSelectTask(index)}
                         />
                     ))}
                 </div>
                 <CostCalcCard
-                    title={'Предварительная стоимость'}
+                    cardText={selectedTaskIndex !== null
+                        ? costPagesContent.tasks[selectedTaskIndex].task.costText
+                        : 'Выберите вариант из списка, чтобы начать детальный расчет'}
+
                     currentCost={currentTotalCost}
                     baseOptions={selectedTaskIndex !== null
                         ? costState.tasksStates[selectedTaskIndex].baseOptions
                         : []}
-                    baseCost={selectedTaskIndex !== null
-                        ? `${costPagesContent.tasks[selectedTaskIndex].baseCost.toLocaleString()}`
-                        : 'Выберите вариант из списка, чтобы начать детальный расчет'
-                    }
                 />
             </div>
             <div className={styles.moveBtns}>

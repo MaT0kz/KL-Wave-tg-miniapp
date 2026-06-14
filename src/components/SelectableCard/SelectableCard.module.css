@@ -41,6 +41,7 @@
     font-size: var(--fs-small);
     font-weight: var(--fw-regular);
     color: var(--fc-secondary);
+    line-height: 1.2;
 }
 
 .lockedMessage {
@@ -74,12 +75,12 @@
     padding: 8px;
     border-radius: var(--br-radius-second);
     background-color: var(--bg-secondary);
-    font-size: var(--fs-small);
+    font-size: 13.5px;
     font-weight: var(--fw-regular);
 }
 
 .tip span {
-    font-size: var(--fs-small);
+    font-size: 13.5px;
     font-weight: var(--fw-regular);
     color: var(--fc-title-primary);
 }
@@ -109,6 +110,11 @@
 .card img {
     max-width: 80px;
     max-height: 80px;
+}
+
+.tip svg {
+    width: 14px;
+    height: 14px;
 }
 
 

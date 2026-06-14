@@ -10,6 +10,7 @@ import CostConfirmPage from "../CostConfirmPage/CostConfirmPage"
 
 const CostFormSwitcher = ({
     task,
+    quantity,
     step,
     lastStep,
     questionTitle,
@@ -18,14 +19,19 @@ const CostFormSwitcher = ({
     currentStepContent,
     baseOptions,
     selectedOptions,
+
+    handleChangeQuantity,
     handleSelectOption,
     handleDeleteOption,
+
     buttons
 }) => {
 
     if (step >= 0 && step < lastStep)
         return (
             <CostPage
+                quantity={quantity}
+                handleChangeQuantity={handleChangeQuantity}
                 stepsCount={lastStep}
                 currentStep={step}
                 question={questionTitle}
@@ -54,7 +60,9 @@ const CostFormSwitcher = ({
         )
 
     else {
-        return <CostContactForm></CostContactForm>
+        return (
+            <CostContactForm></CostContactForm>
+        )
     }
 }
 
@@ -71,6 +79,7 @@ const CostPageForm = () => {
 
     const baseCost = task.baseCost
     const totalCost = taskState.totalCost
+    const quantity = taskState.quantity
 
     let question = ''
     let currentData = []
@@ -119,7 +128,7 @@ const CostPageForm = () => {
         });
     };
 
-    const handleDeleteOption = (optionName) => {    
+    const handleDeleteOption = (optionName) => {
         const stepIndex = taskState.selectedOptions.findIndex(
             stepOptions => stepOptions.includes(optionName)
         );
@@ -133,13 +142,24 @@ const CostPageForm = () => {
             optionText: optionName,
         });
     };
-    
+
+    const handleChangeQuantity = (selectedText, delta) => {
+        dispatch({
+            type: "CHANGE_QUANTITY",
+            taskIndex,
+            stepIndex: taskState.currentStep,
+            selectedText,
+            delta,
+        });
+    };
+
 
     /* console.log(taskState); */
 
     return (
         <CostFormSwitcher
             task={task}
+            quantity={quantity}
             step={taskState.currentStep + 2}
             lastStep={taskState.stepsCount + 2}
             baseCost={baseCost}
@@ -150,6 +170,7 @@ const CostPageForm = () => {
             selectedOptions={selectedOptions}
             baseOptions={baseOptions}
 
+            handleChangeQuantity={handleChangeQuantity}
             handleSelectOption={handleSelectOption}
             handleDeleteOption={handleDeleteOption}
             buttons={
