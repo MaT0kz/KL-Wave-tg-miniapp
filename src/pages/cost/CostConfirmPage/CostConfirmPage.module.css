@@ -4,7 +4,7 @@
     flex-direction: column;
     justify-content: space-between;
     padding: 16px 0;
-}   
+}
 
 .totalCost {
     display: flex;
@@ -34,7 +34,16 @@
 .moveBtns {
     display: flex;
     gap: 16px;
-} 
+}
+
+.optionsContainer {
+    overflow-y: scroll;
+    box-sizing: border-box;
+    max-height: 470px;
+    width: 100%;
+    border-radius: var(--br-radius);
+    background-color: transparent;
+}
 
 .allSelectedOptions {
     box-sizing: border-box;

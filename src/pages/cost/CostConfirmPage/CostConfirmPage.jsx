@@ -4,6 +4,10 @@ import { ReactComponent as LockIcon } from '@assets/svg/lock.svg'
 import NumericTracker from '@components/NumericTracker/NumericTracker'
 import Counter from '@components/Counter/Counter'
 import { useCostContext } from '@pages/cost/CostContext'
+import Modal from "@components/Modal/Modal";
+import ConfirmDialog from "@components/ConfirmDialog/ConfirmDialog";
+import { usePrompt } from '@hooks/usePrompt';
+import { useState } from 'react'
 
 const CostConfirmPage = ({
     taskInfo,
@@ -17,6 +21,35 @@ const CostConfirmPage = ({
     const { costState, dispatch } = useCostContext();
     const taskIndex = costState.selectedTask;
     const taskState = costState.tasksStates[taskIndex];
+
+    const [modalActive, setModalActive] = useState(false);
+    const [isConfirmedLeave, setIsConfirmedLeave] = useState(false);
+    const [optionToDelete, setOptionToDelete] = useState(null);
+
+    const blocker = usePrompt(
+        !isConfirmedLeave, () => setModalActive(true)
+    );
+
+    const handleStay = () => {
+        setModalActive(false);
+        setOptionToDelete(null);
+        blocker.reset?.();
+    };
+
+    const handleLeave = () => {
+        setModalActive(false);
+        setIsConfirmedLeave(true);
+
+        if (optionToDelete) {
+            handleDeleteOption(optionToDelete);
+            setOptionToDelete(null);
+        }
+    };
+
+    const handleClickDelete = (optionName) => {
+        setOptionToDelete(optionName);
+        setModalActive(true);
+    };
 
     const handleIncrease = () => {
         dispatch({
@@ -68,76 +101,88 @@ const CostConfirmPage = ({
                     <span>≈ {totalCost} ₽</span>
                 </div>
                 <h3 className={styles.title}>Что вошло в расчет?</h3>
-                <div className={styles.allSelectedOptions}>
-                    {
-                        lockedOptions.length != 0 ?
-                            lockedOptions.map((option => (
-                                <>
-                                    <div className={styles.lockedWithImage}>
-                                        <div className={styles.selectedOption}>
-                                            <p>{option.model}</p>
-                                            <div className={styles.optionInfo}>
-                                                <span>{`≈ ${option.cost} ₽`}</span>
-                                                <LockIcon />
+                <div className={styles.optionsContainer}>
+                    <div className={styles.allSelectedOptions}>
+                        {
+                            lockedOptions.length != 0 ?
+                                lockedOptions.map((option => (
+                                    <>
+                                        <div className={styles.lockedWithImage}>
+                                            <div className={styles.selectedOption}>
+                                                <p>{option.model}</p>
+                                                <div className={styles.optionInfo}>
+                                                    <span>{`≈ ${option.cost} ₽`}</span>
+                                                    <LockIcon />
+                                                </div>
                                             </div>
+                                            <img src={option.imageUrl} />
                                         </div>
-                                        <img src={option.imageUrl} />
+                                        <div className={styles.separator}></div>
+                                    </>
+                                )))
+                                :
+                                <>
+                                    <div className={styles.selectedOption}>
+                                        <p>{taskInfo.task.name}</p>
+                                        <div className={styles.optionInfo}>
+                                            <span>≈ {taskInfo.baseCost}</span>
+                                            <LockIcon />
+                                        </div>
                                     </div>
                                     <div className={styles.separator}></div>
                                 </>
-                            )))
-                            :
-                            <>
-                                <div className={styles.selectedOption}>
-                                    <p>{taskInfo.task.name}</p>
-                                    <div className={styles.optionInfo}>
-                                        <span>≈ {taskInfo.baseCost}</span>
-                                        <LockIcon />
-                                    </div>
-                                </div>
-                                <div className={styles.separator}></div>
-                            </>
-                    }
-                    {
-                        taskState.quantity == 1 && lockedOptions.length == 0 ?
-                            (
-                                selectedItems?.map((option, index) => (
-                                    <>
-                                        <div className={styles.selectedOption}>
-                                            <p>{option.name}</p>
-                                            <div className={styles.optionInfo}>
-                                                <span>{option.coefficient ? `Коэффициент × ${option.coefficient}` : `+ ${option.cost} ₽`}</span>
-                                                <button
-                                                    className={styles.optionDelete}
-                                                    onClick={() => handleDeleteOption(option.name)}
-                                                ><TrashIcon /></button>
+                        }
+                        {
+                            taskState.quantity == 1 && lockedOptions.length == 0 ?
+                                (
+                                    selectedItems?.map((option, index) => (
+                                        <>
+                                            <div className={styles.selectedOption}>
+                                                <p>{option.name}</p>
+                                                <div className={styles.optionInfo}>
+                                                    <span>{option.coefficient ? `Коэффициент × ${option.coefficient}` : `+ ${option.cost} ₽`}</span>
+                                                    <button
+                                                        className={styles.optionDelete}
+                                                        onClick={() => handleClickDelete(option.name)}
+                                                    ><TrashIcon /></button>
+                                                </div>
                                             </div>
-                                        </div>
-                                        {
-                                            index != selectedItems.length - 1
-                                                ? <div className={styles.separator}></div>
-                                                : <></>
-                                        }
-                                    </>
+                                            {
+                                                index != selectedItems.length - 1
+                                                    ? <div className={styles.separator}></div>
+                                                    : <></>
+                                            }
+                                        </>
 
-                                ))
-                            )
-                            :
-                            <div className={styles.lockedWithImage}>
-                                <div className={styles.selectedOption}>
-                                    <p>{taskState.quantity} устройств</p>
-                                    <div className={styles.optionInfo}>
-                                        <span>множитель × {taskState.quantity}</span>
+                                    ))
+                                )
+                                :
+                                <div className={styles.lockedWithImage}>
+                                    <div className={styles.selectedOption}>
+                                        <p>{taskState.quantity} устройств</p>
+                                        <div className={styles.optionInfo}>
+                                            <span>множитель × {taskState.quantity}</span>
+                                        </div>
                                     </div>
+                                    <Counter
+                                        value={taskState.quantity}
+                                        onMinusClick={handleDecrease}
+                                        onPlusClick={handleIncrease}
+                                    ></Counter>
                                 </div>
-                                <Counter
-                                    value={taskState.quantity}
-                                    onMinusClick={handleDecrease}
-                                    onPlusClick={handleIncrease}
-                                ></Counter>
-                            </div>
-                    }
+                        }
+                    </div>
                 </div>
+                <Modal active={modalActive} onStay={handleStay}>
+                    <ConfirmDialog
+                        title={'Удалить параметр?'}
+                        description={'Он не будет входить в стоимость'}
+                        onStay={handleStay}
+                        onLeave={handleLeave}
+                        stayText={'Оставить'}
+                        leaveText={'Да'}
+                    />
+                </Modal>
             </div>
             {buttons}
         </div>
