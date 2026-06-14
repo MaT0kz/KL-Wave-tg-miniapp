@@ -52,6 +52,10 @@ const Card = ({
         }
     }
 
+    const handleCalcCost = () => {
+        navigate(`/${ROUTER.COST.path}`)
+    }
+
     return (
         isIconWithTitle ?
             (
@@ -82,7 +86,7 @@ const Card = ({
                                 >
                                     Подробнее
                                 </ButtonComponent>
-                                <a href={ROUTER.REQUEST.path}>
+                                <a onClick={handleCalcCost}>
                                     Узнать стоимость
                                 </a>
                             </div>

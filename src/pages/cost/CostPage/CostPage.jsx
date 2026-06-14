@@ -56,7 +56,13 @@ const CostPage = ({
                 </div>
                 <CostCalcCard
                     currentCost={currentCost}
-                    cardText={quantity > 1 ? `Это стоимость за ${quantity} модуля(-ей)` : `Начальная стоимость - ${baseCost} ₽`} 
+                    cardText={quantity > 1
+                        ? `Это стоимость за ${quantity} ${['модуль', 'модуля', 'модулей'][
+                        quantity % 10 === 1 && quantity % 100 !== 11 ? 0 :
+                            quantity % 10 >= 2 && quantity % 10 <= 4 && (quantity % 100 < 10 || quantity % 100 > 20) ? 1 : 2
+                        ]}`
+                        : `Начальная стоимость - ${baseCost} ₽`
+                    }
                     baseOptions={baseOptions}
                     selectedOptions={selectedOptions}
                 >

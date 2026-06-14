@@ -55,7 +55,6 @@ const CostConfirmPage = ({
         };
     }).filter(item => item !== null);
 
-    console.log(selectedItems);
 
     return (
         <div className={styles.content}>

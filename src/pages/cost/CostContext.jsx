@@ -64,6 +64,7 @@ const costReducer = (state, action) => {
             const newSelectedOptions = [...taskState.selectedOptions];
             newSelectedOptions[stepIndex] = currentStepOptions;
 
+            // Найти шаг с counter
             let stepWithCounter = -1;
             for (let i = 0; i < task.steps.length; i++) {
                 if (task.steps[i]?.content.some(opt => opt.mode === "counter")) {
@@ -79,7 +80,14 @@ const costReducer = (state, action) => {
                 return opt?.mode === "counter";
             });
 
-            const totalCost = calculateTotalCost(task, newSelectedOptions, taskState.quantity, counterSelected || false);
+            const selectedOptionData = task.steps[stepIndex]?.content.find(
+                (opt) => opt.selectedText === option
+            );
+            const isCounterOption = selectedOptionData?.mode === "counter";
+
+            const newQuantity = isCounterOption ? taskState.quantity : 1;
+
+            const totalCost = calculateTotalCost(task, newSelectedOptions, newQuantity, isCounterOption);
 
             return {
                 ...state,
@@ -88,6 +96,7 @@ const costReducer = (state, action) => {
                     [taskIndex]: {
                         ...taskState,
                         selectedOptions: newSelectedOptions,
+                        quantity: newQuantity,
                         totalCost,
                     },
                 },
@@ -104,9 +113,6 @@ const costReducer = (state, action) => {
                 return stepOptions.filter((text) => text !== optionText);
             });
 
-            const isCounterOptionOnThisStep = task.steps[stepIndex]?.content.some(
-                (opt) => opt.selectedText === optionText && opt.mode === "counter"
-            );
 
             const activeCounterOption = newSelectedOptions[stepIndex]?.some((selectedText) => {
                 const option = task.steps[stepIndex]?.content.find(
@@ -175,7 +181,12 @@ const costReducer = (state, action) => {
                 return state;
             }
 
-            const nextQuantity = Math.max(1, taskState.quantity + delta);
+            const counterOption = task.steps[stepWithCounter]?.content.find(
+                (opt) => opt.mode === "counter"
+            );
+
+            const maxQuantity = counterOption?.tipValue || 100;
+            const nextQuantity = Math.max(1, Math.min(maxQuantity, taskState.quantity + delta));
 
             const totalCost = calculateTotalCost(task, taskState.selectedOptions, nextQuantity, true);
 
@@ -244,7 +255,7 @@ const calculateTotalCost = (task, selectedOptions, quantity, hasCounterOption) =
             if (option.coefficient) {
                 multiplier *= Number(option.coefficient);
             } else if (option.cost) {
-     
+
                 if ((task.baseCost === 0 || task.baseCost == null) && hasCounterOption) {
                     totalCost += option.cost * quantity;
                 } else {
