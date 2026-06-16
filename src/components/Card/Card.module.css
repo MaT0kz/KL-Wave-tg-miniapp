@@ -1,0 +1,149 @@
+.card {
+    height: 100%;
+    display: inline-flex;
+    align-items: flex-start;
+    align-self: flex-start;
+    gap: 16px;
+    padding: 16px;
+    background-color: var(--bg-secondary);
+    border: 1.5px solid var(--br-primary);
+    border-radius: 16px;
+    box-sizing: border-box;
+}
+
+.card.fullWidth {
+    display: flex;
+    width: 100%;
+}
+
+/* Variant: outlined — белый фон, синяя рамка */
+.outlined {
+    background-color: #ffffff;
+    border-color: var(--br-primary);
+}
+
+/* Variant: danger — белый фон, красная рамка, красная иконка */
+.danger {
+    background-color: #ffffff;
+    border-color: var(--fc-error);
+}
+
+.danger .iconWrapper {
+    color: var(--fc-error);
+}
+
+.warning {
+    border-radius: 8px;
+    color: var(--fc-primary);
+    background-color: #EEEEEE;
+    border-color: var(--fc-secondary);
+}
+
+.warning svg path {
+    stroke: #F1C21B;
+}
+
+.warning .description {
+    color: var(--fc-primary);
+    line-height: 1.25;
+}
+
+.warning .title {
+    font-weight: var(--fw-regular);
+    color: var(--fc-primary);
+    line-height: 1.25;
+}
+
+.badgeArea {
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-start;
+  /*   padding-top: 2px; */
+}
+
+.stepBadge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--bg-button);
+    color: var(--fc-btn-primary);
+    font-family: var(--font-regular);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-medium);
+    flex-shrink: 0;
+}
+
+.iconWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bg-button);
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.title {
+    font-family: var(--font-regular);
+    font-size: var(--fs-big);
+    font-weight: var(--fw-medium);
+    color: var(--fc-primary);
+    margin: 0;
+}
+
+.description {
+    font-family: var(--font-regular);
+    font-size: var(--fs-small);
+    color: var(--fc-secondary);
+    line-height: 1.5;
+    margin: 0;
+}
+
+.titleArea {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.iconWithTitle {
+    max-width: 378px;
+    flex-direction: column;
+}
+
+.iconWithTitle p {
+    font-size: var(--fs-regular);
+}
+
+.iconWithTitle .description {
+    font-size: var(--fs-small);
+}
+
+.buttons {
+    display: flex;
+    gap: 16px;
+}
+
+.button:last-child {
+    border: none;
+    color: var(--br-primary);
+}
+
+.button p {
+    font-size: var(--fs-regular);
+}
+
+.buttons a {
+    cursor: pointer;
+    align-self: center;
+    font-weight: var(--fw-bold);
+    color: var(--br-primary);
+}
+
+

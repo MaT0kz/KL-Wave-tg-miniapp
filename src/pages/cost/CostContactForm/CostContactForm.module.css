@@ -1,0 +1,84 @@
+.container {
+    padding: 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.title {
+    display: flex;
+    gap: 16px;
+}
+
+.title button {
+    cursor: pointer;
+    border: none;
+    background: transparent;
+}
+
+.formDescription {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.formDescription .description {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.formDescription .description p {
+    font-size: var(--fs-small);
+    font-weight: var(--fw-regular);
+    color: var(--fc-title-primary);
+}
+
+.contactsFormUser {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.containerBrief {
+    display: flex;
+    justify-content: space-between;
+}
+
+.labelBrief {
+    font-size: var(--h3-size);
+}
+
+.containerButton {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.contactsInput {
+    border: 1px solid var(--br-primary);
+    background-color: var(--bg-primary);
+    padding: 14px 16px;
+}
+
+.contactsInput::placeholder {
+    color: var(--fc-secondary);
+}
+
+.confirmWarning {
+    display: flex;
+    align-items: start;
+    gap: 4px;
+    font-size: var(--fs-small);
+}
+
+.confirmWarning svg {
+    display: flex;
+    flex-shrink: 0;
+}
+
+.confirmWarning a {
+    cursor: pointer;
+    color: var(--br-primary);
+}

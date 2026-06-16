@@ -11,22 +11,27 @@
     --fc-title-secondary: #74a0ed;
     --fc-btn-primary: #ffffff;
     --fc-btn-disabled: #8aa4d6;
+    --fc-error: #E53935;
 
-    --bg-primary: #e3eeff;
-    --bg-secondary: #ffffff;
+    --bg-primary: #ffffff;
+    --bg-secondary: #D7E6FD;
     --bg-banner: #d7e6fd;
+    --bg-active-navbar: #E3EEFF;
     --bg-error: #d7b7b7;
     --bg-price-btn: #12ae60;
-    --bg-textarea: #d7e6fd;
+    --bg-textarea: #E3EEFF;
     --bg-button: #0553db;
     --bg-btn-disabled: #dce6fa;
     --bg-line: #c6c6c6;
     --bg-icon-solutions: #2F7AF8;
 
     --br-primary: #0553db;
+    --br-secondary: #6b6e6e;
     --br-price-btn: #043EA8;
+    --br-focus: #5C73F2;
 
     --br-radius: 16px;
+    --br-radius-second: 8px;
 
     --success: #33c316;
     --error: #ff3333;
@@ -46,6 +51,7 @@
     --h1-size: 0;
     --h2-size: 26px;
     --h3-size: 20px;
+    --fs-big: 20px;
     --fs-regular: 16px;
     --fs-small: 14px;
 
@@ -58,7 +64,6 @@
 
 * {
     user-select: none;
-    overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -108,8 +113,12 @@ h3 {
     font-size: var(--h3-size);
 }
 
+h4 {
+    font-size: var(--h4-size);
+}
+
 .container {
-    max-width: 343px;
+    max-width: 374px;
     margin: 0 auto;
 }
 

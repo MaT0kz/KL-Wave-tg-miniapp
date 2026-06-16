@@ -1,0 +1,48 @@
+.content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 0;
+}
+
+.title {
+    margin: 8px 0;
+    font-size: var(--fs-big);
+    font-weight: var(--fw-bold);
+    color: var(--fc-secondary);
+}
+
+.stepBody {
+    display: flex;
+    flex-direction: column;
+}
+
+.selectableCards {
+    box-sizing: border-box;
+    width: 104%;
+    padding: 16px 0 48px 0;
+    padding-right: 10px;
+    max-height: 370px;
+    overflow-y: scroll;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.moveBtns {
+    display: flex;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.selectableCards::-webkit-scrollbar {
+    display: block;
+    width: 5px;
+}
+
+.selectableCards::-webkit-scrollbar-thumb {
+    max-width: 5px;
+    background-color: #3F43503D;
+    border-radius: 4px;
+}

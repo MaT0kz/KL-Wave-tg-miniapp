@@ -1,5 +1,5 @@
 .wrapper {
-    max-width: 343px;
+    max-width: 100%;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -45,7 +45,7 @@
     box-sizing: border-box;
     padding: var(--input-padding);
     border-radius: 8px;
-    background-color: var(--bg-textarea);
+    background-color: var(--bg-primary);
     font-family: var(--font-regular);
     font-size: var(--fs-regular);
     font-weight: var(--fw-regular);
@@ -87,4 +87,10 @@
     stroke: var(--fc-title-primary);
     width: 18px;
     height: 18px;
+}
+
+.errorMessage {
+    color: var(--error);
+    font-size: var(--fs-small);
+    padding-left: 4px;
 }

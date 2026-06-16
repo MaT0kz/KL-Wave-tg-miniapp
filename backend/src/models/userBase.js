@@ -36,8 +36,16 @@ function parseUserBase(input) {
     errors.push("name must be a non-empty string");
   }
 
-  if (typeof obj.companyName !== "string" || !obj.companyName.trim()) {
-    errors.push("companyName must be a non-empty string");
+  const companyName =
+    typeof obj.companyName === "string" ? obj.companyName.trim() : "";
+  const email = typeof obj.email === "string" ? obj.email.trim() : "";
+
+  if (!companyName && !email) {
+    errors.push("companyName or email must be a non-empty string");
+  }
+
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    errors.push("email must be a valid email address");
   }
 
   if (typeof obj.phone !== "string" || !obj.phone.trim()) {
@@ -66,7 +74,7 @@ function parseUserBase(input) {
     ok: true,
     value: {
       name: obj.name.trim(),
-      companyName: obj.companyName.trim(),
+      companyName: companyName || email,
       phone: obj.phone.trim(),
       additionally,
     },

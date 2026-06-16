@@ -1,0 +1,33 @@
+.container {
+    width: 100%;
+    padding: 16px 0px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.mainTitle {
+    display: flex;
+    gap: 16px;
+}
+
+.contentBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.pointsList {
+    color: var(--fc-primary);
+    display: flex;
+    flex-direction: column;
+}
+
+.pointsList p {
+    margin: 0;
+}
+
+.pointsList ul {
+    margin: 0;
+    padding-left: 25px;
+}

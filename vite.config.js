@@ -40,7 +40,8 @@ export default defineConfig({
             "@assets": "/src/assets",
             "@pages": "/src/pages",
             "@constants": "/src/constants",
-            "@utils": "/src/utils"
+            "@utils": "/src/utils",
+            "@hooks": "/src/hooks"
         },
     },
 });

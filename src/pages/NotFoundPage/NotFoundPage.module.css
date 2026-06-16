@@ -2,6 +2,50 @@
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 32px;
-    margin: auto 0;
+    align-items: center;
+    padding-top: 57px;
+    overflow: visible;
+}
+
+.messageContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 374px;
+}
+
+.errorCode {
+    font-size: 96px;
+    background: linear-gradient(270deg, #50C4F1 0%, #174BF9 100%);
+    color: transparent;
+    background-clip: text;
+}
+
+.textMessage {
+    font-weight: var(--fw-medium);
+    font-size: var(--h3-size);
+    text-align: center;
+    color: var(--fc-primary);
+}
+
+.imageError {
+    width: 100vw;
+    max-width: 430px;
+    height: auto;
+    display: block;
+    position: absolute;
+    top: 210px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+@media (max-height: 730px) {
+    .notFoundPage {
+        padding-top: 30px;
+    }
+
+        .messageContainer {
+        margin-bottom: 300px;
+    }
 }

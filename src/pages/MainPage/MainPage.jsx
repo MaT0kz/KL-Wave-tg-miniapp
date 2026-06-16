@@ -1,10 +1,7 @@
 import styles from "./MainPage.module.css";
+import { ReactComponent as MainImage } from "@assets/svg/main-img.svg";
 import { ReactComponent as Logo } from "@assets/svg/logo.svg";
-import SectionTitle from "@components/SectionTitle/SectionTitle";
-import mainImage from "@assets/images/main/mainImage.png";
 import ButtonComponent from "@components/ButtonComponent/ButtonComponent";
-import { BUTTON_ARROW_ORIENTATION } from "../../constants/buttonArrowOrientation";
-import { SolutionsList } from "@components/SolutionsList/SolutionsList";
 import { ROUTER } from "../../utils/router";
 import { useNavigate } from "react-router";
 
@@ -13,8 +10,7 @@ const MainPage = () => {
 
     const handleMainButtonClick = (url) => {
         return () => {
-            console.log(url);
-            navigate(`/${url}`, { replace: true });
+            navigate(`/${url}`); /* , { replace: true } */
         };
     };
     return (
@@ -22,29 +18,31 @@ const MainPage = () => {
             <div className={`${styles.container} ${styles.flex}`}>
                 <div className={`${styles.logoWrapper} ${styles.flex}`}>
                     <Logo className={styles.logo} />
-                    <SectionTitle title="Автоматизация для вас" />
+                    <div className={`${styles.titleBlock} ${styles.flex}`}>
+                        <h2>Автоматизация для вас</h2>
+                        <p className={styles.titleText}>Находим болевые точки, автоматизируем процессы и экономим деньги</p>
+                    </div>
                 </div>
                 <div className={styles.imageContainer}>
-                    <img src={mainImage} alt="Автоматизация" />
+                    <MainImage alt="Автоматизация" />
                 </div>
                 <div className={`${styles.buttonsWrapper} ${styles.flex}`}>
                     <ButtonComponent
-                        arrowOrientation={BUTTON_ARROW_ORIENTATION.RIGHT}
+                        isContentCentered={true}
                         isSecondStyleUsed={true}
                         isWidthGriddy={true}
-                        onClick={handleMainButtonClick(ROUTER.REQUEST_FORM)}
+                        onClick={handleMainButtonClick(ROUTER.CASES.path)}
                     >
-                        Рассчитать стоимость
+                        Смотреть кейсы
                     </ButtonComponent>
                     <ButtonComponent
-                        arrowOrientation={BUTTON_ARROW_ORIENTATION.RIGHT}
+                        isContentCentered={true}
                         isWidthGriddy={true}
-                        onClick={handleMainButtonClick(ROUTER.CONTACTS.path)}
+                        onClick={handleMainButtonClick(`${ROUTER.ABOUT.path}/${ROUTER.ABOUT.children.COMPANY}`)}
                     >
-                        Связаться с нами
+                        Подробнее о нас
                     </ButtonComponent>
                 </div>
-                <SolutionsList />
             </div>
         </div>
     );

@@ -1,8 +1,10 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
-import App from "./App";
-import { BrowserRouter } from "react-router-dom";
+import { RouterProvider } from "react-router-dom";
+import { router } from "./router";
+/* import { FormProvider } from "@components/FormContext/FormContext"; */
+import { CostProvider } from "@pages/cost/CostContext";
 
 // UNCOMMENT IN PROD
 //
@@ -16,9 +18,7 @@ import { BrowserRouter } from "react-router-dom";
 // closingBehavior.disableConfirmation();
 
 createRoot(document.getElementById("root")).render(
-    <StrictMode>
-        <BrowserRouter>
-            <App />
-        </BrowserRouter>
-    </StrictMode>,
+        <CostProvider>
+            <RouterProvider router={router} />
+        </CostProvider>
 );

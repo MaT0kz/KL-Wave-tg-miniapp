@@ -1,9 +1,10 @@
 .container {
     width: 100%;
-    padding: 16px 0;
+    padding: 32px 0;
     display: flex;
     flex-direction: column;
-    gap: 90px;
+    align-items: center;
+    gap: 110px;
 }
 
 .containerSuccess {
@@ -22,5 +23,5 @@
     font-weight: var(--fw-medium);
     font-size: var(--h3-size);
     text-align: center;
-    color: var(--fc-primary)
+    color: var(--fc-title-primary)
 }

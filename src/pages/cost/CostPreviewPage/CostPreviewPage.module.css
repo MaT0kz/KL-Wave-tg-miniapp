@@ -1,0 +1,43 @@
+.costPreview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 95px;
+    margin-top: 32px;
+}
+
+.flex {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.titleBlock {
+    gap: 8px;
+}
+
+.titleText {
+    color: var(--fc-primary);
+    text-align: center;
+}
+
+.previewContent {
+    display: flex;
+    flex-direction: column;
+}
+
+.previewImg {
+    width: 300px;
+    height: 200px;
+    margin-bottom: 32px;
+}
+
+.previewContent p {
+    text-align: center;
+    margin-bottom: 6px;
+    font-size: 20px;
+}
+
+.accentText {
+    color: var(--fc-title-primary);
+}

@@ -1,17 +1,40 @@
 .container {
     width: 100%;
-    padding-top: 10px;
+    padding-top: 32px;
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: 47px;
     align-items: center;
 }
 
-.containerContats {
+.containerTitle {
+    width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    margin-bottom: 14px;
+    gap: 16px;
+    color: var(--fc-title-primary);
+}
+
+.containerTitle a:visited {
+    color: var(--fc-title-primary);
+}
+
+.arrowLink svg {
+    width: 24px;
+    height: 24px;
+    stroke: var(--fc-title-primary);
+}
+
+.arrowLink {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.containerContacts {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
     width: 100%;
     align-items: center;
 }
@@ -22,7 +45,6 @@
     overflow: hidden;
     border-radius: 8px;
     border: 1px solid var(--fc-title-primary);
-    padding: 1px;
     box-sizing: border-box;
 }
 
@@ -32,4 +54,8 @@
     object-fit: cover;
     object-position: center;
     display: block;
+}
+
+.location {
+    gap: 8px;
 }

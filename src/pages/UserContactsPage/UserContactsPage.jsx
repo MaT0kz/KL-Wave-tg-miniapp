@@ -1,22 +1,21 @@
 import { useForm, Controller } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import toast from 'react-hot-toast';
 
 import styles from "./UserContactsPage.module.css";
 import ButtonComponent from "@components/ButtonComponent/ButtonComponent";
-import SectionTitle from "@components/SectionTitle/SectionTitle";
 import LabelInput from "@components/LabelInput/LabelInput";
 import LabelTextArea from "@components/LabelTextArea/LabelTextArea";
-import ToggleSwitch from "@components/ToggleSwitch/ToggleSwitch";
 import PhoneInput from "@components/PhoneInput/PhoneInput";
 import { ROUTER } from "@utils/router";
 import { useFormContext } from "@components/FormContext/FormContext";
 import { BACKEND_URL } from "@constants/requestForm";
-import toast from 'react-hot-toast';
+import Modal from "@components/Modal/Modal";
+import ConfirmDialog from "@components/ConfirmDialog/ConfirmDialog";
+import { usePrompt } from '@hooks/usePrompt';
 
-import { ReactComponent as PhoneIcon } from "@assets/images/contacts/phone-icon.svg";
-import { ReactComponent as UserIcon } from "@assets/images/contacts/user-icon.svg";
-import { ReactComponent as SuitcaseIcon } from "@assets/images/contacts/suitcase-icon.svg";
-import { ReactComponent as EditPencilLineIcon } from "@assets/images/contacts/edit-pencil-line-icon.svg";
+import { ReactComponent as InfoSvg } from "@assets/images/contacts/info.svg";
 
 const UserContactsPage = ({
     isNotOnRequestPage = true,
@@ -26,28 +25,62 @@ const UserContactsPage = ({
     const navigate = useNavigate();
     const { formState } = useFormContext();
 
+    const [modalActive, setModalActive] = useState(false);
+    const [isConfirmedLeave, setIsConfirmedLeave] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
     const {
         register,
         control,
         handleSubmit,
+        watch,
         formState: { errors, isValid },
         reset
     } = useForm({
         defaultValues: {
             name: "",
-            companyName: "",
             phone: "",
+            email: "",
             additionally: "",
             includeBrief: isBriefAvailable,
         },
         mode: "onChange",
     });
 
+    const watchedFields = watch();
+
+    const isFormDirty =
+        watchedFields.name ||
+        watchedFields.phone ||
+        watchedFields.email ||
+        watchedFields.additionally;
+
+    const blocker = usePrompt(
+        isFormDirty && !isConfirmedLeave && !isSubmitting,
+        () => setModalActive(true)
+    );
+
+    const handleStay = () => {
+        setModalActive(false);
+        blocker.reset?.();
+    };
+
+    const handleLeave = () => {
+        setModalActive(false);
+        setIsConfirmedLeave(true);
+        blocker.proceed();
+    };
+
     const onClickNext = () => {
         navigate(`/${ROUTER.CONFIRMATION.path}`);
     }
 
+    const onClickAccept = () => {
+        navigate(`/${ROUTER.ABOUT.path}/${ROUTER.ABOUT.children.PRIVACY_POLICY}`);
+    }
+
     const handleformSubmission = async (data) => {
+        setIsSubmitting(true);
         const { includeBrief, ...rest } = data;
         const preparedData = {
             ...rest,
@@ -89,14 +122,11 @@ const UserContactsPage = ({
 
         } catch (err) {
             console.log(err);
+            setIsSubmitting(false);
             toast.error('Что-то пошло не так, попробуйте отправить позже')
         }
 
 
-    };
-
-    const handleBack = () => {
-        navigate(-1);
     };
 
     const handleToggleChange = (e, field) => {
@@ -111,97 +141,98 @@ const UserContactsPage = ({
     };
 
     return (
-        <div className={styles.container}>
-            <SectionTitle title="Заполните данные" className="title" />
-            <form
-                onSubmit={handleSubmit(handleformSubmission)}
-                className={styles.contactsFormUser}
-            >
-                <LabelInput
-                    icon={<UserIcon />}
-                    title="Имя"
-                    isRequered={true}
-                    placeholder="Введите ваше имя"
-                    register={register("name", {
-                        required: 'Поле "Имя" не заполненно',
-                    })}
-                    error={errors.name}
-                />
-                <LabelInput
-                    icon={<SuitcaseIcon />}
-                    title="Компания"
-                    isRequered={true}
-                    placeholder="Название компании"
-                    register={register("companyName", {
-                        required: 'Поле "Компания" не заполненно',
-                    })}
-                    error={errors.companyName}
-                />
-                <Controller
-                    name="phone"
-                    control={control}
-                    rules={{
-                        required: 'Поле "Телефон" не заполнено'
-                    }}
-                    render={({ field }) => (
-                        <PhoneInput
-                            icon={<PhoneIcon />}
-                            title="Телефон"
-                            isRequered={true}
-                            placeholder="+7 (XXX) XXX-XX-XX"
-                            value={field.value}
-                            onChange={field.onChange}
-                            error={errors.phone}
-                        />
-                    )}
-                />
-                <LabelTextArea
-                    icon={<EditPencilLineIcon />}
-                    title="Дополнительно"
-                    placeholder="Какой тип продукта нужен?"
-                    register={register("additionally", { required: false })}
-                />
-                <div className={styles.containerBrief}>
-                    <span className={styles.labelBrief}>
-                        Добавить итоги брифа?
-                    </span>
+        <>
+            <div className={styles.container}>
+                <div className={styles.containerTitle}>
+                    <h2>Создание заявки</h2>
+                    <p>Заполните заявку и мы свяжемся с Вами для обсуждения деталей</p>
+                </div>
+                <form
+                    onSubmit={handleSubmit(handleformSubmission)}
+                    className={styles.contactsFormUser}
+                >
+                    <h3>Заполните данные</h3>
+                    <LabelInput
+                        className={styles.contactsInput}
+                        placeholder="Фамилия Имя Отчество"
+                        register={register("name", {
+                            required: 'Поле "ФИО" не заполнено',
+                        })}
+                        error={errors.name}
+                    />
                     <Controller
-                        name="includeBrief"
+                        name="phone"
                         control={control}
+                        rules={{
+                            required: 'Поле "Телефон" не заполнено',
+                            validate: (value) => {
+                                const digitsOnly = value.replace(/\D/g, '');
+                                if (digitsOnly.length !== 11) {
+                                    return 'Введите номер телефона полностью';
+                                }
+                                return true;
+                            }
+                        }}
                         render={({ field }) => (
-                            <ToggleSwitch
-                                checked={field.value}
-                                onChange={(e) => handleToggleChange(e, field)}
+                            <PhoneInput
+                                className={styles.contactsInput}
+                                placeholder="Телефон"
+                                value={field.value}
+                                onChange={field.onChange}
+                                error={errors.phone}
                             />
                         )}
                     />
-                </div>
-            </form>
-            {isNotOnRequestPage ? (
-                <div className={styles.containerButton}>
-                    <ButtonComponent
-                        isWidthGriddy={true}
-                        isContentCentered={true}
-                        type="button"
-                        onClick={handleBack}
-                    >
-                        Назад
-                    </ButtonComponent>
-                    <ButtonComponent
-                        isWidthGriddy={true}
-                        isContentCentered={true}
-                        isSecondStyleUsed={true}
-                        disabled={!isValid}
-                        type="button"
-                        onClick={handleSubmit(handleformSubmission)}
-                    >
-                        Отправить
-                    </ButtonComponent>
-                </div>
-            ) : (
-                ""
-            )}
-        </div>
+                    <LabelInput
+                        className={styles.contactsInput}
+                        inputType="email"
+                        placeholder="Почта"
+                        register={register("email", {
+                            required: 'Поле "Почта" не заполненно',
+                            pattern: {
+                                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                                message: 'Введите корректный email',
+                            },
+                        })}
+                        error={errors.email}
+                    />
+                    <LabelTextArea
+                        className={styles.contactsInput}
+                        placeholder="Опишите задачу, которую нужно решить"
+                        register={register("additionally", { required: false })}
+                    />
+                </form>
+                {isNotOnRequestPage ? (
+                    <div className={styles.containerButton}>
+                        <ButtonComponent
+                            isWidthGriddy={true}
+                            isContentCentered={true}
+                            isSecondStyleUsed={true}
+                            disabled={!isValid}
+                            type="button"
+                            onClick={handleSubmit(handleformSubmission)}
+                        >
+                            Отправить заявку
+                        </ButtonComponent>
+                        <div className={styles.confirmWarning}>
+                            <InfoSvg></InfoSvg>
+                            <p>Отправляя заявку, я подтверждаю свое <a onClick={onClickAccept}>согласие</a> на обработку персональных данных</p>
+                        </div>
+                    </div>
+                ) : (
+                    ""
+                )}
+            </div>
+
+            <Modal active={modalActive} onStay={handleStay}>
+                <ConfirmDialog
+                    title={'Выйти и остановить заполнение?'}
+                    description={'Учтите, что прогресс не сохранится'}
+                    onStay={handleStay}
+                    onLeave={handleLeave}
+                />
+            </Modal>
+        </>
     );
 };
 

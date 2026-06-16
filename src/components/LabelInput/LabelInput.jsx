@@ -37,7 +37,7 @@ const LabelInput = ({
     const id = useId();
     
     return (
-        <div className={`${className} ${styles.wrapper}`}>
+        <div className={styles.wrapper}>
             <label htmlFor={id} className={styles.label}>
                 <div className={styles.iconWrapper}>{icon}</div>
                 <div className={styles.titleWrapper}>
@@ -49,7 +49,7 @@ const LabelInput = ({
                 <input
                     id={id}
                     type={inputType}
-                    className={`${error ? styles.inputError : ""} ${styles.input}`}
+                    className={`${styles.input} ${className} ${error ? styles.inputError : ""}`}
                     placeholder={placeholder}
                     readOnly={readOnly}
                     {...register}
@@ -63,6 +63,12 @@ const LabelInput = ({
                     </button>
                 )}
             </div>
+
+            {error && (
+                <p className={styles.errorMessage}>
+                    {error.message}
+                </p>
+            )}
         </div>
     );
 };
