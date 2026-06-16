@@ -26,7 +26,7 @@ const SelectableCard = ({
   const { costState, dispatch } = useCostContext();
   const taskIndex = costState.selectedTask;
 
-  const taskState = costState.tasksStates[taskIndex];
+  const taskState = taskIndex != null ? costState.tasksStates[taskIndex] : undefined;
 
   const handleIncrease = () => {
     dispatch({
@@ -96,7 +96,7 @@ const SelectableCard = ({
             isCounter ?
               (<Counter
                 isActive={isSelected}
-                value={taskState.quantity}
+                value={taskState?.quantity ?? 1}
                 onMinusClick={handleDecrease}
                 onPlusClick={handleIncrease}
               ></Counter>)

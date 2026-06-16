@@ -32,7 +32,61 @@ npm run coef:generate
 - **value** — число: целая сумма в рублях для цен или десятичный множитель для сроков (например `1.5`).
 - **description** — пояснение для людей; на расчёт не влияет.
 
-## Как коэффициенты превращаются в расчёт
+## Два режима расчёта в одном файле
+
+| Режим | Query | Группы Excel |
+|-------|--------|--------------|
+| **Бриф заявки** | `briefJson` или OpenAPI-query | `project_type`, `audience`, `function`, `deadline` |
+| **Калькулятор стоимости** | `costJson` | `cost_task`, `cost_option` |
+
+---
+
+## Калькулятор стоимости (`costForm.js`)
+
+Фронт: `src/pages/cost/CostContext.jsx`, данные — `src/constants/costForm.js`.
+
+Запрос:
+
+```http
+GET /calculatedCost?costJson=<URI-encoded JSON>
+```
+
+Тело JSON:
+
+```json
+{
+  "taskIndex": 0,
+  "selectedOptions": [["..."], ["...", "..."]],
+  "quantity": 1
+}
+```
+
+- `taskIndex` — индекс задачи в `costForm.tasks` (0 — мини-приложение, 1 — аналитика, 2 — биометрия).
+- `selectedOptions` — массив по шагам; в каждом шаге массив `selectedText` выбранных опций.
+- `quantity` — число устройств для биометрии (шаг со счётчиком).
+
+### Группы Excel для калькулятора
+
+| category | type | key | value |
+|----------|------|-----|-------|
+| `cost_task` | `base` | `0`, `1`, `2` | базовая цена задачи |
+| `cost_option` | `add` | `{taskIndex}\|{selectedText}` | надбавка в ₽ |
+| `cost_option` | `multiplier` | `{taskIndex}\|{selectedText}` | коэффициент срока |
+| `cost_option` | `mode` | `{taskIndex}\|{selectedText}` | `1` = опция-счётчик (`mode: counter`) |
+
+Формула (`costPageCalculator.js`, как на фронте):
+
+1. Старт с `cost_task|base` для `taskIndex`.
+2. Для каждой выбранной опции: если есть `multiplier` — умножить; иначе прибавить `add`.
+3. Если база = 0 и выбран счётчик — цена опции × `quantity` (биометрия).
+4. `Math.round(сумма × произведение коэффициентов)`.
+
+Строки калькулятора **генерируются из `costForm.js`** при `npm run coef:generate` (см. `scripts/loadCostFormCatalog.js`).
+
+---
+
+## Бриф заявки (старый режим)
+
 
 Парсер (`parser.js`) читает все строки и группирует их по ключу:
 

@@ -1,17 +1,32 @@
 const { parseBriefFromCalculatedCostQuery } = require("./brief");
 const { parseFrontendBriefArray } = require("./frontendBrief");
+const { parseCostCalculationQuery } = require("./costCalculationQuery");
 
 /**
  * Разбор query для GET /calculatedCost.
  *
- * Приоритет контракта фронта (см. `docs/backend-logic.md`):
- * - Если передан `briefJson` — это JSON-массив ответов брифа (как `formState.data` на фронте), URI-encoded.
- * - Иначе используются отдельные параметры в стиле OpenAPI: `type`, несколько `audience`, несколько `functions`, `deadlines`.
+ * Приоритет:
+ * 1. `costJson` — калькулятор стоимости (`CostContext`, `src/constants/costForm.js`).
+ * 2. `briefJson` — бриф мини-приложения (`FormContext.data`).
+ * 3. OpenAPI-query: `type`, `audience`, `functions`, `deadlines`.
  *
- * @param {Record<string, unknown>} query — `req.query` из Express.
- * @returns {{ ok: true, value: import("./brief").Brief, source: "frontend_brief_json" | "openapi_query" } | { ok: false, errors: string[] }}
+ * @param {Record<string, unknown>} query
  */
 function parseCalculatedCostQuery(query) {
+  const costParsed = parseCostCalculationQuery(query);
+
+  if (costParsed.ok) {
+    return {
+      ok: true,
+      value: costParsed.value,
+      source: "cost_page_json",
+    };
+  }
+
+  if (!costParsed.errors.includes("missing_costJson")) {
+    return costParsed;
+  }
+
   const briefJsonRaw = query.briefJson;
 
   if (briefJsonRaw !== undefined && briefJsonRaw !== null && String(briefJsonRaw).trim() !== "") {

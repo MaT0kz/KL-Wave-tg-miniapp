@@ -3,7 +3,7 @@ import ButtonComponent from '@components/ButtonComponent/ButtonComponent'
 import CostPage from "../CostPage/CostPage"
 import { useCostContext } from '../CostContext'
 import costPagesContent from '@constants/costForm'
-import { useNavigate } from 'react-router'
+import { useNavigate, Navigate } from 'react-router'
 import { ROUTER } from '@utils/router'
 import CostContactForm from "../CostContactForm/CostContactForm"
 import CostConfirmPage from "../CostConfirmPage/CostConfirmPage"
@@ -73,9 +73,17 @@ const CostPageForm = () => {
 
     const { costState, dispatch } = useCostContext();
     const taskIndex = costState.selectedTask;
+    const task = taskIndex != null ? costPagesContent.tasks[taskIndex] : undefined;
+    const taskState = taskIndex != null ? costState.tasksStates[taskIndex] : undefined;
 
-    const taskState = costState.tasksStates[taskIndex];
-    const task = costPagesContent.tasks[taskIndex];
+    if (taskIndex == null || !task || !taskState) {
+        return (
+            <Navigate
+                to={`/${ROUTER.COST.path}/${ROUTER.COST.children.TASK_SELECTION}`}
+                replace
+            />
+        );
+    }
 
     const baseCost = task.baseCost
     const totalCost = taskState.totalCost

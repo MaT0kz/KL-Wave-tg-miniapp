@@ -1,12 +1,12 @@
-import { createContext, useReducer, useContext } from "react";
+import { createContext, useReducer, useContext, useEffect } from "react";
 import costPagesContent from "@constants/costForm";
-
+import { BACKEND_URL } from "@constants/requestForm";
 
 const getInitialTaskState = (taskIndex) => {
     const task = costPagesContent.tasks[taskIndex];
     if (!task) return { selectedOptions: [], totalCost: 0 };
 
-    const baseOptions = task.task.baseOptions
+    const baseOptions = task.task.baseOptions;
     const selectedOptions = task.steps.map(() => []);
 
     return {
@@ -30,6 +30,49 @@ const initState = {
     },
 };
 
+const hasActiveCounterOption = (task, selectedOptions) => {
+    for (let stepIdx = 0; stepIdx < selectedOptions.length; stepIdx++) {
+        for (const selectedText of selectedOptions[stepIdx]) {
+            const option = task.steps[stepIdx]?.content.find(
+                (opt) => opt.selectedText === selectedText,
+            );
+            if (option?.mode === "counter") {
+                return true;
+            }
+        }
+    }
+    return false;
+};
+
+const calculateTotalCost = (task, selectedOptions, quantity, hasCounterOption) => {
+    let totalCost = task.baseCost || 0;
+    let multiplier = 1;
+
+    selectedOptions.forEach((stepOptions, stepIdx) => {
+        stepOptions.forEach((selectedText) => {
+            const option = task.steps[stepIdx]?.content.find(
+                (opt) => opt.selectedText === selectedText,
+            );
+
+            if (!option || option.mode === "counter") {
+                return;
+            }
+
+            if (option.coefficient) {
+                multiplier *= Number(option.coefficient);
+            } else if (option.cost) {
+                if ((task.baseCost === 0 || task.baseCost == null) && hasCounterOption) {
+                    totalCost += option.cost * quantity;
+                } else {
+                    totalCost += option.cost;
+                }
+            }
+        });
+    });
+
+    return Math.round(totalCost * multiplier);
+};
+
 const costReducer = (state, action) => {
     switch (action.type) {
         case "START_CALCULATION":
@@ -46,7 +89,7 @@ const costReducer = (state, action) => {
             };
 
         case "SELECT_OPTION": {
-            const { taskIndex, stepIndex, optionIndex: option, selectType, optionCost } = action;
+            const { taskIndex, stepIndex, optionIndex: option, selectType } = action;
             const taskState = state.tasksStates[taskIndex];
             let currentStepOptions = [...taskState.selectedOptions[stepIndex]];
 
@@ -54,7 +97,7 @@ const costReducer = (state, action) => {
                 currentStepOptions = [option];
             } else if (selectType === "multiple") {
                 if (currentStepOptions.includes(option)) {
-                    currentStepOptions = currentStepOptions.filter(i => i !== option);
+                    currentStepOptions = currentStepOptions.filter((i) => i !== option);
                 } else {
                     currentStepOptions.push(option);
                 }
@@ -64,30 +107,18 @@ const costReducer = (state, action) => {
             const newSelectedOptions = [...taskState.selectedOptions];
             newSelectedOptions[stepIndex] = currentStepOptions;
 
-            // Найти шаг с counter
-            let stepWithCounter = -1;
-            for (let i = 0; i < task.steps.length; i++) {
-                if (task.steps[i]?.content.some(opt => opt.mode === "counter")) {
-                    stepWithCounter = i;
-                    break;
-                }
-            }
-
-            const counterSelected = taskState.selectedOptions[stepWithCounter]?.some((selectedText) => {
-                const opt = task.steps[stepWithCounter]?.content.find(
-                    (c) => c.selectedText === selectedText
-                );
-                return opt?.mode === "counter";
-            });
-
             const selectedOptionData = task.steps[stepIndex]?.content.find(
-                (opt) => opt.selectedText === option
+                (opt) => opt.selectedText === option,
             );
             const isCounterOption = selectedOptionData?.mode === "counter";
-
             const newQuantity = isCounterOption ? taskState.quantity : 1;
-
-            const totalCost = calculateTotalCost(task, newSelectedOptions, newQuantity, isCounterOption);
+            const counterActive = hasActiveCounterOption(task, newSelectedOptions);
+            const totalCost = calculateTotalCost(
+                task,
+                newSelectedOptions,
+                newQuantity,
+                counterActive,
+            );
 
             return {
                 ...state,
@@ -113,15 +144,13 @@ const costReducer = (state, action) => {
                 return stepOptions.filter((text) => text !== optionText);
             });
 
-
-            const activeCounterOption = newSelectedOptions[stepIndex]?.some((selectedText) => {
-                const option = task.steps[stepIndex]?.content.find(
-                    (opt) => opt.selectedText === selectedText
-                );
-                return option?.mode === "counter";
-            });
-
-            const totalCost = calculateTotalCost(task, newSelectedOptions, taskState.quantity, activeCounterOption || false);
+            const counterActive = hasActiveCounterOption(task, newSelectedOptions);
+            const totalCost = calculateTotalCost(
+                task,
+                newSelectedOptions,
+                taskState.quantity,
+                counterActive,
+            );
 
             return {
                 ...state,
@@ -160,7 +189,7 @@ const costReducer = (state, action) => {
             let stepWithCounter = -1;
             for (let i = 0; i < task.steps.length; i++) {
                 const hasCounter = task.steps[i]?.content.some(
-                    (opt) => opt.mode === "counter"
+                    (opt) => opt.mode === "counter",
                 );
                 if (hasCounter) {
                     stepWithCounter = i;
@@ -172,7 +201,7 @@ const costReducer = (state, action) => {
 
             const isCounterSelected = currentStepOptions?.some((selectedText) => {
                 const option = task.steps[stepWithCounter]?.content.find(
-                    (opt) => opt.selectedText === selectedText
+                    (opt) => opt.selectedText === selectedText,
                 );
                 return option?.mode === "counter";
             });
@@ -182,13 +211,17 @@ const costReducer = (state, action) => {
             }
 
             const counterOption = task.steps[stepWithCounter]?.content.find(
-                (opt) => opt.mode === "counter"
+                (opt) => opt.mode === "counter",
             );
 
             const maxQuantity = counterOption?.tipValue || 100;
             const nextQuantity = Math.max(1, Math.min(maxQuantity, taskState.quantity + delta));
-
-            const totalCost = calculateTotalCost(task, taskState.selectedOptions, nextQuantity, true);
+            const totalCost = calculateTotalCost(
+                task,
+                taskState.selectedOptions,
+                nextQuantity,
+                true,
+            );
 
             return {
                 ...state,
@@ -197,6 +230,22 @@ const costReducer = (state, action) => {
                     [taskIndex]: {
                         ...taskState,
                         quantity: nextQuantity,
+                        totalCost,
+                    },
+                },
+            };
+        }
+
+        case "SET_TOTAL_COST": {
+            const { taskIndex, totalCost } = action;
+            const taskState = state.tasksStates[taskIndex];
+
+            return {
+                ...state,
+                tasksStates: {
+                    ...state.tasksStates,
+                    [taskIndex]: {
+                        ...taskState,
                         totalCost,
                     },
                 },
@@ -235,43 +284,54 @@ const costReducer = (state, action) => {
     }
 };
 
-const calculateTotalCost = (task, selectedOptions, quantity, hasCounterOption) => {
-    let totalCost = task.baseCost || 0;
-    let multiplier = 1;
-
-    selectedOptions.forEach((stepOptions, stepIdx) => {
-        stepOptions.forEach((selectedText) => {
-            const option = task.steps[stepIdx]?.content.find(
-                (opt) => opt.selectedText === selectedText
-            );
-
-            if (!option) return;
-
-            if (option.mode === "counter") {
-                return;
-            }
-
-
-            if (option.coefficient) {
-                multiplier *= Number(option.coefficient);
-            } else if (option.cost) {
-
-                if ((task.baseCost === 0 || task.baseCost == null) && hasCounterOption) {
-                    totalCost += option.cost * quantity;
-                } else {
-                    totalCost += option.cost;
-                }
-            }
-        });
-    });
-
-    return Math.round(totalCost * multiplier);
-};
-
 const CostContext = createContext();
 
 export const CostProvider = ({ children }) => {
     const [costState, dispatch] = useReducer(costReducer, initState);
+    const taskIndex = costState.selectedTask;
+    const taskState = taskIndex != null ? costState.tasksStates[taskIndex] : null;
+    const optionsKey = taskState ? JSON.stringify(taskState.selectedOptions) : "";
+    const quantity = taskState?.quantity ?? 1;
+
+    useEffect(() => {
+        if (taskIndex == null || !taskState) {
+            return undefined;
+        }
+
+        const controller = new AbortController();
+        const payload = {
+            taskIndex,
+            selectedOptions: taskState.selectedOptions,
+            quantity: taskState.quantity,
+        };
+
+        (async () => {
+            try {
+                const url = `${BACKEND_URL}/calculatedCost?costJson=${encodeURIComponent(JSON.stringify(payload))}`;
+                const response = await fetch(url, { signal: controller.signal });
+
+                if (!response.ok) {
+                    return;
+                }
+
+                const data = await response.json();
+
+                if (typeof data.calculatedCost === "number" && Number.isFinite(data.calculatedCost)) {
+                    dispatch({
+                        type: "SET_TOTAL_COST",
+                        taskIndex,
+                        totalCost: data.calculatedCost,
+                    });
+                }
+            } catch (err) {
+                if (err.name !== "AbortError") {
+                    console.error("[CostContext] calculatedCost", err);
+                }
+            }
+        })();
+
+        return () => controller.abort();
+    }, [taskIndex, optionsKey, quantity]);
 
     return (
         <CostContext.Provider value={{ costState, dispatch }}>

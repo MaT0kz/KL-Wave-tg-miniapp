@@ -55,7 +55,7 @@ const CostCalcCard = ({
                                 .join(" ")}
                         >
                             <svg width="24" height="24" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M22.1084 9.30843L13.9635 17.4533L5.81862 9.30843" stroke="#0553DB" stroke-width="2.32711" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M22.1084 9.30843L13.9635 17.4533L5.81862 9.30843" stroke="#0553DB" strokeWidth="2.32711" strokeLinecap="round" strokeLinejoin="round" />
                             </svg>
                         </span>
                     </div>

@@ -2,6 +2,7 @@ const express = require("express");
 const { parseCalculatedCostQuery } = require("../models/calculatedCostQuery");
 const {
   calculateEstimatedCost,
+  calculateCostPageTotal,
   loadCoefficientGroups,
 } = require("../services/costCalculator");
 const { CostCalculationError } = require("../services/costCalculator/errors");
@@ -11,9 +12,9 @@ const router = express.Router();
 /**
  * GET /calculatedCost
  *
- * Поддерживает:
- * - `briefJson` — JSON-массив ответов как на фронте (`FormContext.data`), URI-encoded (приоритет).
- * - либо query в стиле OpenAPI: `type`, повторяющиеся `audience`, `functions`, `deadlines`.
+ * - `costJson` — калькулятор (`taskIndex`, `selectedOptions`, `quantity`).
+ * - `briefJson` — бриф заявки (массив FormContext).
+ * - OpenAPI-query: `type`, `audience`, `functions`, `deadlines`.
  */
 router.get("/calculatedCost", async (req, res) => {
   const parsed = parseCalculatedCostQuery(req.query);
@@ -24,6 +25,12 @@ router.get("/calculatedCost", async (req, res) => {
 
   try {
     const coefficientGroups = await loadCoefficientGroups();
+
+    if (parsed.source === "cost_page_json") {
+      const result = calculateCostPageTotal(parsed.value, coefficientGroups);
+      return res.status(200).json(result);
+    }
+
     const { type, audience, functions, deadlines } = parsed.value;
 
     const result = calculateEstimatedCost(

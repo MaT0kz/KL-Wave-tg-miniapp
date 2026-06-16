@@ -59,7 +59,8 @@ HTTP 200, `{ ok: true, message: "…" }` — разрешение открыть
 
 Ответ: `{ "calculatedCost": number }`.
 
-- **Фронт:** `briefJson` = `encodeURIComponent(JSON.stringify(data.slice(0, 4)))`.
+- **Калькулятор:** `costJson` = `{ taskIndex, selectedOptions, quantity }` (см. `cost-calculation.md`).
+- **Бриф:** `briefJson` = массив `formState.data` (шаги 0–3).
 - **OpenAPI:** `type`, повторяющиеся `audience` / `functions`, `deadlines`.
 
 ### `GET /health`, `GET /`

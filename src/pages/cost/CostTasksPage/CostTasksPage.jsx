@@ -4,7 +4,6 @@ import NumericTracker from "@components/NumericTracker/NumericTracker"
 import CostCalcCard from '@components/CostCalcCard/CostCalcCard'
 import ButtonComponent from '@components/ButtonComponent/ButtonComponent'
 import { useCostContext } from '../CostContext'
-import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { ROUTER } from '@utils/router'
 import costPagesContent from '@constants/costForm'
@@ -13,10 +12,9 @@ const CostTasksPage = () => {
 
     const navigate = useNavigate();
     const { dispatch, costState } = useCostContext();
-    const [selectedTaskIndex, setSelectedTaskIndex] = useState(null);
+    const selectedTaskIndex = costState.selectedTask;
 
     const handleSelectTask = (index) => {
-        setSelectedTaskIndex(index);
         dispatch({
             type: "START_CALCULATION",
             taskIndex: index

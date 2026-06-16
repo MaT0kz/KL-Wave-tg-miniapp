@@ -1,16 +1,18 @@
 /**
  * Генерирует storage/coefficients.xlsx.
  *
- * ВАЖНО: ключи в колонке `key` должны совпадать с текстами вариантов на фронте
- * (`src/constants/requestForm.js`). При изменении вопросов на фронте обновите этот скрипт.
+ * Лист 1 — коэффициенты:
+ * - Бриф заявки (`src/constants/requestForm.js`)
+ * - Калькулятор стоимости (`src/constants/costForm.js`)
  *
- * Запуск: npm run coef:generate (из каталога backend).
+ * Запуск: npm run coef:generate
  */
 const fs = require("fs");
 const path = require("path");
 const XLSX = require("xlsx");
+const { loadCostFormCatalog } = require("./loadCostFormCatalog");
 
-/** Тип продукта — шаг 0 (как на фронте). */
+/** Бриф — шаг 0. */
 const PROJECT_TYPES = [
   "Сайт",
   "Веб-сервис",
@@ -21,7 +23,6 @@ const PROJECT_TYPES = [
   "Другое",
 ];
 
-/** Целевая аудитория — шаг 1. */
 const AUDIENCES = [
   "Клиенты (внешние)",
   "Сотрудники",
@@ -30,7 +31,6 @@ const AUDIENCES = [
   "Другое",
 ];
 
-/** Функции — шаг 2 (мультивыбор). */
 const FUNCTIONS = [
   "Личный кабинет",
   "Авторизация",
@@ -42,7 +42,6 @@ const FUNCTIONS = [
   "Дополнительно",
 ];
 
-/** Сроки — шаг 3. */
 const DEADLINES = [
   "Срочно (до месяца)",
   "Средне (1-3 месяца)",
@@ -50,7 +49,6 @@ const DEADLINES = [
   "Другое",
 ];
 
-/** Базовые цены по типу проекта (примерные числа для демо; правьте в Excel). */
 const BASE_PRICE_BY_TYPE = {
   Сайт: 200000,
   "Веб-сервис": 220000,
@@ -61,7 +59,6 @@ const BASE_PRICE_BY_TYPE = {
   Другое: 120000,
 };
 
-/** Надбавки за аудиторию. */
 const AUDIENCE_ADD = {
   "Клиенты (внешние)": 20000,
   Сотрудники: 10000,
@@ -70,7 +67,6 @@ const AUDIENCE_ADD = {
   Другое: 25000,
 };
 
-/** Надбавки за функцию. */
 const FUNCTION_ADD = {
   "Личный кабинет": 60000,
   Авторизация: 40000,
@@ -82,7 +78,6 @@ const FUNCTION_ADD = {
   Дополнительно: 35000,
 };
 
-/** Множители срока. */
 const DEADLINE_MULT = {
   "Срочно (до месяца)": 1.5,
   "Средне (1-3 месяца)": 1.2,
@@ -90,41 +85,91 @@ const DEADLINE_MULT = {
   Другое: 1.1,
 };
 
-function buildRows() {
+/**
+ * @param {number} taskIndex
+ * @param {string} selectedText
+ */
+function optionKey(taskIndex, selectedText) {
+  return `${taskIndex}|${selectedText}`;
+}
+
+function buildBriefRows() {
   /** @type {(string|number)[][]} */
-  const rows = [["key", "category", "type", "value", "description"]];
+  const rows = [];
 
   for (const pt of PROJECT_TYPES) {
-    rows.push([
-      pt,
-      "project_type",
-      "base_price",
-      BASE_PRICE_BY_TYPE[pt] ?? 150000,
-      `Базовая цена: ${pt}`,
-    ]);
+    rows.push([pt, "project_type", "base_price", BASE_PRICE_BY_TYPE[pt] ?? 150000, `Бриф: база ${pt}`]);
   }
 
   for (const a of AUDIENCES) {
-    rows.push([a, "audience", "add_price", AUDIENCE_ADD[a] ?? 0, `Надбавка за аудиторию: ${a}`]);
+    rows.push([a, "audience", "add_price", AUDIENCE_ADD[a] ?? 0, `Бриф: аудитория ${a}`]);
   }
 
   for (const fn of FUNCTIONS) {
-    rows.push([fn, "function", "add_price", FUNCTION_ADD[fn] ?? 0, `Надбавка за функцию: ${fn}`]);
+    rows.push([fn, "function", "add_price", FUNCTION_ADD[fn] ?? 0, `Бриф: функция ${fn}`]);
   }
 
   for (const d of DEADLINES) {
-    rows.push([d, "deadline", "multiplier", DEADLINE_MULT[d] ?? 1, `Множитель срока: ${d}`]);
+    rows.push([d, "deadline", "multiplier", DEADLINE_MULT[d] ?? 1, `Бриф: срок ${d}`]);
   }
 
-  /** Примеры из OpenAPI / англ. ключи (если кто-то шлёт латиницей). */
-  rows.push(
-    ["mini_app", "project_type", "base_price", 150000, "Алиас (англ.)"],
-    ["crm", "function", "add_price", 120000, "Алиас CRM"],
-    ["notifications", "function", "add_price", 30000, "Алиас уведомлений"],
-    ["urgent", "deadline", "multiplier", 1.5, "Алиас срочности"],
-    ["normal", "deadline", "multiplier", 1, "Алиас обычного срока"],
-  );
+  return rows;
+}
 
+function buildCostPageRows() {
+  /** @type {(string|number)[][]} */
+  const rows = [];
+  const catalog = loadCostFormCatalog();
+
+  catalog.tasks.forEach((taskDef, taskIndex) => {
+    rows.push([
+      String(taskIndex),
+      "cost_task",
+      "base",
+      taskDef.baseCost ?? 0,
+      `Калькулятор: ${taskDef.task?.name ?? taskIndex}`,
+    ]);
+
+    for (const step of taskDef.steps || []) {
+      for (const option of step.content || []) {
+        if (!option.selectedText) {
+          continue;
+        }
+
+        const key = optionKey(taskIndex, option.selectedText);
+
+        if (option.mode === "counter") {
+          rows.push([key, "cost_option", "mode", 1, `Калькулятор: счётчик (${option.title})`]);
+        }
+
+        if (option.coefficient != null && Number(option.coefficient) !== 0) {
+          rows.push([
+            key,
+            "cost_option",
+            "multiplier",
+            Number(option.coefficient),
+            `Калькулятор: коэфф. ${option.title}`,
+          ]);
+        } else if (option.cost != null && Number(option.cost) !== 0) {
+          rows.push([
+            key,
+            "cost_option",
+            "add",
+            Number(option.cost),
+            `Калькулятор: +${option.cost} (${option.title})`,
+          ]);
+        }
+      }
+    }
+  });
+
+  return rows;
+}
+
+function buildRows() {
+  const rows = [["key", "category", "type", "value", "description"]];
+  rows.push(...buildBriefRows());
+  rows.push(...buildCostPageRows());
   return rows;
 }
 
@@ -139,3 +184,4 @@ const outPath = path.join(storageDir, "coefficients.xlsx");
 XLSX.writeFile(workbook, outPath);
 
 console.log("[coef:generate] Создан файл:", outPath);
+console.log("[coef:generate] Строк:", buildRows().length - 1);

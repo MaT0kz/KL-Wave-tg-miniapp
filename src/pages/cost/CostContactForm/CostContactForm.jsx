@@ -2,14 +2,17 @@ import styles from './CostContactForm.module.css'
 import { ReactComponent as Back_Arrow } from '@assets/images/cases/Back_Arrow.svg'
 import { ReactComponent as InfoSvg } from "@assets/images/contacts/info.svg";
 import { useForm, Controller } from "react-hook-form";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Navigate } from "react-router-dom";
 import { useState } from "react";
+import toast from "react-hot-toast";
 
 import ButtonComponent from "@components/ButtonComponent/ButtonComponent";
 import LabelInput from "@components/LabelInput/LabelInput";
 import LabelTextArea from "@components/LabelTextArea/LabelTextArea";
 import PhoneInput from "@components/PhoneInput/PhoneInput";
 import { ROUTER } from "@utils/router";
+import { BACKEND_URL } from "@constants/requestForm";
+import costPagesContent from "@constants/costForm";
 import Modal from "@components/Modal/Modal";
 import ConfirmDialog from "@components/ConfirmDialog/ConfirmDialog";
 import { usePrompt } from '@hooks/usePrompt';
@@ -25,7 +28,9 @@ const CostContactForm = ({ }) => {
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     const taskIndex = costState.selectedTask;
-    const taskState = costState.tasksStates[taskIndex];
+    const task = taskIndex != null ? costPagesContent.tasks[taskIndex] : undefined;
+    const taskState = taskIndex != null ? costState.tasksStates[taskIndex] : undefined;
+    const isTaskReady = taskIndex != null && Boolean(task) && Boolean(taskState);
 
     const handleResetState = () => {
         dispatch({ type: "RESET_CALCULATION" });
@@ -60,6 +65,15 @@ const CostContactForm = ({ }) => {
         () => setModalActive(true)
     );
 
+    if (!isTaskReady) {
+        return (
+            <Navigate
+                to={`/${ROUTER.COST.path}/${ROUTER.COST.children.TASK_SELECTION}`}
+                replace
+            />
+        );
+    }
+
     const handleStay = () => {
         setModalActive(false);
         blocker.reset?.();
@@ -77,9 +91,61 @@ const CostContactForm = ({ }) => {
     }
 
     const handleformSubmission = async (data) => {
-        console.log({ task: taskState, client: data });
-        navigate(`/${ROUTER.INDEX.path}`);
-        handleResetState()
+        setIsSubmitting(true);
+
+        const selectedOptions = taskState.selectedOptions.flat().filter(Boolean);
+        const costLines = [
+            `Калькулятор: ${task.task.name}`,
+            `Предварительная стоимость: ≈ ${taskState.totalCost} ₽`,
+            selectedOptions.length
+                ? `Выбранные опции: ${selectedOptions.join(", ")}`
+                : null,
+            taskState.quantity > 1 ? `Количество: ${taskState.quantity}` : null,
+            data.additionally ? `Комментарий: ${data.additionally}` : null,
+        ].filter(Boolean);
+
+        const payload = {
+            name: data.name,
+            email: data.email,
+            phone: data.phone,
+            additionally: costLines.join("\n"),
+        };
+
+        try {
+            const response = await fetch(`${BACKEND_URL}/api/send`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
+            });
+
+            if (!response.ok) {
+                throw new Error(String(response.status));
+            }
+
+            let result = null;
+
+            try {
+                result = await response.json();
+            } catch {
+                result = null;
+            }
+
+            if (result?.yougile && !result.yougile.crmTaskCreated) {
+                const hint =
+                    result.yougile.crmError ||
+                    (result.yougile.crmSkipped === "missing_crm_column_id"
+                        ? "на сервере не задан YOUGILE_CRM_COLUMN_ID"
+                        : result.yougile.crmSkipped || "CRM не обновлён");
+                toast.error(`Заявка принята. YouGile: ${hint}`.slice(0, 220));
+            }
+
+            navigate(`/${ROUTER.INDEX.path}`);
+            handleResetState();
+        } catch (err) {
+            console.error("[CostContactForm]", err);
+            toast.error("Что-то пошло не так, попробуйте отправить позже");
+            setIsSubmitting(false);
+        }
     };
 
     const onClickBack = (e) => {
@@ -166,7 +232,7 @@ const CostContactForm = ({ }) => {
                             isWidthGriddy={true}
                             isContentCentered={true}
                             isSecondStyleUsed={true}
-                            disabled={!isValid}
+                            disabled={!isValid || isSubmitting}
                             type="button"
                             onClick={handleSubmit(handleformSubmission)}
                         >

@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import { RouterProvider } from "react-router-dom";
 import { router } from "./router";
-/* import { FormProvider } from "@components/FormContext/FormContext"; */
+import { FormProvider } from "@components/FormContext/FormContext";
 import { CostProvider } from "@pages/cost/CostContext";
 
 // UNCOMMENT IN PROD
@@ -18,7 +18,9 @@ import { CostProvider } from "@pages/cost/CostContext";
 // closingBehavior.disableConfirmation();
 
 createRoot(document.getElementById("root")).render(
-        <CostProvider>
-            <RouterProvider router={router} />
-        </CostProvider>
+        <FormProvider>
+            <CostProvider>
+                <RouterProvider router={router} />
+            </CostProvider>
+        </FormProvider>
 );

@@ -43,7 +43,7 @@ app.get("/", (_req, res) => {
   });
 });
 
-app.listen(port, () => {
+const server = app.listen(port, () => {
   console.log(`Server started on http://localhost:${port}`);
   const { yougileApiKey, yougileCrmColumnId } = require("./config/env");
 
@@ -54,6 +54,17 @@ app.listen(port, () => {
   } else if (!yougileApiKey && yougileCrmColumnId) {
     console.warn("[yougile] YOUGILE_API_KEY пуст — CRM не сможет создать задачу.");
   }
+});
+
+server.on("error", (err) => {
+  if (err && err.code === "EADDRINUSE") {
+    console.error(
+      `[server] Порт ${port} уже занят. Задайте другой PORT в backend/.env и обновите proxy в vite.config.js.`,
+    );
+  } else {
+    console.error("[server]", err);
+  }
+  process.exit(1);
 });
 
 warmUpCoefficientsCache().catch((err) => {
