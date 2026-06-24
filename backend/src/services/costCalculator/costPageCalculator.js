@@ -81,8 +81,11 @@ function calculateCostPageTotal(params, coefficientGroups) {
 
   const addMap = getGroup(coefficientGroups, "cost_option", "add");
   const multMap = getGroup(coefficientGroups, "cost_option", "multiplier");
+  const counterAddMap = getGroup(coefficientGroups, "cost_option", "counter_add");
+  const modeMap = getGroup(coefficientGroups, "cost_option", "mode");
   const hasCounterOption = detectCounterSelection(coefficientGroups, taskIndex, selectedOptions);
   const usePerDevicePricing = (totalCost === 0 || totalCost == null) && hasCounterOption;
+  let selectedCounterKey = null;
 
   for (const stepOptions of selectedOptions) {
     if (!Array.isArray(stepOptions)) {
@@ -95,9 +98,9 @@ function calculateCostPageTotal(params, coefficientGroups) {
       }
 
       const key = optionKey(taskIndex, selectedText);
-      const modeMap = getGroup(coefficientGroups, "cost_option", "mode");
 
       if (modeMap?.has(key)) {
+        selectedCounterKey = key;
         continue;
       }
 
@@ -119,6 +122,15 @@ function calculateCostPageTotal(params, coefficientGroups) {
       } else {
         totalCost += add;
       }
+    }
+  }
+
+  // Отдельная надбавка за каждое добавленное устройство (сверх первого).
+  if (selectedCounterKey && quantity > 1) {
+    const perExtraDeviceAdd = counterAddMap?.get(selectedCounterKey);
+
+    if (perExtraDeviceAdd !== undefined) {
+      totalCost += perExtraDeviceAdd * (quantity - 1);
     }
   }
 

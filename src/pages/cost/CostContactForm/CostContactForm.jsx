@@ -109,6 +109,12 @@ const CostContactForm = ({ }) => {
             email: data.email,
             phone: data.phone,
             additionally: costLines.join("\n"),
+            calculatorBrief: {
+                taskIndex,
+                selectedOptions: taskState.selectedOptions,
+                quantity: taskState.quantity,
+                calculatedCost: taskState.totalCost,
+            },
         };
 
         try {

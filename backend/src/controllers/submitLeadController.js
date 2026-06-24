@@ -1,49 +1,9 @@
 const { parseLeadSubmissionBody } = require("../models/sendLeadPayload");
 const { insertLeadWithBrief } = require("../repositories/leadRepository");
-const { sendTelegramNotification } = require("../integrations/telegramNotify");
-const { queueLeadForYougile } = require("../integrations/yougileQueue");
+const { notifyLeadCreated } = require("../services/notificationService");
 
 /**
- * Формирует текст уведомления в Telegram по сохранённому лиду (читаемо для менеджера).
- *
- * @param {{
- *   user: import("../models/userBase").UserBase,
- *   contactId: number,
- *   briefId: number | null,
- *   normalizedBrief: import("../models/brief").Brief | null
- * }} p
- * @returns {string}
- */
-function buildTelegramLeadText(p) {
-  const u = p.user;
-  const lines = [
-    "Новая заявка (KL Wave Mini App)",
-    `ID в БД: ${p.contactId}`,
-    `Имя: ${u.name}`,
-    `Компания: ${u.companyName}`,
-    `Телефон: ${u.phone}`,
-    u.additionally ? `Дополнительно: ${u.additionally}` : null,
-  ];
-
-  if (p.normalizedBrief) {
-    const b = p.normalizedBrief;
-    lines.push(
-      "",
-      "Бриф:",
-      `Тип: ${b.type}`,
-      `ЦА: ${b.audience.join(", ")}`,
-      `Функции: ${b.functions.join(", ") || "—"}`,
-      `Сроки: ${b.deadlines}`,
-    );
-  } else if (p.briefId == null) {
-    lines.push("", "Бриф не приложён.");
-  }
-
-  return lines.filter(Boolean).join("\n");
-}
-
-/**
- * Обработчик POST `/api/send` и POST `/sendContacts`: валидация, PostgreSQL, Telegram, очередь YouGile.
+ * POST `/api/send` и POST `/sendContacts`.
  *
  * @param {import("express").Request} req
  * @param {import("express").Response} res
@@ -63,61 +23,40 @@ async function submitLead(req, res) {
       companyName: parsed.user.companyName,
       phone: parsed.user.phone,
       additionally: parsed.user.additionally ?? "",
+      email: typeof req.body?.email === "string" ? req.body.email.trim() : null,
+      source: "miniapp",
+      status: "NEW",
+      calculatedCost: parsed.calculatorBrief?.calculatedCost ?? null,
       briefPayload: parsed.briefPayload,
-      normalizedBrief: parsed.normalizedBrief,
+      calculatorBrief: parsed.calculatorBrief,
     });
 
-    try {
-      const telegramResult = await sendTelegramNotification(
-        buildTelegramLeadText({
-          user: parsed.user,
-          contactId: ids.contactId,
-          briefId: ids.briefId,
-          normalizedBrief: parsed.normalizedBrief,
-        }),
-      );
-
-      if (telegramResult.sent) {
-        console.log("[submitLead] Уведомление отправлено в Telegram");
-      }
-    } catch (telegramErr) {
-      console.error("[submitLead] Ошибка Telegram:", telegramErr.message);
-    }
-
-    let yougileStatus = null;
-
-    try {
-      yougileStatus = await queueLeadForYougile({
-        contactId: ids.contactId,
-        briefId: ids.briefId,
-        user: parsed.user,
-        briefPayload: parsed.briefPayload,
-        notificationText: buildTelegramLeadText({
-          user: parsed.user,
-          contactId: ids.contactId,
-          briefId: ids.briefId,
-          normalizedBrief: parsed.normalizedBrief,
-        }),
-      });
-    } catch (ygErr) {
-      console.error("[submitLead] Ошибка YouGile:", ygErr.message);
-      yougileStatus = { queued: false, crmError: ygErr.message };
-    }
+    const integrations = await notifyLeadCreated({
+      source: "miniapp",
+      contactId: ids.contactId,
+      calculatorBriefId: ids.calculatorBriefId,
+      user: {
+        ...parsed.user,
+        email: typeof req.body?.email === "string" ? req.body.email.trim() : undefined,
+      },
+      briefPayload: parsed.briefPayload,
+      calculatorBrief: parsed.calculatorBrief,
+    });
 
     res.status(200).json({
       success: true,
       message: "Data sent successfully",
       contactId: ids.contactId,
-      briefId: ids.briefId,
-      yougile: yougileStatus
+      calculatorBriefId: ids.calculatorBriefId,
+      yougile: integrations.yougile
         ? {
-            crmTaskCreated: Boolean(yougileStatus.crmTaskCreated),
-            crmTaskId: yougileStatus.crmTaskId ?? null,
-            crmError: yougileStatus.crmError ?? null,
-            crmSkipped: yougileStatus.crmSkipped ?? null,
-            inboxMessageSent: Boolean(yougileStatus.yougileMessageSent),
-            inboxError: yougileStatus.inboxError ?? null,
-            queued: Boolean(yougileStatus.queued),
+            crmTaskCreated: Boolean(integrations.yougile.crmTaskCreated),
+            crmTaskId: integrations.yougile.crmTaskId ?? null,
+            crmError: integrations.yougile.crmError ?? null,
+            crmSkipped: integrations.yougile.crmSkipped ?? null,
+            inboxMessageSent: Boolean(integrations.yougile.yougileMessageSent),
+            inboxError: integrations.yougile.inboxError ?? null,
+            queued: Boolean(integrations.yougile.queued),
           }
         : null,
     });

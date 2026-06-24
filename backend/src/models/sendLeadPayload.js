@@ -1,16 +1,17 @@
 const { parseUserBase } = require("./userBase");
 const { parseBrief } = require("./brief");
 const { parseFrontendBriefArray } = require("./frontendBrief");
+const { parseCalculatorBrief } = require("./calculatorBrief");
 
 /**
- * POST `/api/send` и `/sendContacts`: контакт + опциональный `brief` (массив с фронта или объект OpenAPI).
+ * POST `/api/send`: контакт + `calculatorBrief` (новый калькулятор) или legacy `brief`.
  *
  * @param {unknown} input
  * @returns {{
  *   ok: true,
  *   user: import("./userBase").UserBase,
  *   briefPayload: object | null,
- *   normalizedBrief: import("./brief").Brief | null
+ *   calculatorBrief: import("./calculatorBrief").CalculatorBrief | null
  * } | { ok: false, errors: string[] }}
  */
 function parseLeadSubmissionBody(input) {
@@ -27,12 +28,33 @@ function parseLeadSubmissionBody(input) {
   /** @type {Record<string, unknown>} */
   const body = input;
 
+  const calculatorRaw =
+    body.calculatorBrief ?? body.costJson ?? body.costPayload ?? null;
+
+  if (calculatorRaw !== null && calculatorRaw !== undefined) {
+    const parsed = parseCalculatorBrief(calculatorRaw);
+
+    if (!parsed.ok) {
+      return parsed;
+    }
+
+    return {
+      ok: true,
+      user: base.value,
+      briefPayload: {
+        source: "calculator_json",
+        raw: calculatorRaw,
+      },
+      calculatorBrief: parsed.value,
+    };
+  }
+
   if (!Object.prototype.hasOwnProperty.call(body, "brief")) {
     return {
       ok: true,
       user: base.value,
       briefPayload: null,
-      normalizedBrief: null,
+      calculatorBrief: null,
     };
   }
 
@@ -43,7 +65,7 @@ function parseLeadSubmissionBody(input) {
       ok: true,
       user: base.value,
       briefPayload: null,
-      normalizedBrief: null,
+      calculatorBrief: null,
     };
   }
 
@@ -58,10 +80,10 @@ function parseLeadSubmissionBody(input) {
       ok: true,
       user: base.value,
       briefPayload: {
-        source: "frontend_form_context_array",
+        source: "legacy_brief_array",
         raw: briefRaw,
       },
-      normalizedBrief: parsed.normalized,
+      calculatorBrief: null,
     };
   }
 
@@ -76,17 +98,17 @@ function parseLeadSubmissionBody(input) {
       ok: true,
       user: base.value,
       briefPayload: {
-        source: "openapi_brief_object",
+        source: "legacy_brief_object",
         raw: briefRaw,
       },
-      normalizedBrief: parsed.value,
+      calculatorBrief: null,
     };
   }
 
   return {
     ok: false,
     errors: [
-      "Поле brief должно быть массивом ответов формы (как на фронте) или объектом OpenAPI.",
+      "Поле brief должно быть массивом (legacy) или передайте calculatorBrief для нового калькулятора.",
     ],
   };
 }

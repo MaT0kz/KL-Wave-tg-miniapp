@@ -27,7 +27,7 @@ HTTP 200, `{ ok: true, message: "…" }` — разрешение открыть
 
 Основной приём лида. Тело JSON; маршрут принимает и запросы без `Content-Type` (`express.text` + `JSON.parse`).
 
-Поля: `name`, `companyName`, `phone`; опционально `additionally`, `brief` (массив с фронта или объект OpenAPI).
+Поля: `name`, `companyName`, `phone`; опционально `additionally`, `email`, `calculatorBrief` (новый калькулятор) или legacy `brief` (массив с фронта / объект OpenAPI — только в `brief_payload`).
 
 Успех:
 
@@ -36,7 +36,7 @@ HTTP 200, `{ ok: true, message: "…" }` — разрешение открыть
   "success": true,
   "message": "Data sent successfully",
   "contactId": 1,
-  "briefId": 1,
+  "calculatorBriefId": 1,
   "yougile": {
     "crmTaskCreated": true,
     "crmTaskId": "uuid",
@@ -73,10 +73,11 @@ HTTP 200, `{ ok: true, message: "…" }` — разрешение открыть
 
 Миграции: `db/migrations/`
 
-1. `001_brief_and_user_base.sql` — `briefs`, `contact_submissions`.
-2. `002_contact_brief_payload.sql` — `contact_submissions.brief_payload` (JSONB, сырой бриф с клиента).
+1. `001_brief_and_user_base.sql` — базовые таблицы (legacy `briefs`, позже удалена).
+2. `002_contact_brief_payload.sql` — `contact_submissions.brief_payload` (JSONB).
+3. `003_calculator_briefs.sql` — `calculator_briefs`, `calculator_brief_id`, миграция данных, удаление `briefs`.
 
-`repositories/leadRepository.js`: при нормализуемом брифе — строка в `briefs` + `brief_id`; `brief_payload` — если клиент прислал `brief`.
+`repositories/leadRepository.js`: при `calculatorBrief` — строка в `calculator_briefs` + FK в `contact_submissions`; legacy `brief` — только `brief_payload`.
 
 ```bash
 cd backend
